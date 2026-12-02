@@ -1,1 +1,1423 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore 12 educational medical lessons at Dr. Godwill Future Surgeon Academy.">
+
+    <title>Medical Academy | Dr. Godwill</title>
+
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .page-hero {
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(3,13,28,.96),
+                    rgba(3,13,28,.35)
+                ),
+                url("images/academy.webp") center/cover;
+        }
+
+        .page-hero-content {
+            max-width: 680px;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(42px,6vw,75px);
+            margin-bottom: 20px;
+        }
+
+        .page-hero p {
+            color: var(--muted);
+            max-width: 560px;
+        }
+
+        .learning-progress {
+            width: 88%;
+            max-width: 1400px;
+            margin: 35px auto 0;
+            padding: 25px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+        }
+
+        .progress-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .progress-heading strong {
+            color: var(--cyan);
+        }
+
+        .progress-track {
+            height: 9px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                var(--cyan),
+                var(--mint)
+            );
+            transition: width .4s ease;
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 25px;
+        }
+
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: transform .3s ease;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--cyan);
+        }
+
+        .lesson-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .lesson-card-content {
+            flex: 1;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lesson-number {
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .lesson-card h3 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .lesson-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .lesson-card .btn {
+            margin-top: auto;
+        }
+
+        .lesson-status {
+            display: inline-block;
+            align-self: flex-start;
+            padding: 5px 12px;
+            margin-bottom: 18px;
+            border-radius: 20px;
+            color: var(--gold);
+            background: rgba(245,199,107,.08);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .lesson-status.completed {
+            color: var(--mint);
+            background: rgba(80,227,179,.1);
+        }
+
+        .lesson-dialog {
+            width: min(900px,94%);
+            max-height: 90vh;
+            margin: auto;
+            padding: 0;
+            background: var(--navy);
+            color: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow-y: auto;
+        }
+
+        .lesson-dialog::backdrop {
+            background: rgba(0,0,0,.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .dialog-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .dialog-content {
+            padding: 35px;
+        }
+
+        .dialog-content h2 {
+            font-size: 36px;
+            color: var(--cyan);
+            margin-bottom: 20px;
+        }
+
+        .dialog-content p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .dialog-content ul {
+            padding-left: 25px;
+            margin: 20px 0 30px;
+        }
+
+        .dialog-content li {
+            margin-bottom: 12px;
+        }
+
+        .dialog-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--cyan);
+            border-radius: 50%;
+            background: var(--dark);
+            color: var(--white);
+            font-size: 25px;
+        }
+
+        .dialog-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .reward-message {
+            color: var(--mint);
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        @media(max-width:900px) {
+
+            .lesson-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .page-hero {
+                min-height: 400px;
+                text-align: center;
+                background-position: 65% center;
+            }
+
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .lesson-card img {
+                height: 230px;
+            }
+
+            .dialog-image {
+                height: 210px;
+            }
+
+            .dialog-content {
+                padding: 25px 20px;
+            }
+
+            .dialog-content h2 {
+                font-size: 28px;
+            }
+
+            .progress-heading {
+                font-size: 13px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <div class="brand-text">
+
+                <strong>DR. GODWILL</strong>
+
+                <span data-i18n="brandSubtitle">
+                    Future Surgeon Academy
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" class="active" data-i18n="navAcademy">Academy</a>
+
+            <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+            <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+            <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+            <a href="games.html" data-i18n="navGames">Games</a>
+
+            <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <div class="language-switch" aria-label="Choose language">
+
+                <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                    <img src="https://flagcdn.com/w80/gb.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/fr.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/za.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/es.png" alt="">
+                </button>
+
+            </div>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="page-hero">
+
+            <div class="page-hero-content">
+
+                <span class="eyebrow" data-i18n="academyEyebrow">
+                    YOUR MEDICAL CLASSROOM
+                </span>
+
+                <h1>
+
+                    <span data-i18n="academyTitle">Medical</span>
+
+                    <span class="accent" data-i18n="academyTitleAccent">
+                        Academy
+                    </span>
+
+                </h1>
+
+                <p data-i18n="academyIntro">
+                    Explore 12 fascinating medical lessons and discover how the human body works.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING PROGRESS -->
+
+        <section class="learning-progress">
+
+            <div class="progress-heading">
+
+                <h3 data-i18n="completedLessons">
+                    Lessons Completed
+                </h3>
+
+                <strong id="academyProgressCount">
+                    0/12
+                </strong>
+
+            </div>
+
+            <div class="progress-track"
+                 id="academyProgressTrack"
+                 role="progressbar"
+                 aria-label="Lessons completed"
+                 aria-valuemin="0"
+                 aria-valuemax="12"
+                 aria-valuenow="0">
+
+                <div class="progress-fill" id="academyProgressFill"></div>
+
+            </div>
+
+        </section>
+
+        <!-- MEDICAL LESSONS -->
+
+        <section class="academy-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="learningModules">
+                    12 LEARNING MODULES
+                </span>
+
+                <h2>
+
+                    <span data-i18n="chooseYour">Choose Your</span>
+
+                    <span class="accent" data-i18n="medicalLesson">
+                        Medical Lesson
+                    </span>
+
+                </h2>
+
+                <p data-i18n="lessonInstructions">
+                    Study a lesson, earn experience points and prepare for your quiz.
+                </p>
+
+            </div>
+
+            <div class="lesson-grid" id="lessonGrid"></div>
+
+            <noscript>
+                Please enable JavaScript to access the medical lessons.
+            </noscript>
+
+        </section>
+
+    </main>
+
+    <!-- INTERACTIVE LESSON WINDOW -->
+
+    <dialog class="lesson-dialog" id="lessonDialog" aria-labelledby="dialogTitle">
+
+        <button type="button" class="dialog-close" id="closeLesson" aria-label="Close">
+            &times;
+        </button>
+
+        <img class="dialog-image" id="dialogImage" alt="">
+
+        <div class="dialog-content">
+
+            <span class="eyebrow" id="dialogNumber"></span>
+
+            <h2 id="dialogTitle"></h2>
+
+            <p id="dialogDescription"></p>
+
+            <h3 data-i18n="whatYouLearn">
+                What You Will Learn
+            </h3>
+
+            <ul id="dialogFacts"></ul>
+
+            <div class="dialog-actions">
+
+                <button type="button" class="btn btn-primary" id="completeLessonButton">
+                    Complete Lesson +50 XP
+                </button>
+
+                <a href="quiz.html" class="btn btn-secondary" id="lessonQuizButton" hidden data-i18n="takeChallenge">
+                    Take the Challenge
+                </a>
+
+            </div>
+
+            <div class="reward-message" id="lessonReward" role="status"></div>
+
+        </div>
+
+    </dialog>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <h3>DR. GODWILL</h3>
+
+            <p data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </p>
+
+        </div>
+
+        <div class="footer-motto">
+
+            <span data-i18n="mottoLearn">Learn.</span>
+            <span data-i18n="mottoCare">Care.</span>
+            <span data-i18n="mottoHeal">Heal.</span>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+
+        </div>
+
+        <p class="education-notice" data-i18n="educationNotice">
+            Educational simulations only. Not medical training or advice.
+        </p>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 DR. GODWILL ACADEMY</p>
+
+            <p>
+                <span data-i18n="poweredBy">Powered by</span>
+                <strong>GODZYA GROUP</strong>
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- SHARED SYSTEMS -->
+
+    <script src="progress.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <!-- MEDICAL LESSON ENGINE -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            "use strict";
+
+            const interfaceText = {
+
+                en: {
+                    academyEyebrow: "YOUR MEDICAL CLASSROOM",
+                    academyTitle: "Medical",
+                    academyTitleAccent: "Academy",
+                    academyIntro: "Explore 12 fascinating medical lessons and discover how the human body works.",
+                    learningModules: "12 LEARNING MODULES",
+                    chooseYour: "Choose Your",
+                    medicalLesson: "Medical Lesson",
+                    lessonInstructions: "Study a lesson, earn experience points and prepare for your quiz.",
+                    whatYouLearn: "What You Will Learn",
+                    lesson: "LESSON",
+                    startLesson: "Start Lesson",
+                    reviewLesson: "Review Lesson",
+                    notCompleted: "Not completed",
+                    completed: "Completed",
+                    completeLesson: "Complete Lesson +50 XP",
+                    reward: "Excellent work! You earned 50 XP.",
+                    alreadyCompleted: "You have completed this lesson.",
+                    close: "Close",
+                    title: "Medical Academy"
+                },
+
+                fr: {
+                    academyEyebrow: "TA SALLE DE CLASSE MÉDICALE",
+                    academyTitle: "Académie",
+                    academyTitleAccent: "Médicale",
+                    academyIntro: "Explore 12 leçons médicales fascinantes et découvre le fonctionnement du corps humain.",
+                    learningModules: "12 MODULES D'APPRENTISSAGE",
+                    chooseYour: "Choisis ta",
+                    medicalLesson: "Leçon médicale",
+                    lessonInstructions: "Étudie une leçon, gagne des points et prépare ton quiz.",
+                    whatYouLearn: "Ce que tu vas apprendre",
+                    lesson: "LEÇON",
+                    startLesson: "Commencer la leçon",
+                    reviewLesson: "Revoir la leçon",
+                    notCompleted: "Non terminée",
+                    completed: "Terminée",
+                    completeLesson: "Terminer la leçon +50 XP",
+                    reward: "Excellent travail ! Tu as gagné 50 XP.",
+                    alreadyCompleted: "Tu as terminé cette leçon.",
+                    close: "Fermer",
+                    title: "Académie médicale"
+                },
+
+                af: {
+                    academyEyebrow: "JOU MEDIESE KLASKAMER",
+                    academyTitle: "Mediese",
+                    academyTitleAccent: "Akademie",
+                    academyIntro: "Verken 12 boeiende mediese lesse en ontdek hoe die menslike liggaam werk.",
+                    learningModules: "12 LEERMODULES",
+                    chooseYour: "Kies jou",
+                    medicalLesson: "Mediese les",
+                    lessonInstructions: "Bestudeer 'n les, verdien punte en berei voor vir jou vasvra.",
+                    whatYouLearn: "Wat jy sal leer",
+                    lesson: "LES",
+                    startLesson: "Begin les",
+                    reviewLesson: "Hersien les",
+                    notCompleted: "Nie voltooi nie",
+                    completed: "Voltooi",
+                    completeLesson: "Voltooi les +50 XP",
+                    reward: "Uitstekende werk! Jy het 50 XP verdien.",
+                    alreadyCompleted: "Jy het hierdie les voltooi.",
+                    close: "Maak toe",
+                    title: "Mediese akademie"
+                },
+
+                es: {
+                    academyEyebrow: "TU AULA MÉDICA",
+                    academyTitle: "Academia",
+                    academyTitleAccent: "Médica",
+                    academyIntro: "Explora 12 fascinantes lecciones médicas y descubre cómo funciona el cuerpo humano.",
+                    learningModules: "12 MÓDULOS DE APRENDIZAJE",
+                    chooseYour: "Elige tu",
+                    medicalLesson: "Lección médica",
+                    lessonInstructions: "Estudia una lección, gana puntos y prepárate para tu cuestionario.",
+                    whatYouLearn: "Lo que aprenderás",
+                    lesson: "LECCIÓN",
+                    startLesson: "Comenzar lección",
+                    reviewLesson: "Repasar lección",
+                    notCompleted: "Sin completar",
+                    completed: "Completada",
+                    completeLesson: "Completar lección +50 XP",
+                    reward: "¡Excelente trabajo! Has ganado 50 XP.",
+                    alreadyCompleted: "Has completado esta lección.",
+                    close: "Cerrar",
+                    title: "Academia médica"
+                }
+
+            };
+
+            /* =============================
+               12 MEDICAL LESSONS
+               ============================= */
+
+            const lessons = [
+
+                {
+                    id: "human-body",
+                    image: "human-body.webp",
+
+                    en: [
+                        "The Human Body",
+                        "Discover the amazing systems that keep your body alive.",
+                        "The body is made of trillions of cells.",
+                        "Cells form tissues, and tissues form organs.",
+                        "Organs work together in body systems.",
+                        "Food, water, sleep and movement support good health."
+                    ],
+
+                    fr: [
+                        "Le corps humain",
+                        "Découvre les systèmes extraordinaires qui maintiennent ton corps en vie.",
+                        "Le corps est composé de milliers de milliards de cellules.",
+                        "Les cellules forment les tissus, qui forment les organes.",
+                        "Les organes travaillent ensemble dans différents systèmes.",
+                        "L'alimentation, l'eau, le sommeil et l'activité favorisent la santé."
+                    ],
+
+                    af: [
+                        "Die menslike liggaam",
+                        "Ontdek die wonderlike stelsels wat jou liggaam aan die lewe hou.",
+                        "Die liggaam bestaan uit biljoene selle.",
+                        "Selle vorm weefsels en weefsels vorm organe.",
+                        "Organe werk saam in liggaamstelsels.",
+                        "Kos, water, slaap en beweging ondersteun goeie gesondheid."
+                    ],
+
+                    es: [
+                        "El cuerpo humano",
+                        "Descubre los increíbles sistemas que mantienen vivo tu cuerpo.",
+                        "El cuerpo está formado por billones de células.",
+                        "Las células forman tejidos y los tejidos forman órganos.",
+                        "Los órganos trabajan juntos en sistemas corporales.",
+                        "La alimentación, el agua, el sueño y el movimiento favorecen la salud."
+                    ]
+
+                },
+
+                {
+                    id: "skeleton",
+                    image: "skeleton.webp",
+
+                    en: [
+                        "The Skeleton",
+                        "Learn how bones support and protect your body.",
+                        "An adult human usually has 206 bones.",
+                        "The skull protects the brain.",
+                        "The ribs protect the heart and lungs.",
+                        "Joints allow bones to move."
+                    ],
+
+                    fr: [
+                        "Le squelette",
+                        "Apprends comment les os soutiennent et protègent ton corps.",
+                        "Un adulte possède généralement 206 os.",
+                        "Le crâne protège le cerveau.",
+                        "Les côtes protègent le cœur et les poumons.",
+                        "Les articulations permettent aux os de bouger."
+                    ],
+
+                    af: [
+                        "Die skelet",
+                        "Leer hoe bene jou liggaam ondersteun en beskerm.",
+                        "'n Volwassene het gewoonlik 206 bene.",
+                        "Die skedel beskerm die brein.",
+                        "Die ribbes beskerm die hart en longe.",
+                        "Gewrigte laat bene beweeg."
+                    ],
+
+                    es: [
+                        "El esqueleto",
+                        "Aprende cómo los huesos sostienen y protegen tu cuerpo.",
+                        "Un adulto normalmente tiene 206 huesos.",
+                        "El cráneo protege el cerebro.",
+                        "Las costillas protegen el corazón y los pulmones.",
+                        "Las articulaciones permiten el movimiento de los huesos."
+                    ]
+
+                },
+
+                {
+                    id: "heart",
+                    image: "heart.webp",
+
+                    en: [
+                        "The Heart",
+                        "Discover the powerful muscle that pumps blood.",
+                        "The heart has four chambers.",
+                        "It pumps blood around the body.",
+                        "Blood carries oxygen and nutrients.",
+                        "The heart usually beats faster during exercise."
+                    ],
+
+                    fr: [
+                        "Le cœur",
+                        "Découvre le muscle puissant qui pompe le sang.",
+                        "Le cœur possède quatre cavités.",
+                        "Il fait circuler le sang dans le corps.",
+                        "Le sang transporte l'oxygène et les nutriments.",
+                        "Le cœur bat généralement plus vite pendant l'effort."
+                    ],
+
+                    af: [
+                        "Die hart",
+                        "Ontdek die kragtige spier wat bloed pomp.",
+                        "Die hart het vier kamers.",
+                        "Dit pomp bloed deur die liggaam.",
+                        "Bloed vervoer suurstof en voedingstowwe.",
+                        "Die hart klop gewoonlik vinniger tydens oefening."
+                    ],
+
+                    es: [
+                        "El corazón",
+                        "Descubre el poderoso músculo que bombea sangre.",
+                        "El corazón tiene cuatro cavidades.",
+                        "Bombea sangre por todo el cuerpo.",
+                        "La sangre transporta oxígeno y nutrientes.",
+                        "El corazón suele latir más rápido durante el ejercicio."
+                    ]
+
+                },
+
+                {
+                    id: "lungs",
+                    image: "lungs.webp",
+
+                    en: [
+                        "The Lungs",
+                        "Explore how your body breathes.",
+                        "Humans normally have two lungs.",
+                        "Oxygen passes from the lungs into the blood.",
+                        "Carbon dioxide passes from the blood into the lungs.",
+                        "The diaphragm helps you breathe."
+                    ],
+
+                    fr: [
+                        "Les poumons",
+                        "Découvre comment ton corps respire.",
+                        "Les humains possèdent normalement deux poumons.",
+                        "L'oxygène passe des poumons vers le sang.",
+                        "Le dioxyde de carbone passe du sang vers les poumons.",
+                        "Le diaphragme aide à respirer."
+                    ],
+
+                    af: [
+                        "Die longe",
+                        "Ontdek hoe jou liggaam asemhaal.",
+                        "Mense het gewoonlik twee longe.",
+                        "Suurstof beweeg van die longe na die bloed.",
+                        "Koolstofdioksied beweeg van die bloed na die longe.",
+                        "Die diafragma help jou asemhaal."
+                    ],
+
+                    es: [
+                        "Los pulmones",
+                        "Descubre cómo respira tu cuerpo.",
+                        "Los humanos normalmente tienen dos pulmones.",
+                        "El oxígeno pasa de los pulmones a la sangre.",
+                        "El dióxido de carbono pasa de la sangre a los pulmones.",
+                        "El diafragma ayuda a respirar."
+                    ]
+
+                },
+
+                {
+                    id: "brain",
+                    image: "brain.webp",
+
+                    en: [
+                        "The Brain",
+                        "Meet your body's remarkable control centre.",
+                        "The brain helps control movement and thinking.",
+                        "Nerves carry messages around the body.",
+                        "The skull protects the brain.",
+                        "Sleep supports memory and learning."
+                    ],
+
+                    fr: [
+                        "Le cerveau",
+                        "Découvre le remarquable centre de commande du corps.",
+                        "Le cerveau aide à contrôler les mouvements et la pensée.",
+                        "Les nerfs transmettent des messages dans le corps.",
+                        "Le crâne protège le cerveau.",
+                        "Le sommeil favorise la mémoire et l'apprentissage."
+                    ],
+
+                    af: [
+                        "Die brein",
+                        "Ontdek jou liggaam se merkwaardige beheersentrum.",
+                        "Die brein help om beweging en denke te beheer.",
+                        "Senuwees dra boodskappe deur die liggaam.",
+                        "Die skedel beskerm die brein.",
+                        "Slaap ondersteun geheue en leer."
+                    ],
+
+                    es: [
+                        "El cerebro",
+                        "Conoce el extraordinario centro de control del cuerpo.",
+                        "El cerebro ayuda a controlar el movimiento y el pensamiento.",
+                        "Los nervios transmiten mensajes por el cuerpo.",
+                        "El cráneo protege el cerebro.",
+                        "El sueño favorece la memoria y el aprendizaje."
+                    ]
+
+                },
+
+                {
+                    id: "digestion",
+                    image: "digestion.webp",
+
+                    en: [
+                        "Digestion",
+                        "Follow the journey of food through your body.",
+                        "Digestion begins in the mouth.",
+                        "The stomach mixes food with digestive juices.",
+                        "The small intestine absorbs most nutrients.",
+                        "The large intestine absorbs water."
+                    ],
+
+                    fr: [
+                        "La digestion",
+                        "Suis le voyage des aliments dans ton corps.",
+                        "La digestion commence dans la bouche.",
+                        "L'estomac mélange les aliments avec les sucs digestifs.",
+                        "L'intestin grêle absorbe la plupart des nutriments.",
+                        "Le gros intestin absorbe de l'eau."
+                    ],
+
+                    af: [
+                        "Vertering",
+                        "Volg die reis van kos deur jou liggaam.",
+                        "Vertering begin in die mond.",
+                        "Die maag meng kos met verteringsappe.",
+                        "Die dunderm absorbeer die meeste voedingstowwe.",
+                        "Die dikderm absorbeer water."
+                    ],
+
+                    es: [
+                        "La digestión",
+                        "Sigue el viaje de los alimentos por tu cuerpo.",
+                        "La digestión comienza en la boca.",
+                        "El estómago mezcla los alimentos con jugos digestivos.",
+                        "El intestino delgado absorbe la mayoría de los nutrientes.",
+                        "El intestino grueso absorbe agua."
+                    ]
+
+                },
+
+                {
+                    id: "muscles",
+                    image: "muscles.webp",
+
+                    en: [
+                        "Muscles",
+                        "Discover what makes your body move.",
+                        "Skeletal muscles help move bones.",
+                        "Muscles can contract and relax.",
+                        "The heart is made of cardiac muscle.",
+                        "Physical activity helps maintain healthy muscles."
+                    ],
+
+                    fr: [
+                        "Les muscles",
+                        "Découvre ce qui permet à ton corps de bouger.",
+                        "Les muscles squelettiques font bouger les os.",
+                        "Les muscles peuvent se contracter et se relâcher.",
+                        "Le cœur est composé de muscle cardiaque.",
+                        "L'activité physique aide à maintenir les muscles en bonne santé."
+                    ],
+
+                    af: [
+                        "Spiere",
+                        "Ontdek wat jou liggaam laat beweeg.",
+                        "Skeletspiere help om bene te beweeg.",
+                        "Spiere kan saamtrek en ontspan.",
+                        "Die hart bestaan uit hartspierweefsel.",
+                        "Fisieke aktiwiteit help om spiere gesond te hou."
+                    ],
+
+                    es: [
+                        "Los músculos",
+                        "Descubre qué permite que tu cuerpo se mueva.",
+                        "Los músculos esqueléticos ayudan a mover los huesos.",
+                        "Los músculos pueden contraerse y relajarse.",
+                        "El corazón está formado por músculo cardíaco.",
+                        "La actividad física ayuda a mantener los músculos saludables."
+                    ]
+
+                },
+
+                {
+                    id: "blood",
+                    image: "blood.webp",
+
+                    en: [
+                        "Blood",
+                        "Meet the tiny components travelling through your blood vessels.",
+                        "Red blood cells carry oxygen.",
+                        "White blood cells help defend against infections.",
+                        "Platelets help blood clot.",
+                        "Plasma is the liquid part of blood."
+                    ],
+
+                    fr: [
+                        "Le sang",
+                        "Découvre les petits éléments qui circulent dans les vaisseaux sanguins.",
+                        "Les globules rouges transportent l'oxygène.",
+                        "Les globules blancs aident à combattre les infections.",
+                        "Les plaquettes participent à la coagulation.",
+                        "Le plasma est la partie liquide du sang."
+                    ],
+
+                    af: [
+                        "Bloed",
+                        "Ontdek die klein komponente wat deur jou bloedvate beweeg.",
+                        "Rooibloedselle vervoer suurstof.",
+                        "Witbloedselle help om infeksies te beveg.",
+                        "Bloedplaatjies help bloed stol.",
+                        "Plasma is die vloeibare deel van bloed."
+                    ],
+
+                    es: [
+                        "La sangre",
+                        "Conoce los pequeños componentes que viajan por tus vasos sanguíneos.",
+                        "Los glóbulos rojos transportan oxígeno.",
+                        "Los glóbulos blancos ayudan a combatir infecciones.",
+                        "Las plaquetas ayudan a coagular la sangre.",
+                        "El plasma es la parte líquida de la sangre."
+                    ]
+
+                },
+
+                {
+                    id: "germs",
+                    image: "germs.webp",
+
+                    en: [
+                        "Germs and Hygiene",
+                        "Learn about microorganisms and healthy habits.",
+                        "Many microorganisms are too small to see without a microscope.",
+                        "Some microorganisms can cause illness.",
+                        "Many bacteria are harmless or helpful.",
+                        "Washing hands with soap helps reduce the spread of germs."
+                    ],
+
+                    fr: [
+                        "Microbes et hygiène",
+                        "Découvre les micro-organismes et les bonnes habitudes.",
+                        "De nombreux micro-organismes sont invisibles sans microscope.",
+                        "Certains micro-organismes peuvent provoquer des maladies.",
+                        "De nombreuses bactéries sont inoffensives ou utiles.",
+                        "Se laver les mains avec du savon limite la propagation des microbes."
+                    ],
+
+                    af: [
+                        "Kieme en higiëne",
+                        "Leer oor mikroörganismes en gesonde gewoontes.",
+                        "Baie mikroörganismes is te klein om sonder 'n mikroskoop te sien.",
+                        "Sommige mikroörganismes kan siektes veroorsaak.",
+                        "Baie bakterieë is onskadelik of nuttig.",
+                        "Handewas met seep help om die verspreiding van kieme te beperk."
+                    ],
+
+                    es: [
+                        "Gérmenes e higiene",
+                        "Aprende sobre los microorganismos y los hábitos saludables.",
+                        "Muchos microorganismos son demasiado pequeños para verse sin microscopio.",
+                        "Algunos microorganismos pueden causar enfermedades.",
+                        "Muchas bacterias son inofensivas o beneficiosas.",
+                        "Lavarse las manos con jabón ayuda a reducir la propagación de gérmenes."
+                    ]
+
+                },
+
+                {
+                    id: "first-aid",
+                    image: "first-aid.webp",
+
+                    en: [
+                        "First Aid Awareness",
+                        "Learn how to recognise danger and ask for help.",
+                        "Always tell a trusted adult when someone is injured.",
+                        "Stay away from dangerous objects and unsafe areas.",
+                        "Emergency services help people in serious emergencies.",
+                        "Never give medicine or attempt medical procedures on your own."
+                    ],
+
+                    fr: [
+                        "Sensibilisation aux premiers secours",
+                        "Apprends à reconnaître le danger et à demander de l'aide.",
+                        "Préviens toujours un adulte de confiance si quelqu'un est blessé.",
+                        "Éloigne-toi des objets dangereux et des zones à risque.",
+                        "Les services d'urgence aident les personnes en situation grave.",
+                        "Ne donne jamais de médicaments et ne pratique aucun geste médical seul."
+                    ],
+
+                    af: [
+                        "Noodhulpbewustheid",
+                        "Leer om gevaar te herken en hulp te vra.",
+                        "Vertel altyd 'n betroubare volwassene wanneer iemand beseer is.",
+                        "Bly weg van gevaarlike voorwerpe en onveilige gebiede.",
+                        "Nooddienste help mense in ernstige noodgevalle.",
+                        "Moet nooit self medisyne gee of mediese prosedures uitvoer nie."
+                    ],
+
+                    es: [
+                        "Introducción a los primeros auxilios",
+                        "Aprende a reconocer el peligro y pedir ayuda.",
+                        "Avisa siempre a un adulto de confianza si alguien está herido.",
+                        "Aléjate de objetos peligrosos y zonas inseguras.",
+                        "Los servicios de emergencia ayudan en situaciones graves.",
+                        "Nunca administres medicamentos ni realices procedimientos médicos por tu cuenta."
+                    ]
+
+                },
+
+                {
+                    id: "instruments",
+                    image: "instruments.webp",
+
+                    en: [
+                        "Medical Instruments",
+                        "Discover the tools healthcare professionals use.",
+                        "A stethoscope helps doctors listen to body sounds.",
+                        "A thermometer measures temperature.",
+                        "A microscope magnifies tiny objects.",
+                        "Medical instruments must be used safely by trained people."
+                    ],
+
+                    fr: [
+                        "Les instruments médicaux",
+                        "Découvre les outils utilisés par les professionnels de santé.",
+                        "Un stéthoscope permet d'écouter les sons du corps.",
+                        "Un thermomètre mesure la température.",
+                        "Un microscope agrandit les objets minuscules.",
+                        "Les instruments médicaux doivent être utilisés en sécurité par des personnes formées."
+                    ],
+
+                    af: [
+                        "Mediese instrumente",
+                        "Ontdek die gereedskap wat gesondheidswerkers gebruik.",
+                        "'n Stetoskoop help dokters om na liggaamsgeluide te luister.",
+                        "'n Termometer meet temperatuur.",
+                        "'n Mikroskoop vergroot klein voorwerpe.",
+                        "Mediese instrumente moet veilig deur opgeleide mense gebruik word."
+                    ],
+
+                    es: [
+                        "Instrumentos médicos",
+                        "Descubre las herramientas de los profesionales de la salud.",
+                        "Un estetoscopio permite escuchar los sonidos del cuerpo.",
+                        "Un termómetro mide la temperatura.",
+                        "Un microscopio amplía objetos diminutos.",
+                        "Los instrumentos médicos deben utilizarse de forma segura por personas capacitadas."
+                    ]
+
+                },
+
+                {
+                    id: "surgery",
+                    image: "junior-surgeon.webp",
+
+                    en: [
+                        "Introduction to Surgery",
+                        "Discover how surgeons and medical teams help patients.",
+                        "Surgeons are doctors with specialised training.",
+                        "Surgery can help treat certain injuries and illnesses.",
+                        "Medical teams work together to protect patients.",
+                        "Real surgery requires professional training and specialised facilities."
+                    ],
+
+                    fr: [
+                        "Introduction à la chirurgie",
+                        "Découvre comment les chirurgiens et les équipes médicales aident les patients.",
+                        "Les chirurgiens sont des médecins spécialisés.",
+                        "La chirurgie peut traiter certaines blessures et maladies.",
+                        "Les équipes médicales collaborent pour protéger les patients.",
+                        "La chirurgie réelle nécessite une formation professionnelle et des installations spécialisées."
+                    ],
+
+                    af: [
+                        "Inleiding tot chirurgie",
+                        "Ontdek hoe chirurge en mediese spanne pasiënte help.",
+                        "Chirurge is dokters met gespesialiseerde opleiding.",
+                        "Chirurgie kan sekere beserings en siektes behandel.",
+                        "Mediese spanne werk saam om pasiënte te beskerm.",
+                        "Werklike chirurgie vereis professionele opleiding en gespesialiseerde fasiliteite."
+                    ],
+
+                    es: [
+                        "Introducción a la cirugía",
+                        "Descubre cómo los cirujanos y los equipos médicos ayudan a los pacientes.",
+                        "Los cirujanos son médicos con formación especializada.",
+                        "La cirugía puede tratar ciertas lesiones y enfermedades.",
+                        "Los equipos médicos colaboran para proteger a los pacientes.",
+                        "La cirugía real requiere formación profesional e instalaciones especializadas."
+                    ]
+
+                }
+
+            ];
+
+            /* =============================
+               INTERFACE ENGINE
+               ============================= */
+
+            const grid = document.getElementById("lessonGrid");
+            const dialog = document.getElementById("lessonDialog");
+            const completeButton = document.getElementById("completeLessonButton");
+            const quizButton = document.getElementById("lessonQuizButton");
+            const rewardMessage = document.getElementById("lessonReward");
+
+            let selectedLesson = null;
+            let rewardEarned = false;
+
+            function getLanguage() {
+
+                return window.AcademyLanguage.getLanguage();
+
+            }
+
+            function t(key) {
+
+                return interfaceText[getLanguage()]?.[key]
+                    || interfaceText.en[key]
+                    || key;
+
+            }
+
+            function getLessonContent(lesson) {
+
+                return lesson[getLanguage()] || lesson.en;
+
+            }
+
+            function updateProgress() {
+
+                const progress = window.AcademyProgress.getProgress();
+
+                const count = progress.completedLessons.length;
+
+                document.getElementById("academyProgressCount")
+                    .textContent = `${count}/12`;
+
+                document.getElementById("academyProgressFill")
+                    .style.width = `${count / 12 * 100}%`;
+
+                document.getElementById("academyProgressTrack")
+                    .setAttribute("aria-valuenow", count);
+
+            }
+
+            function renderLessons() {
+
+                grid.replaceChildren();
+
+                lessons.forEach((lesson, index) => {
+
+                    const content = getLessonContent(lesson);
+
+                    const completed =
+                        window.AcademyProgress.isLessonCompleted(lesson.id);
+
+                    const card = document.createElement("article");
+
+                    card.className = "lesson-card";
+
+                    card.innerHTML = `
+                        <img src="images/${lesson.image}" alt="" loading="lazy">
+
+                        <div class="lesson-card-content">
+
+                            <span class="lesson-number">
+                                ${t("lesson")} ${String(index + 1).padStart(2,"0")}
+                            </span>
+
+                            <h3></h3>
+
+                            <p></p>
+
+                            <span class="lesson-status ${completed ? "completed" : ""}">
+                                ${completed ? t("completed") : t("notCompleted")}
+                            </span>
+
+                            <button type="button" class="btn btn-primary">
+                                ${completed ? t("reviewLesson") : t("startLesson")}
+                            </button>
+
+                        </div>
+                    `;
+
+                    card.querySelector("h3").textContent = content[0];
+
+                    card.querySelector("p").textContent = content[1];
+
+                    card.querySelector("button").addEventListener("click", () => {
+
+                        selectedLesson = lesson;
+
+                        rewardEarned = false;
+
+                        renderDialog();
+
+                        dialog.showModal();
+
+                    });
+
+                    grid.appendChild(card);
+
+                });
+
+                updateProgress();
+
+            }
+
+            function renderDialog() {
+
+                if (!selectedLesson) return;
+
+                const content = getLessonContent(selectedLesson);
+
+                const completed =
+                    window.AcademyProgress.isLessonCompleted(selectedLesson.id);
+
+                const index = lessons.indexOf(selectedLesson);
+
+                document.getElementById("dialogImage").src =
+                    `images/${selectedLesson.image}`;
+
+                document.getElementById("dialogNumber").textContent =
+                    `${t("lesson")} ${String(index + 1).padStart(2,"0")}`;
+
+                document.getElementById("dialogTitle").textContent =
+                    content[0];
+
+                document.getElementById("dialogDescription").textContent =
+                    content[1];
+
+                const facts = document.getElementById("dialogFacts");
+
+                facts.replaceChildren();
+
+                content.slice(2).forEach(fact => {
+
+                    const li = document.createElement("li");
+
+                    li.textContent = fact;
+
+                    facts.appendChild(li);
+
+                });
+
+                completeButton.textContent =
+                    completed ? t("completed") : t("completeLesson");
+
+                completeButton.disabled = completed;
+
+                completeButton.style.opacity =
+                    completed ? ".6" : "1";
+
+                quizButton.hidden = !completed;
+
+                quizButton.style.display =
+                    completed ? "inline-flex" : "none";
+
+                quizButton.href =
+                    `quiz.html?lesson=${encodeURIComponent(selectedLesson.id)}`;
+
+                rewardMessage.textContent =
+                    rewardEarned
+                        ? t("reward")
+                        : completed
+                            ? t("alreadyCompleted")
+                            : "";
+
+            }
+
+            completeButton.addEventListener("click", () => {
+
+                if (!selectedLesson) return;
+
+                const result =
+                    window.AcademyProgress.completeLesson(selectedLesson.id);
+
+                if (!result.success) return;
+
+                rewardEarned = result.earnedXP > 0;
+
+                renderDialog();
+
+            });
+
+            document.getElementById("closeLesson")
+                .addEventListener("click", () => {
+
+                    dialog.close();
+
+                });
+
+            dialog.addEventListener("click", event => {
+
+                if (event.target === dialog) {
+
+                    const rect = dialog.getBoundingClientRect();
+
+                    if (
+                        event.clientX < rect.left ||
+                        event.clientX > rect.right ||
+                        event.clientY < rect.top ||
+                        event.clientY > rect.bottom
+                    ) {
+
+                        dialog.close();
+
+                    }
+
+                }
+
+            });
+
+            function refreshLanguage() {
+
+                document.title = `${t("title")} | Dr. Godwill`;
+
+                document.getElementById("closeLesson")
+                    .setAttribute("aria-label", t("close"));
+
+                renderLessons();
+
+                if (dialog.open) {
+
+                    renderDialog();
+
+                }
+
+            }
+
+            window.AcademyLanguage.addTranslations(interfaceText);
+
+            document.addEventListener(
+                "academyLanguageChanged",
+                refreshLanguage
+            );
+
+            document.addEventListener(
+                "academyProgressChanged",
+                () => {
+
+                    renderLessons();
+
+                    if (dialog.open) {
+
+                        renderDialog();
+
+                    }
+
+                }
+            );
+
+            refreshLanguage();
+
+        });
+
+    </script>
+
+</body>
+</html>
