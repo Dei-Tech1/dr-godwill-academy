@@ -1,1 +1,1701 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Quizzes | Dr. Godwill</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.quiz-hero {
+    min-height: 460px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background:
+        linear-gradient(90deg,rgba(3,13,28,.96),rgba(3,13,28,.25)),
+        url("images/quiz.webp") center/cover;
+}
+
+.quiz-hero-content {
+    max-width: 650px;
+}
+
+.quiz-hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.quiz-hero .accent,
+.quiz-section .accent {
+    color: #00d9ff;
+}
+
+.quiz-hero p {
+    color: #afc3da;
+    margin-bottom: 28px;
+}
+
+.quiz-section {
+    width: 88%;
+    max-width: 1400px;
+    margin: 65px auto;
+}
+
+.quiz-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.quiz-stat {
+    padding: 25px;
+    text-align: center;
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.18);
+    border-radius: 15px;
+}
+
+.quiz-stat strong {
+    display: block;
+    color: #00d9ff;
+    font-size: 32px;
+}
+
+.quiz-stat span {
+    color: #afc3da;
+    font-size: 13px;
+}
+
+.quiz-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.quiz-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 18px;
+}
+
+.quiz-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.quiz-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.quiz-card-content h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.quiz-card-content p {
+    color: #afc3da;
+    margin-bottom: 15px;
+}
+
+.quiz-status {
+    color: #f5c76b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.quiz-status.passed {
+    color: #50e3b3;
+}
+
+.quiz-card .btn {
+    margin-top: auto;
+}
+
+.quiz-dialog {
+    width: min(800px,94%);
+    max-height: 90vh;
+    margin: auto;
+    padding: 35px;
+    background: #06172e;
+    color: white;
+    border: 1px solid rgba(0,217,255,.35);
+    border-radius: 20px;
+    overflow-y: auto;
+}
+
+.quiz-dialog::backdrop {
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(6px);
+}
+
+.quiz-close {
+    display: block;
+    margin-left: auto;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #00d9ff;
+    border-radius: 50%;
+    color: white;
+    background: #0b2340;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.quiz-dialog h2 {
+    color: #00d9ff;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.question-counter {
+    color: #afc3da;
+    font-size: 13px;
+    margin: 15px 0;
+}
+
+.quiz-track {
+    height: 8px;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.quiz-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#00d9ff,#50e3b3);
+    transition: width .3s ease;
+}
+
+.question-text {
+    font-size: 22px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 12px;
+}
+
+.quiz-option {
+    width: 100%;
+    padding: 17px;
+    text-align: left;
+    color: white;
+    background: #0b2340;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.quiz-option:hover:not(:disabled) {
+    border-color: #00d9ff;
+}
+
+.quiz-option.correct {
+    border-color: #50e3b3;
+    color: #50e3b3;
+    background: rgba(80,227,179,.1);
+}
+
+.quiz-option.incorrect {
+    border-color: #ff7b7b;
+    background: rgba(255,123,123,.08);
+}
+
+.quiz-feedback {
+    color: #afc3da;
+    margin: 20px 0;
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.result-score {
+    font-size: 70px;
+    font-weight: 800;
+    color: #00d9ff;
+}
+
+.result-message {
+    color: #afc3da;
+    margin: 15px 0;
+}
+
+.result-rewards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.reward-card {
+    background: #0b2340;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(0,217,255,.15);
+}
+
+.reward-card strong {
+    display: block;
+    color: #f5c76b;
+    font-size: 25px;
+}
+
+.result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+    .quiz-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:600px) {
+    .quiz-hero {
+        min-height: 400px;
+        text-align: center;
+        background-position: 65% center;
+    }
+
+    .quiz-section {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .quiz-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-dashboard {
+        gap: 8px;
+    }
+
+    .quiz-stat {
+        padding: 15px 8px;
+    }
+
+    .quiz-stat strong {
+        font-size: 24px;
+    }
+
+    .quiz-stat span {
+        font-size: 11px;
+    }
+
+    .quiz-dialog {
+        padding: 22px;
+    }
+
+    .question-text {
+        font-size: 19px;
+    }
+
+    .result-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .quiz-fill {
+        transition: none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="index.html" class="brand">
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+        <div class="brand-text">
+            <strong>DR. GODWILL</strong>
+            <span data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </span>
+        </div>
+    </a>
+
+    <nav class="navigation" id="navigation">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+        <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+        <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+        <a href="quiz.html" class="active" data-i18n="navQuiz">Quizzes</a>
+        <a href="games.html" data-i18n="navGames">Games</a>
+        <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="language-switch" aria-label="Choose language">
+
+            <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                <img src="https://flagcdn.com/w80/gb.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/fr.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/za.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/es.png" alt="">
+            </button>
+
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="quiz-hero">
+
+        <div class="quiz-hero-content">
+
+            <span class="eyebrow" data-i18n="quizEyebrow">
+                TEST YOUR MEDICAL KNOWLEDGE
+            </span>
+
+            <h1>
+                <span data-i18n="quizTitle">Medical</span>
+                <span class="accent" data-i18n="quizAccent">Quizzes</span>
+            </h1>
+
+            <p data-i18n="quizIntro">
+                Complete your lessons, test your knowledge, earn medical badges and unlock exciting educational games.
+            </p>
+
+            <a href="#quizCentre" class="btn btn-primary" data-i18n="enterQuiz">
+                Enter Quiz Centre
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- QUIZ CENTRE -->
+
+    <section class="quiz-section" id="quizCentre">
+
+        <div class="quiz-dashboard">
+
+            <div class="quiz-stat">
+                <strong id="passedCount">0/12</strong>
+                <span data-i18n="quizzesPassed">Quizzes Passed</span>
+            </div>
+
+            <div class="quiz-stat">
+                <strong id="perfectCount">0</strong>
+                <span data-i18n="perfectScores">Perfect Scores</span>
+            </div>
+
+            <div class="quiz-stat">
+                <strong id="quizXP">0</strong>
+                <span data-i18n="experiencePoints">Experience Points</span>
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+
+            <span class="eyebrow" data-i18n="quizChallenge">
+                YOUR MEDICAL CHALLENGE
+            </span>
+
+            <h2>
+                <span data-i18n="chooseQuiz">Choose Your</span>
+                <span class="accent" data-i18n="quizWord">Quiz</span>
+            </h2>
+
+            <p data-i18n="quizInstructions">
+                Answer at least 8 out of 10 questions correctly to unlock a medical game.
+            </p>
+
+        </div>
+
+        <div class="quiz-grid" id="quizGrid"></div>
+
+    </section>
+
+</main>
+
+<!-- QUIZ WINDOW -->
+
+<dialog class="quiz-dialog" id="quizDialog" aria-labelledby="activeQuizTitle">
+
+    <button type="button" class="quiz-close" id="closeQuiz" aria-label="Close">
+        &times;
+    </button>
+
+    <h2 id="activeQuizTitle"></h2>
+
+    <div id="questionPanel">
+
+        <p class="question-counter" id="questionCounter"></p>
+
+        <div class="quiz-track">
+            <div class="quiz-fill" id="quizFill"></div>
+        </div>
+
+        <h3 class="question-text" id="questionText"></h3>
+
+        <div class="quiz-options" id="quizOptions"></div>
+
+        <p class="quiz-feedback" id="quizFeedback" role="status"></p>
+
+        <button type="button" class="btn btn-primary" id="nextQuestion" hidden>
+            Next Question
+        </button>
+
+    </div>
+
+    <!-- RESULTS -->
+
+    <div class="quiz-result" id="resultPanel" hidden>
+
+        <h3 id="resultTitle"></h3>
+
+        <div class="result-score" id="resultScore">0%</div>
+
+        <p id="resultCorrect"></p>
+
+        <p class="result-message" id="resultMessage"></p>
+
+        <div class="result-rewards">
+
+            <div class="reward-card">
+                <strong id="earnedXP">+0 XP</strong>
+                <span data-i18n="xpEarned">XP Earned</span>
+            </div>
+
+            <div class="reward-card">
+                <strong id="earnedBadge">0</strong>
+                <span data-i18n="medicalBadges">Medical Badges</span>
+            </div>
+
+        </div>
+
+        <p id="gameStatus" role="status"></p>
+
+        <div class="result-actions">
+
+            <button type="button" class="btn btn-primary" id="retryQuiz" data-i18n="retryQuiz">
+                Try Again
+            </button>
+
+            <a href="games.html" class="btn btn-primary" id="playGame" hidden data-i18n="playGame">
+                Play Medical Game
+            </a>
+
+            <button type="button" class="btn btn-secondary" id="finishQuiz" data-i18n="finishQuiz">
+                Back to Quizzes
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+        <h3>DR. GODWILL</h3>
+        <p data-i18n="brandSubtitle">Future Surgeon Academy</p>
+    </div>
+
+    <div class="footer-motto">
+        <span data-i18n="mottoLearn">Learn.</span>
+        <span data-i18n="mottoCare">Care.</span>
+        <span data-i18n="mottoHeal">Heal.</span>
+    </div>
+
+    <div class="footer-links">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+        <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+    </div>
+
+    <p class="education-notice" data-i18n="educationNotice">
+        Educational simulations only. Not medical training or advice.
+    </p>
+
+    <div class="footer-bottom">
+        <p>© 2026 DR. GODWILL ACADEMY</p>
+        <p>
+            <span data-i18n="poweredBy">Powered by</span>
+            <strong>GODZYA GROUP</strong>
+        </p>
+    </div>
+
+</footer>
+
+<script src="progress.js" defer></script>
+<script src="language.js" defer></script>
+<script src="script.js" defer></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    const P = window.AcademyProgress;
+    const L = window.AcademyLanguage;
+
+    const $ = id => document.getElementById(id);
+
+    /* =====================================
+       FOUR-LANGUAGE INTERFACE
+       ===================================== */
+
+    const ui = {
+
+        en: {
+            quizEyebrow: "TEST YOUR MEDICAL KNOWLEDGE",
+            quizTitle: "Medical",
+            quizAccent: "Quizzes",
+            quizIntro: "Complete your lessons, test your knowledge, earn medical badges and unlock educational games.",
+            enterQuiz: "Enter Quiz Centre",
+            quizzesPassed: "Quizzes Passed",
+            perfectScores: "Perfect Scores",
+            quizChallenge: "YOUR MEDICAL CHALLENGE",
+            chooseQuiz: "Choose Your",
+            quizWord: "Quiz",
+            quizInstructions: "Answer at least 8 out of 10 questions correctly to unlock a medical game.",
+            xpEarned: "XP Earned",
+            retryQuiz: "Try Again",
+            playGame: "Play Medical Game",
+            finishQuiz: "Back to Quizzes",
+            questions: "10 Questions • 80% to pass",
+            start: "Start Quiz",
+            replay: "Retake Quiz",
+            study: "Study Lesson First",
+            locked: "Lesson required",
+            ready: "Ready",
+            passed: "Passed",
+            best: "Best score",
+            question: "Question",
+            next: "Next Question",
+            results: "View Results",
+            correct: "Correct! Excellent work.",
+            wrong: "Not quite. Correct answer:",
+            matchTerm: "Which description matches:",
+            matchDefinition: "Which term matches this description?",
+            success: "Congratulations!",
+            failed: "Keep Learning!",
+            successMessage: "You passed your medical quiz.",
+            failedMessage: "You need at least 80%. Review the lesson and try again.",
+            unlocked: "Medical game unlocked!",
+            gameLocked: "Pass this quiz to unlock the game.",
+            close: "Close",
+            abandon: "Leave this quiz? Your current attempt will not be saved.",
+            error: "Unable to save this quiz result.",
+            pageName: "Medical Quizzes"
+        },
+
+        fr: {
+            quizEyebrow: "TESTE TES CONNAISSANCES MÉDICALES",
+            quizTitle: "Quiz",
+            quizAccent: "Médicaux",
+            quizIntro: "Termine tes leçons, teste tes connaissances, gagne des badges et débloque des jeux éducatifs.",
+            enterQuiz: "Entrer dans le centre de quiz",
+            quizzesPassed: "Quiz réussis",
+            perfectScores: "Scores parfaits",
+            quizChallenge: "TON DÉFI MÉDICAL",
+            chooseQuiz: "Choisis ton",
+            quizWord: "Quiz",
+            quizInstructions: "Réponds correctement à au moins 8 questions sur 10 pour débloquer un jeu.",
+            xpEarned: "XP gagnés",
+            retryQuiz: "Réessayer",
+            playGame: "Jouer au jeu médical",
+            finishQuiz: "Retour aux quiz",
+            questions: "10 questions • Réussite à 80 %",
+            start: "Commencer",
+            replay: "Refaire le quiz",
+            study: "Étudier la leçon d'abord",
+            locked: "Leçon requise",
+            ready: "Prêt",
+            passed: "Réussi",
+            best: "Meilleur score",
+            question: "Question",
+            next: "Question suivante",
+            results: "Voir les résultats",
+            correct: "Correct ! Excellent travail.",
+            wrong: "Pas tout à fait. Bonne réponse :",
+            matchTerm: "Quelle description correspond à :",
+            matchDefinition: "Quel terme correspond à cette description ?",
+            success: "Félicitations !",
+            failed: "Continue à apprendre !",
+            successMessage: "Tu as réussi ton quiz médical.",
+            failedMessage: "Il faut au moins 80 %. Révise la leçon et réessaie.",
+            unlocked: "Jeu médical débloqué !",
+            gameLocked: "Réussis ce quiz pour débloquer le jeu.",
+            close: "Fermer",
+            abandon: "Quitter ce quiz ? Cette tentative ne sera pas enregistrée.",
+            error: "Impossible d'enregistrer ce résultat.",
+            pageName: "Quiz médicaux"
+        },
+
+        af: {
+            quizEyebrow: "TOETS JOU MEDIESE KENNIS",
+            quizTitle: "Mediese",
+            quizAccent: "Vasvrae",
+            quizIntro: "Voltooi jou lesse, toets jou kennis, verdien kentekens en ontsluit opvoedkundige speletjies.",
+            enterQuiz: "Betree die vasvrasentrum",
+            quizzesPassed: "Vasvrae geslaag",
+            perfectScores: "Volmaakte tellings",
+            quizChallenge: "JOU MEDIESE UITDAGING",
+            chooseQuiz: "Kies jou",
+            quizWord: "Vasvra",
+            quizInstructions: "Beantwoord minstens 8 uit 10 vrae korrek om 'n speletjie te ontsluit.",
+            xpEarned: "XP verdien",
+            retryQuiz: "Probeer weer",
+            playGame: "Speel mediese speletjie",
+            finishQuiz: "Terug na vasvrae",
+            questions: "10 vrae • 80% om te slaag",
+            start: "Begin vasvra",
+            replay: "Herhaal vasvra",
+            study: "Bestudeer eers die les",
+            locked: "Les word vereis",
+            ready: "Gereed",
+            passed: "Geslaag",
+            best: "Beste telling",
+            question: "Vraag",
+            next: "Volgende vraag",
+            results: "Sien uitslae",
+            correct: "Korrek! Uitstekende werk.",
+            wrong: "Nie heeltemal nie. Korrekte antwoord:",
+            matchTerm: "Watter beskrywing pas by:",
+            matchDefinition: "Watter term pas by hierdie beskrywing?",
+            success: "Baie geluk!",
+            failed: "Hou aan leer!",
+            successMessage: "Jy het jou mediese vasvra geslaag.",
+            failedMessage: "Jy benodig minstens 80%. Hersien die les en probeer weer.",
+            unlocked: "Mediese speletjie ontsluit!",
+            gameLocked: "Slaag hierdie vasvra om die speletjie te ontsluit.",
+            close: "Maak toe",
+            abandon: "Verlaat hierdie vasvra? Jou huidige poging sal nie gestoor word nie.",
+            error: "Kon nie die uitslag stoor nie.",
+            pageName: "Mediese vasvrae"
+        },
+
+        es: {
+            quizEyebrow: "PON A PRUEBA TUS CONOCIMIENTOS MÉDICOS",
+            quizTitle: "Cuestionarios",
+            quizAccent: "Médicos",
+            quizIntro: "Completa tus lecciones, demuestra tus conocimientos, gana insignias y desbloquea juegos educativos.",
+            enterQuiz: "Entrar al centro de cuestionarios",
+            quizzesPassed: "Cuestionarios aprobados",
+            perfectScores: "Puntuaciones perfectas",
+            quizChallenge: "TU DESAFÍO MÉDICO",
+            chooseQuiz: "Elige tu",
+            quizWord: "Cuestionario",
+            quizInstructions: "Responde correctamente al menos 8 de 10 preguntas para desbloquear un juego.",
+            xpEarned: "XP ganados",
+            retryQuiz: "Intentar de nuevo",
+            playGame: "Jugar al juego médico",
+            finishQuiz: "Volver a cuestionarios",
+            questions: "10 preguntas • 80% para aprobar",
+            start: "Comenzar",
+            replay: "Repetir cuestionario",
+            study: "Estudiar primero la lección",
+            locked: "Lección requerida",
+            ready: "Listo",
+            passed: "Aprobado",
+            best: "Mejor puntuación",
+            question: "Pregunta",
+            next: "Siguiente pregunta",
+            results: "Ver resultados",
+            correct: "¡Correcto! Excelente trabajo.",
+            wrong: "No exactamente. Respuesta correcta:",
+            matchTerm: "¿Qué descripción corresponde a:",
+            matchDefinition: "¿Qué término corresponde a esta descripción?",
+            success: "¡Felicidades!",
+            failed: "¡Sigue aprendiendo!",
+            successMessage: "Has aprobado tu cuestionario médico.",
+            failedMessage: "Necesitas al menos 80%. Repasa la lección e inténtalo de nuevo.",
+            unlocked: "¡Juego médico desbloqueado!",
+            gameLocked: "Aprueba este cuestionario para desbloquear el juego.",
+            close: "Cerrar",
+            abandon: "¿Salir del cuestionario? No se guardará este intento.",
+            error: "No se pudo guardar el resultado.",
+            pageName: "Cuestionarios médicos"
+        }
+
+    };
+
+    /* =====================================
+       MEDICAL QUESTION DATABASE
+
+       Each module contains five concepts.
+       Each concept produces two questions:
+       1. Term to definition
+       2. Definition to term
+
+       12 modules × 10 questions = 120
+
+       Language order: EN, FR, AF, ES
+       ===================================== */
+
+    const modules = [
+
+        {
+            id: "human-body",
+            image: "human-body.webp",
+            title: ["The Human Body","Le corps humain","Die menslike liggaam","El cuerpo humano"],
+            facts: [
+                [
+                    ["Cells","Cellules","Selle","Células"],
+                    ["Basic living units of the body","Unités vivantes de base du corps","Basiese lewende eenhede van die liggaam","Unidades vivas básicas del cuerpo"]
+                ],
+                [
+                    ["Tissues","Tissus","Weefsels","Tejidos"],
+                    ["Groups of cells working together","Groupes de cellules travaillant ensemble","Groepe selle wat saamwerk","Grupos de células que trabajan juntas"]
+                ],
+                [
+                    ["Organs","Organes","Organe","Órganos"],
+                    ["Structures made of tissues with specific functions","Structures formées de tissus ayant des fonctions précises","Strukture van weefsels met spesifieke funksies","Estructuras de tejidos con funciones específicas"]
+                ],
+                [
+                    ["Body systems","Systèmes du corps","Liggaamstelsels","Sistemas corporales"],
+                    ["Groups of organs working together","Groupes d'organes travaillant ensemble","Groepe organe wat saamwerk","Grupos de órganos que trabajan juntos"]
+                ],
+                [
+                    ["Sleep","Sommeil","Slaap","Sueño"],
+                    ["Rest that supports health and recovery","Repos favorisant la santé et la récupération","Rus wat gesondheid en herstel ondersteun","Descanso que favorece la salud y la recuperación"]
+                ]
+            ]
+        },
+
+        {
+            id: "skeleton",
+            image: "skeleton.webp",
+            title: ["The Skeleton","Le squelette","Die skelet","El esqueleto"],
+            facts: [
+                [
+                    ["Skull","Crâne","Skedel","Cráneo"],
+                    ["Protects the brain","Protège le cerveau","Beskerm die brein","Protege el cerebro"]
+                ],
+                [
+                    ["Ribs","Côtes","Ribbes","Costillas"],
+                    ["Help protect the heart and lungs","Protègent le cœur et les poumons","Help om die hart en longe te beskerm","Ayudan a proteger el corazón y los pulmones"]
+                ],
+                [
+                    ["Joints","Articulations","Gewrigte","Articulaciones"],
+                    ["Places where bones meet","Endroits où les os se rencontrent","Plekke waar bene bymekaarkom","Lugares donde se unen los huesos"]
+                ],
+                [
+                    ["Skeleton","Squelette","Skelet","Esqueleto"],
+                    ["Framework supporting the body","Structure soutenant le corps","Raamwerk wat die liggaam ondersteun","Estructura que sostiene el cuerpo"]
+                ],
+                [
+                    ["206","206","206","206"],
+                    ["Usual number of bones in an adult","Nombre habituel d'os chez un adulte","Gewone aantal bene in 'n volwassene","Número habitual de huesos en un adulto"]
+                ]
+            ]
+        },
+
+        {
+            id: "heart",
+            image: "heart.webp",
+            title: ["The Heart","Le cœur","Die hart","El corazón"],
+            facts: [
+                [
+                    ["Heart","Cœur","Hart","Corazón"],
+                    ["Muscular organ that pumps blood","Organe musculaire qui pompe le sang","Spierorgaan wat bloed pomp","Órgano muscular que bombea sangre"]
+                ],
+                [
+                    ["Four","Quatre","Vier","Cuatro"],
+                    ["Number of chambers in the heart","Nombre de cavités du cœur","Aantal kamers in die hart","Número de cavidades del corazón"]
+                ],
+                [
+                    ["Blood","Sang","Bloed","Sangre"],
+                    ["Fluid carrying oxygen and nutrients","Liquide transportant l'oxygène et les nutriments","Vloeistof wat suurstof en voedingstowwe vervoer","Líquido que transporta oxígeno y nutrientes"]
+                ],
+                [
+                    ["Exercise","Activité physique","Oefening","Ejercicio"],
+                    ["Activity that usually increases heart rate","Activité qui accélère généralement le rythme cardiaque","Aktiwiteit wat gewoonlik die hartklop verhoog","Actividad que suele aumentar la frecuencia cardíaca"]
+                ],
+                [
+                    ["Circulation","Circulation","Bloedsomloop","Circulación"],
+                    ["Movement of blood through the body","Déplacement du sang dans le corps","Beweging van bloed deur die liggaam","Movimiento de la sangre por el cuerpo"]
+                ]
+            ]
+        },
+
+        {
+            id: "lungs",
+            image: "lungs.webp",
+            title: ["The Lungs","Les poumons","Die longe","Los pulmones"],
+            facts: [
+                [
+                    ["Lungs","Poumons","Longe","Pulmones"],
+                    ["Organs responsible for gas exchange","Organes responsables des échanges gazeux","Organe verantwoordelik vir gaswisseling","Órganos responsables del intercambio gaseoso"]
+                ],
+                [
+                    ["Oxygen","Oxygène","Suurstof","Oxígeno"],
+                    ["Gas that passes from the lungs into the blood","Gaz passant des poumons vers le sang","Gas wat van die longe na die bloed beweeg","Gas que pasa de los pulmones a la sangre"]
+                ],
+                [
+                    ["Carbon dioxide","Dioxyde de carbone","Koolstofdioksied","Dióxido de carbono"],
+                    ["Gas removed from the blood by the lungs","Gaz éliminé du sang par les poumons","Gas wat deur die longe uit die bloed verwyder word","Gas eliminado de la sangre por los pulmones"]
+                ],
+                [
+                    ["Diaphragm","Diaphragme","Diafragma","Diafragma"],
+                    ["Muscle that helps with breathing","Muscle aidant à respirer","Spier wat met asemhaling help","Músculo que ayuda a respirar"]
+                ],
+                [
+                    ["Two","Deux","Twee","Dos"],
+                    ["Usual number of human lungs","Nombre habituel de poumons humains","Gewone aantal menslike longe","Número habitual de pulmones humanos"]
+                ]
+            ]
+        },
+
+        {
+            id: "brain",
+            image: "brain.webp",
+            title: ["The Brain","Le cerveau","Die brein","El cerebro"],
+            facts: [
+                [
+                    ["Brain","Cerveau","Brein","Cerebro"],
+                    ["Organ supporting thought and memory","Organe permettant la pensée et la mémoire","Orgaan wat denke en geheue ondersteun","Órgano que permite el pensamiento y la memoria"]
+                ],
+                [
+                    ["Nerves","Nerfs","Senuwees","Nervios"],
+                    ["Carry messages around the body","Transmettent les messages dans le corps","Dra boodskappe deur die liggaam","Transmiten mensajes por el cuerpo"]
+                ],
+                [
+                    ["Skull","Crâne","Skedel","Cráneo"],
+                    ["Bony structure protecting the brain","Structure osseuse protégeant le cerveau","Beenstruktuur wat die brein beskerm","Estructura ósea que protege el cerebro"]
+                ],
+                [
+                    ["Sleep","Sommeil","Slaap","Sueño"],
+                    ["Rest that supports memory and learning","Repos favorisant la mémoire et l'apprentissage","Rus wat geheue en leer ondersteun","Descanso que favorece la memoria y el aprendizaje"]
+                ],
+                [
+                    ["Nervous system","Système nerveux","Senuweestelsel","Sistema nervioso"],
+                    ["System containing the brain and nerves","Système comprenant le cerveau et les nerfs","Stelsel wat die brein en senuwees insluit","Sistema que incluye el cerebro y los nervios"]
+                ]
+            ]
+        },
+
+        {
+            id: "digestion",
+            image: "digestion.webp",
+            title: ["Digestion","La digestion","Vertering","La digestión"],
+            facts: [
+                [
+                    ["Mouth","Bouche","Mond","Boca"],
+                    ["Where digestion begins","Endroit où commence la digestion","Waar vertering begin","Lugar donde comienza la digestión"]
+                ],
+                [
+                    ["Stomach","Estomac","Maag","Estómago"],
+                    ["Mixes food with digestive juices","Mélange les aliments avec les sucs digestifs","Meng kos met verteringsappe","Mezcla los alimentos con jugos digestivos"]
+                ],
+                [
+                    ["Small intestine","Intestin grêle","Dunderm","Intestino delgado"],
+                    ["Absorbs most nutrients","Absorbe la plupart des nutriments","Absorbeer die meeste voedingstowwe","Absorbe la mayoría de los nutrientes"]
+                ],
+                [
+                    ["Large intestine","Gros intestin","Dikderm","Intestino grueso"],
+                    ["Absorbs water from remaining digestive material","Absorbe l'eau des résidus digestifs","Absorbeer water uit oorblywende verteringsmateriaal","Absorbe agua de los residuos digestivos"]
+                ],
+                [
+                    ["Digestion","Digestion","Vertering","Digestión"],
+                    ["Process of breaking down food","Processus de décomposition des aliments","Proses waardeur kos afgebreek word","Proceso de descomposición de los alimentos"]
+                ]
+            ]
+        },
+
+        {
+            id: "muscles",
+            image: "muscles.webp",
+            title: ["Muscles","Les muscles","Spiere","Los músculos"],
+            facts: [
+                [
+                    ["Skeletal muscles","Muscles squelettiques","Skeletspiere","Músculos esqueléticos"],
+                    ["Muscles that help move bones","Muscles permettant de déplacer les os","Spiere wat help om bene te beweeg","Músculos que ayudan a mover los huesos"]
+                ],
+                [
+                    ["Contraction","Contraction","Sametrekking","Contracción"],
+                    ["When a muscle develops tension","Lorsqu'un muscle développe une tension","Wanneer 'n spier spanning ontwikkel","Cuando un músculo desarrolla tensión"]
+                ],
+                [
+                    ["Relaxation","Relâchement","Ontspanning","Relajación"],
+                    ["When muscle tension decreases","Lorsque la tension musculaire diminue","Wanneer spierspanning afneem","Cuando disminuye la tensión muscular"]
+                ],
+                [
+                    ["Cardiac muscle","Muscle cardiaque","Hartspier","Músculo cardíaco"],
+                    ["Muscle tissue found in the heart","Tissu musculaire présent dans le cœur","Spierweefsel wat in die hart voorkom","Tejido muscular presente en el corazón"]
+                ],
+                [
+                    ["Physical activity","Activité physique","Fisieke aktiwiteit","Actividad física"],
+                    ["Helps maintain healthy muscles","Aide à maintenir les muscles en bonne santé","Help om spiere gesond te hou","Ayuda a mantener los músculos saludables"]
+                ]
+            ]
+        },
+
+        {
+            id: "blood",
+            image: "blood.webp",
+            title: ["Blood","Le sang","Bloed","La sangre"],
+            facts: [
+                [
+                    ["Red blood cells","Globules rouges","Rooibloedselle","Glóbulos rojos"],
+                    ["Carry oxygen","Transportent l'oxygène","Vervoer suurstof","Transportan oxígeno"]
+                ],
+                [
+                    ["White blood cells","Globules blancs","Witbloedselle","Glóbulos blancos"],
+                    ["Help defend against infections","Aident à combattre les infections","Help om infeksies te beveg","Ayudan a combatir infecciones"]
+                ],
+                [
+                    ["Platelets","Plaquettes","Bloedplaatjies","Plaquetas"],
+                    ["Help blood clot","Participent à la coagulation","Help bloed stol","Ayudan a coagular la sangre"]
+                ],
+                [
+                    ["Plasma","Plasma","Plasma","Plasma"],
+                    ["Liquid part of blood","Partie liquide du sang","Vloeibare deel van bloed","Parte líquida de la sangre"]
+                ],
+                [
+                    ["Blood vessels","Vaisseaux sanguins","Bloedvate","Vasos sanguíneos"],
+                    ["Tubes through which blood travels","Conduits dans lesquels circule le sang","Buise waardeur bloed beweeg","Conductos por los que circula la sangre"]
+                ]
+            ]
+        },
+
+        {
+            id: "germs",
+            image: "germs.webp",
+            title: ["Germs and Hygiene","Microbes et hygiène","Kieme en higiëne","Gérmenes e higiene"],
+            facts: [
+                [
+                    ["Microorganisms","Micro-organismes","Mikroörganismes","Microorganismos"],
+                    ["Organisms often too small to see without magnification","Organismes souvent trop petits pour être vus sans grossissement","Organismes wat dikwels te klein is om sonder vergroting te sien","Organismos a menudo demasiado pequeños para verse sin aumento"]
+                ],
+                [
+                    ["Microscope","Microscope","Mikroskoop","Microscopio"],
+                    ["Tool for viewing tiny objects","Outil permettant d'observer des objets minuscules","Instrument om klein voorwerpe te sien","Instrumento para observar objetos diminutos"]
+                ],
+                [
+                    ["Handwashing","Lavage des mains","Handewas","Lavado de manos"],
+                    ["Habit that helps reduce the spread of germs","Habitude limitant la propagation des microbes","Gewoonte wat die verspreiding van kieme help beperk","Hábito que ayuda a reducir la propagación de gérmenes"]
+                ],
+                [
+                    ["Helpful bacteria","Bactéries utiles","Nuttige bakterieë","Bacterias beneficiosas"],
+                    ["Bacteria that can support normal body functions","Bactéries pouvant favoriser le fonctionnement normal du corps","Bakterieë wat normale liggaamsfunksies kan ondersteun","Bacterias que pueden favorecer funciones normales del cuerpo"]
+                ],
+                [
+                    ["Pathogens","Agents pathogènes","Patogene","Patógenos"],
+                    ["Agents that can cause disease","Agents pouvant provoquer des maladies","Agente wat siektes kan veroorsaak","Agentes que pueden causar enfermedades"]
+                ]
+            ]
+        },
+
+        {
+            id: "first-aid",
+            image: "first-aid.webp",
+            title: ["First Aid Awareness","Premiers secours","Noodhulpbewustheid","Primeros auxilios"],
+            facts: [
+                [
+                    ["Trusted adult","Adulte de confiance","Betroubare volwassene","Adulto de confianza"],
+                    ["Someone to alert when a child is injured","Personne à prévenir lorsqu'un enfant est blessé","Iemand om te waarsku wanneer 'n kind beseer is","Persona a quien avisar cuando un niño está herido"]
+                ],
+                [
+                    ["Emergency services","Services d'urgence","Nooddienste","Servicios de emergencia"],
+                    ["Professional help for serious emergencies","Aide professionnelle en cas d'urgence grave","Professionele hulp vir ernstige noodgevalle","Ayuda profesional en emergencias graves"]
+                ],
+                [
+                    ["Dangerous area","Zone dangereuse","Gevaarlike gebied","Zona peligrosa"],
+                    ["Place to avoid when it is unsafe","Endroit à éviter lorsqu'il présente un danger","Plek om te vermy wanneer dit onveilig is","Lugar que debe evitarse cuando es inseguro"]
+                ],
+                [
+                    ["Medicine","Médicament","Medisyne","Medicamento"],
+                    ["Something a child should not give to others without adult guidance","Produit qu'un enfant ne doit pas donner sans encadrement adulte","Iets wat 'n kind nie sonder volwasse leiding aan ander moet gee nie","Algo que un niño no debe administrar sin orientación adulta"]
+                ],
+                [
+                    ["Medical procedure","Geste médical","Mediese prosedure","Procedimiento médico"],
+                    ["An activity that must not be attempted independently by a child","Activité qu'un enfant ne doit pas tenter seul","Aktiwiteit wat 'n kind nie self moet probeer nie","Actividad que un niño no debe intentar por su cuenta"]
+                ]
+            ]
+        },
+
+        {
+            id: "instruments",
+            image: "instruments.webp",
+            title: ["Medical Instruments","Instruments médicaux","Mediese instrumente","Instrumentos médicos"],
+            facts: [
+                [
+                    ["Stethoscope","Stéthoscope","Stetoskoop","Estetoscopio"],
+                    ["Helps doctors listen to body sounds","Permet d'écouter les sons du corps","Help dokters om liggaamsgeluide te hoor","Permite escuchar los sonidos del cuerpo"]
+                ],
+                [
+                    ["Thermometer","Thermomètre","Termometer","Termómetro"],
+                    ["Measures temperature","Mesure la température","Meet temperatuur","Mide la temperatura"]
+                ],
+                [
+                    ["Microscope","Microscope","Mikroskoop","Microscopio"],
+                    ["Magnifies tiny objects","Agrandit les objets minuscules","Vergroot klein voorwerpe","Amplía objetos diminutos"]
+                ],
+                [
+                    ["Medical instruments","Instruments médicaux","Mediese instrumente","Instrumentos médicos"],
+                    ["Tools used by healthcare professionals","Outils utilisés par les professionnels de santé","Gereedskap wat gesondheidswerkers gebruik","Herramientas utilizadas por profesionales sanitarios"]
+                ],
+                [
+                    ["Safe use","Utilisation sûre","Veilige gebruik","Uso seguro"],
+                    ["Requires appropriate knowledge and supervision","Nécessite des connaissances et un encadrement adaptés","Vereis toepaslike kennis en toesig","Requiere conocimientos y supervisión adecuados"]
+                ]
+            ]
+        },
+
+        {
+            id: "surgery",
+            image: "junior-surgeon.webp",
+            title: ["Introduction to Surgery","Introduction à la chirurgie","Inleiding tot chirurgie","Introducción a la cirugía"],
+            facts: [
+                [
+                    ["Surgeon","Chirurgien","Chirurg","Cirujano"],
+                    ["Doctor with specialised surgical training","Médecin ayant une formation chirurgicale spécialisée","Dokter met gespesialiseerde chirurgiese opleiding","Médico con formación quirúrgica especializada"]
+                ],
+                [
+                    ["Surgery","Chirurgie","Chirurgie","Cirugía"],
+                    ["Medical treatment for certain injuries and illnesses","Traitement médical de certaines blessures et maladies","Mediese behandeling vir sekere beserings en siektes","Tratamiento médico de ciertas lesiones y enfermedades"]
+                ],
+                [
+                    ["Teamwork","Travail d'équipe","Spanwerk","Trabajo en equipo"],
+                    ["Healthcare professionals working together","Professionnels de santé travaillant ensemble","Gesondheidswerkers wat saamwerk","Profesionales sanitarios que trabajan juntos"]
+                ],
+                [
+                    ["Patient safety","Sécurité des patients","Pasiëntveiligheid","Seguridad del paciente"],
+                    ["Protecting patients from avoidable harm","Protection des patients contre les dommages évitables","Beskerming van pasiënte teen voorkombare skade","Protección de los pacientes frente a daños evitables"]
+                ],
+                [
+                    ["Professional training","Formation professionnelle","Professionele opleiding","Formación profesional"],
+                    ["Education required before practising surgery","Formation nécessaire avant de pratiquer la chirurgie","Opleiding wat nodig is voordat chirurgie beoefen word","Educación necesaria antes de practicar cirugía"]
+                ]
+            ]
+        }
+
+    ];
+
+    /* =====================================
+       QUIZ ENGINE
+       ===================================== */
+
+    const languages = ["en","fr","af","es"];
+
+    let activeModule = null;
+    let questions = [];
+    let currentIndex = 0;
+    let correctAnswers = 0;
+    let selectedAnswer = null;
+    let finalResult = null;
+
+    const dialog = $("quizDialog");
+
+    function language() {
+        return L.getLanguage();
+    }
+
+    function t(key) {
+        return ui[language()]?.[key] || ui.en[key] || key;
+    }
+
+    function localized(values) {
+        const index = languages.indexOf(language());
+        return values[index] || values[0];
+    }
+
+    function shuffle(items) {
+
+        const result = [...items];
+
+        for (let i = result.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [result[i],result[j]] = [result[j],result[i]];
+
+        }
+
+        return result;
+
+    }
+
+    function generateQuestions(module) {
+
+        const result = [];
+
+        module.facts.forEach((fact,index) => {
+
+            [0,1].forEach(direction => {
+
+                const distractors = shuffle(
+
+                    module.facts
+                        .map((_,i) => i)
+                        .filter(i => i !== index)
+
+                ).slice(0,3);
+
+                result.push({
+
+                    factIndex: index,
+
+                    direction: direction,
+
+                    correct: index,
+
+                    options: shuffle([index,...distractors])
+
+                });
+
+            });
+
+        });
+
+        return shuffle(result);
+
+    }
+
+    /* =====================================
+       QUIZ DASHBOARD
+       ===================================== */
+
+    function updateDashboard() {
+
+        const progress = P.getProgress();
+
+        $("passedCount").textContent =
+            `${progress.badges.length}/12`;
+
+        $("perfectCount").textContent =
+            Object.values(progress.quizResults)
+                .filter(result => result.bestScore === 100)
+                .length;
+
+        $("quizXP").textContent = progress.xp;
+
+    }
+
+    function renderCards() {
+
+        const grid = $("quizGrid");
+
+        grid.replaceChildren();
+
+        const progress = P.getProgress();
+
+        modules.forEach((module,index) => {
+
+            const unlocked = P.isLessonCompleted(module.id);
+
+            const result = progress.quizResults[module.id];
+
+            const passed = result?.passed === true;
+
+            const card = document.createElement("article");
+
+            card.className = "quiz-card";
+
+            card.innerHTML = `
+                <img src="images/${module.image}" alt="" loading="lazy">
+                <div class="quiz-card-content">
+                    <span class="eyebrow">
+                        ${String(index + 1).padStart(2,"0")}
+                    </span>
+                    <h3></h3>
+                    <p class="quiz-details"></p>
+                    <p class="quiz-status"></p>
+                    <button type="button" class="btn btn-primary"></button>
+                </div>
+            `;
+
+            card.querySelector("h3").textContent =
+                localized(module.title);
+
+            card.querySelector(".quiz-details").textContent =
+                t("questions");
+
+            const status = card.querySelector(".quiz-status");
+
+            status.classList.toggle("passed",passed);
+
+            status.textContent = passed
+
+                ? `${t("passed")} • ${t("best")}: ${result.bestScore}%`
+
+                : !unlocked
+
+                    ? `🔒 ${t("locked")}`
+
+                    : result
+
+                        ? `${t("best")}: ${result.bestScore}%`
+
+                        : t("ready");
+
+            const button = card.querySelector("button");
+
+            button.textContent = !unlocked
+
+                ? t("study")
+
+                : passed
+
+                    ? t("replay")
+
+                    : t("start");
+
+            button.addEventListener("click",() => {
+
+                if (!P.isLessonCompleted(module.id)) {
+
+                    window.location.href = "academy.html";
+
+                    return;
+
+                }
+
+                startQuiz(module);
+
+            });
+
+            grid.appendChild(card);
+
+        });
+
+        updateDashboard();
+
+    }
+
+    /* =====================================
+       START QUIZ
+       ===================================== */
+
+    function startQuiz(module) {
+
+        if (!P.isLessonCompleted(module.id)) return;
+
+        activeModule = module;
+
+        questions = generateQuestions(module);
+
+        currentIndex = 0;
+
+        correctAnswers = 0;
+
+        selectedAnswer = null;
+
+        finalResult = null;
+
+        $("questionPanel").hidden = false;
+
+        $("resultPanel").hidden = true;
+
+        renderQuestion();
+
+        if (!dialog.open) {
+
+            dialog.showModal();
+
+        }
+
+    }
+
+    /* =====================================
+       DISPLAY QUESTION
+       ===================================== */
+
+    function renderQuestion() {
+
+        if (!activeModule) return;
+
+        const question = questions[currentIndex];
+
+        const fact = activeModule.facts[question.factIndex];
+
+        $("activeQuizTitle").textContent =
+            localized(activeModule.title);
+
+        $("questionCounter").textContent =
+            `${t("question")} ${currentIndex + 1}/10`;
+
+        $("quizFill").style.width =
+            `${(currentIndex + (selectedAnswer !== null ? 1 : 0)) / 10 * 100}%`;
+
+        $("questionText").textContent = question.direction === 0
+
+            ? `${t("matchTerm")} ${localized(fact[0])}`
+
+            : `${t("matchDefinition")} ${localized(fact[1])}`;
+
+        const options = $("quizOptions");
+
+        options.replaceChildren();
+
+        question.options.forEach(index => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "quiz-option";
+
+            button.textContent = localized(
+
+                activeModule.facts[index][1 - question.direction]
+
+            );
+
+            if (selectedAnswer !== null) {
+
+                button.disabled = true;
+
+                if (index === question.correct) {
+
+                    button.classList.add("correct");
+
+                } else if (index === selectedAnswer) {
+
+                    button.classList.add("incorrect");
+
+                }
+
+            }
+
+            button.addEventListener("click",() => {
+
+                answerQuestion(index);
+
+            });
+
+            options.appendChild(button);
+
+        });
+
+        $("nextQuestion").hidden = selectedAnswer === null;
+
+        $("nextQuestion").textContent =
+            t(currentIndex === 9 ? "results" : "next");
+
+        if (selectedAnswer === null) {
+
+            $("quizFeedback").textContent = "";
+
+        } else if (selectedAnswer === question.correct) {
+
+            $("quizFeedback").textContent = t("correct");
+
+        } else {
+
+            const correctText = localized(
+
+                activeModule.facts[question.correct][1 - question.direction]
+
+            );
+
+            $("quizFeedback").textContent =
+                `${t("wrong")} ${correctText}`;
+
+        }
+
+    }
+
+    /* =====================================
+       ANSWER VALIDATION
+       ===================================== */
+
+    function answerQuestion(index) {
+
+        if (selectedAnswer !== null || finalResult) return;
+
+        selectedAnswer = index;
+
+        if (index === questions[currentIndex].correct) {
+
+            correctAnswers++;
+
+        }
+
+        renderQuestion();
+
+        $("nextQuestion").focus();
+
+    }
+
+    $("nextQuestion").addEventListener("click",() => {
+
+        if (selectedAnswer === null || finalResult) return;
+
+        if (currentIndex === questions.length - 1) {
+
+            finishAttempt();
+
+            return;
+
+        }
+
+        currentIndex++;
+
+        selectedAnswer = null;
+
+        renderQuestion();
+
+        $("quizOptions").querySelector("button")?.focus();
+
+    });
+
+    /* =====================================
+       SAVE QUIZ RESULTS
+       ===================================== */
+
+    function finishAttempt() {
+
+        if (finalResult) return;
+
+        const result = P.submitQuiz(
+
+            activeModule.id,
+
+            correctAnswers,
+
+            questions.length
+
+        );
+
+        if (!result.success) {
+
+            $("quizFeedback").textContent = t("error");
+
+            return;
+
+        }
+
+        finalResult = result;
+
+        $("questionPanel").hidden = true;
+
+        $("resultPanel").hidden = false;
+
+        renderResults();
+
+        renderCards();
+
+    }
+
+    function renderResults() {
+
+        if (!finalResult) return;
+
+        const result = finalResult;
+
+        $("activeQuizTitle").textContent =
+            localized(activeModule.title);
+
+        $("resultTitle").textContent =
+            t(result.passed ? "success" : "failed");
+
+        $("resultScore").textContent = `${result.score}%`;
+
+        $("resultScore").style.color =
+            result.passed ? "#50e3b3" : "#f5c76b";
+
+        $("resultCorrect").textContent =
+            `${correctAnswers}/10`;
+
+        $("resultMessage").textContent =
+            t(result.passed ? "successMessage" : "failedMessage");
+
+        $("earnedXP").textContent =
+            `+${result.earnedXP} XP`;
+
+        $("earnedBadge").textContent =
+            result.newBadge ? "+1" : "0";
+
+        $("gameStatus").textContent =
+            t(result.gameUnlocked ? "unlocked" : "gameLocked");
+
+        $("playGame").hidden = !result.gameUnlocked;
+
+        $("playGame").href =
+            `games.html?lesson=${encodeURIComponent(activeModule.id)}`;
+
+    }
+
+    /* =====================================
+       QUIZ CONTROLS
+       ===================================== */
+
+    $("retryQuiz").addEventListener("click",() => {
+
+        if (activeModule) startQuiz(activeModule);
+
+    });
+
+    $("finishQuiz").addEventListener("click",() => {
+
+        dialog.close();
+
+    });
+
+    function requestClose() {
+
+        if (!finalResult && activeModule) {
+
+            if (!window.confirm(t("abandon"))) return;
+
+        }
+
+        dialog.close();
+
+    }
+
+    $("closeQuiz").addEventListener("click",requestClose);
+
+    dialog.addEventListener("cancel",event => {
+
+        event.preventDefault();
+
+        requestClose();
+
+    });
+
+    /* =====================================
+       LANGUAGE INTEGRATION
+       ===================================== */
+
+    function refreshLanguage() {
+
+        document.title = `${t("pageName")} | Dr. Godwill`;
+
+        $("closeQuiz").setAttribute("aria-label",t("close"));
+
+        renderCards();
+
+        if (dialog.open) {
+
+            if (finalResult) {
+
+                renderResults();
+
+            } else {
+
+                renderQuestion();
+
+            }
+
+        }
+
+    }
+
+    L.addTranslations(ui);
+
+    document.addEventListener(
+
+        "academyLanguageChanged",
+
+        refreshLanguage
+
+    );
+
+    document.addEventListener(
+
+        "academyProgressChanged",
+
+        renderCards
+
+    );
+
+    refreshLanguage();
+
+    /* =====================================
+       DIRECT LINKS FROM ACADEMY & ANATOMY
+       ===================================== */
+
+    const requestedLesson = new URLSearchParams(
+
+        window.location.search
+
+    ).get("lesson");
+
+    const requestedModule = modules.find(
+
+        module => module.id === requestedLesson
+
+    );
+
+    if (requestedModule) {
+
+        if (P.isLessonCompleted(requestedModule.id)) {
+
+            startQuiz(requestedModule);
+
+        } else {
+
+            $("quizCentre").scrollIntoView();
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
