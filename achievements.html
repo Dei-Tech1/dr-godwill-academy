@@ -1,1 +1,1590 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achievements | Dr. Godwill</title>
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.achievement-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background:
+        linear-gradient(90deg,rgba(3,13,28,.96),rgba(3,13,28,.25)),
+        url("images/achievements.webp") center/cover;
+}
+
+.achievement-hero-content {
+    max-width: 650px;
+}
+
+.achievement-hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.accent {
+    color: #00d9ff;
+}
+
+.achievement-hero p {
+    color: #afc3da;
+    margin-bottom: 28px;
+}
+
+.achievement-section {
+    width: 88%;
+    max-width: 1400px;
+    margin: 65px auto;
+}
+
+.achievement-dashboard {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 40px;
+}
+
+.achievement-stat {
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.18);
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+}
+
+.achievement-stat strong {
+    display: block;
+    font-size: 32px;
+    color: #00d9ff;
+}
+
+.achievement-stat span {
+    color: #afc3da;
+    font-size: 13px;
+}
+
+.student-rank-card {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 35px;
+    background: linear-gradient(135deg,#0b2340,#06172e);
+    border: 1px solid rgba(0,217,255,.25);
+    border-radius: 20px;
+    margin-bottom: 65px;
+}
+
+.student-rank-card img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #00d9ff;
+}
+
+.rank-content {
+    flex: 1;
+}
+
+.rank-content h2 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.rank-content p {
+    color: #afc3da;
+    margin: 10px 0;
+}
+
+.achievement-track {
+    height: 10px;
+    background: rgba(255,255,255,.1);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0;
+}
+
+.achievement-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg,#00d9ff,#50e3b3);
+    transition: width .5s ease;
+}
+
+.medal-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 20px;
+    margin: 35px 0 70px;
+}
+
+.medal-card {
+    text-align: center;
+    padding: 30px 15px;
+    background: #0b2340;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 18px;
+}
+
+.medal-card.earned {
+    border-color: rgba(245,199,107,.5);
+    background: linear-gradient(145deg,#142d45,#0b2340);
+}
+
+.medal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95px;
+    height: 95px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.05);
+    border: 2px solid #53667a;
+    font-size: 42px;
+    filter: grayscale(1);
+    opacity: .45;
+}
+
+.medal-card.earned .medal-icon {
+    background: radial-gradient(circle,#725627,#192b40);
+    border-color: #f5c76b;
+    box-shadow: 0 0 25px rgba(245,199,107,.15);
+    filter: none;
+    opacity: 1;
+}
+
+.medal-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.medal-status {
+    color: #afc3da;
+    font-size: 12px;
+}
+
+.medal-card.earned .medal-status {
+    color: #50e3b3;
+}
+
+.graduation-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(245,199,107,.3);
+    border-radius: 20px;
+    background: #0b2340;
+    margin: 70px 0;
+}
+
+.graduation-section img {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+    object-fit: cover;
+}
+
+.graduation-content {
+    padding: 40px;
+}
+
+.graduation-content h2 {
+    font-size: clamp(28px,4vw,45px);
+    margin: 15px 0;
+}
+
+.graduation-content p {
+    color: #afc3da;
+    margin-bottom: 20px;
+}
+
+.graduation-requirement {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.graduation-requirement strong {
+    color: #00d9ff;
+}
+
+.certificate-status {
+    color: #f5c76b;
+    margin: 25px 0;
+}
+
+.certificate-status.unlocked {
+    color: #50e3b3;
+}
+
+.certificate-dialog {
+    width: min(1000px,95%);
+    max-height: 95vh;
+    margin: auto;
+    padding: 20px;
+    background: #06172e;
+    color: white;
+    border: 1px solid #f5c76b;
+    border-radius: 16px;
+    overflow-y: auto;
+}
+
+.certificate-dialog::backdrop {
+    background: rgba(0,0,0,.85);
+}
+
+.certificate-paper {
+    background: #fffdf6;
+    color: #10243d;
+    border: 7px double #b18b43;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.certificate-logo {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.certificate-brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.certificate-paper h2 {
+    font-family: Georgia,serif;
+    font-size: clamp(26px,5vw,48px);
+    color: #9b7738;
+    margin: 30px 0;
+}
+
+.certificate-name {
+    font-family: Georgia,serif;
+    font-size: clamp(32px,6vw,58px);
+    font-weight: bold;
+    margin: 25px 0;
+}
+
+.certificate-description {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 1.8;
+}
+
+.certificate-seal {
+    width: 100px;
+    height: 100px;
+    border: 5px double #b18b43;
+    border-radius: 50%;
+    color: #9b7738;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    margin: 25px auto;
+}
+
+.certificate-date {
+    font-size: 14px;
+    margin: 15px 0;
+}
+
+.certificate-disclaimer {
+    font-size: 11px;
+    color: #536174;
+    margin-top: 25px;
+}
+
+.certificate-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+
+    .medal-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .graduation-section {
+        grid-template-columns: 1fr;
+    }
+
+    .graduation-section img {
+        max-height: 400px;
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .achievement-hero {
+        min-height: 400px;
+        text-align: center;
+        background-position: 65% center;
+    }
+
+    .achievement-section {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .achievement-dashboard {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 10px;
+    }
+
+    .achievement-stat {
+        padding: 18px 10px;
+    }
+
+    .achievement-stat strong {
+        font-size: 27px;
+    }
+
+    .student-rank-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .rank-content {
+        width: 100%;
+    }
+
+    .medal-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .medal-card {
+        padding: 22px 10px;
+    }
+
+    .medal-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 32px;
+    }
+
+    .medal-card h3 {
+        font-size: 15px;
+    }
+
+    .graduation-content {
+        padding: 25px;
+    }
+
+    .graduation-section img {
+        min-height: 250px;
+    }
+
+    .certificate-paper {
+        padding: 25px 15px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .achievement-fill {
+        transition: none;
+    }
+
+}
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+
+    body {
+        background: white !important;
+    }
+
+    body > *:not(#certificateDialog) {
+        display: none !important;
+    }
+
+    #certificateDialog[open] {
+        display: block !important;
+        position: static;
+        width: 100%;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: white;
+        overflow: visible;
+    }
+
+    .certificate-dialog::backdrop {
+        display: none;
+    }
+
+    .certificate-actions {
+        display: none !important;
+    }
+
+    .certificate-paper {
+        padding: 20px;
+        break-inside: avoid;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .certificate-paper h2 {
+        margin: 12px 0;
+    }
+
+    .certificate-name {
+        margin: 12px 0;
+    }
+
+    .certificate-seal {
+        width: 65px;
+        height: 65px;
+        margin: 12px auto;
+    }
+
+    .certificate-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+    <a href="index.html" class="brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <div class="brand-text">
+
+            <strong>DR. GODWILL</strong>
+
+            <span data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </span>
+
+        </div>
+
+    </a>
+
+    <nav class="navigation" id="navigation">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+        <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+        <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+        <a href="games.html" data-i18n="navGames">Games</a>
+
+        <a href="achievements.html" class="active" data-i18n="navAchievements">Achievements</a>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="language-switch" aria-label="Choose language">
+
+            <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                <img src="https://flagcdn.com/w80/gb.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/fr.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/za.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/es.png" alt="">
+            </button>
+
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="achievement-hero">
+
+        <div class="achievement-hero-content">
+
+            <span class="eyebrow" data-i18n="achievementEyebrow">
+                CELEBRATE YOUR SUCCESS
+            </span>
+
+            <h1>
+
+                <span data-i18n="achievementTitle">My</span>
+
+                <span class="accent" data-i18n="achievementAccent">
+                    Achievements
+                </span>
+
+            </h1>
+
+            <p data-i18n="achievementIntro">
+                Every lesson, every challenge and every achievement brings you closer to your dream.
+            </p>
+
+            <a href="#achievementCentre" class="btn btn-primary" data-i18n="seeProgress">
+                View My Progress
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="achievement-section" id="achievementCentre">
+
+        <!-- DASHBOARD -->
+
+        <div class="achievement-dashboard">
+
+            <div class="achievement-stat">
+
+                <strong id="achievementXP">0</strong>
+
+                <span data-i18n="experiencePoints">
+                    Experience Points
+                </span>
+
+            </div>
+
+            <div class="achievement-stat">
+
+                <strong id="achievementLessons">0/12</strong>
+
+                <span data-i18n="completedLessons">
+                    Completed Lessons
+                </span>
+
+            </div>
+
+            <div class="achievement-stat">
+
+                <strong id="achievementBadges">0/12</strong>
+
+                <span data-i18n="medicalBadges">
+                    Medical Badges
+                </span>
+
+            </div>
+
+            <div class="achievement-stat">
+
+                <strong id="achievementTrophies">0/12</strong>
+
+                <span data-i18n="gameTrophies">
+                    Game Trophies
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT RANK -->
+
+        <div class="student-rank-card">
+
+            <img src="images/dr-godwill-avatar.webp" alt="Dr. Godwill">
+
+            <div class="rank-content">
+
+                <span class="eyebrow" id="achievementLevel">
+                    LEVEL 1
+                </span>
+
+                <h2 id="achievementRank">
+                    Medical Explorer
+                </h2>
+
+                <p id="nextRank"></p>
+
+                <div class="achievement-track">
+
+                    <div class="achievement-fill" id="rankFill"></div>
+
+                </div>
+
+                <p id="overallProgress"></p>
+
+            </div>
+
+        </div>
+
+        <!-- MEDICAL BADGES -->
+
+        <div class="section-heading">
+
+            <span class="eyebrow" data-i18n="badgeEyebrow">
+                YOUR MEDICAL COLLECTION
+            </span>
+
+            <h2>
+
+                <span data-i18n="badgeTitle">Medical</span>
+
+                <span class="accent" data-i18n="badgeAccent">
+                    Badges
+                </span>
+
+            </h2>
+
+            <p data-i18n="badgeIntro">
+                Earn a medical badge by passing each quiz with at least 80%.
+            </p>
+
+        </div>
+
+        <div class="medal-grid" id="badgeGrid"></div>
+
+        <!-- GAME TROPHIES -->
+
+        <div class="section-heading">
+
+            <span class="eyebrow" data-i18n="trophyEyebrow">
+                YOUR COMPLETED MISSIONS
+            </span>
+
+            <h2>
+
+                <span data-i18n="trophyTitle">Game</span>
+
+                <span class="accent" data-i18n="trophyAccent">
+                    Trophies
+                </span>
+
+            </h2>
+
+            <p data-i18n="trophyIntro">
+                Complete medical games to collect all twelve trophies.
+            </p>
+
+        </div>
+
+        <div class="medal-grid" id="trophyGrid"></div>
+
+        <!-- GRADUATION -->
+
+        <div class="graduation-section">
+
+            <img src="images/graduation.webp" alt="" loading="lazy">
+
+            <div class="graduation-content">
+
+                <span class="eyebrow" data-i18n="graduationEyebrow">
+                    YOUR GREATEST ACHIEVEMENT
+                </span>
+
+                <h2>
+
+                    <span data-i18n="graduationTitle">Academy</span>
+
+                    <span class="accent" data-i18n="graduationAccent">
+                        Graduation
+                    </span>
+
+                </h2>
+
+                <p data-i18n="graduationIntro">
+                    Complete your entire medical adventure to unlock your personalised certificate of achievement.
+                </p>
+
+                <div class="graduation-requirement">
+
+                    <span data-i18n="completedLessons">
+                        Completed Lessons
+                    </span>
+
+                    <strong id="graduationLessons">0/12</strong>
+
+                </div>
+
+                <div class="graduation-requirement">
+
+                    <span data-i18n="passedQuizzes">
+                        Passed Quizzes
+                    </span>
+
+                    <strong id="graduationQuizzes">0/12</strong>
+
+                </div>
+
+                <div class="graduation-requirement">
+
+                    <span data-i18n="completedGames">
+                        Completed Games
+                    </span>
+
+                    <strong id="graduationGames">0/12</strong>
+
+                </div>
+
+                <div class="achievement-track">
+
+                    <div class="achievement-fill" id="graduationFill"></div>
+
+                </div>
+
+                <p class="certificate-status" id="certificateStatus"></p>
+
+                <button type="button" class="btn btn-primary" id="viewCertificate" hidden data-i18n="viewCertificate">
+                    View My Certificate
+                </button>
+
+                <a href="academy.html" class="btn btn-primary" id="continueLearning" data-i18n="continueLearning">
+                    Continue Learning
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- CERTIFICATE -->
+
+<dialog class="certificate-dialog" id="certificateDialog" aria-labelledby="certificateHeading">
+
+    <div class="certificate-paper">
+
+        <img src="images/logo.png" class="certificate-logo" alt="">
+
+        <div class="certificate-brand">
+            DR. GODWILL
+        </div>
+
+        <p data-i18n="brandSubtitle">
+            Future Surgeon Academy
+        </p>
+
+        <h2 id="certificateHeading" data-i18n="certificateHeading">
+            Certificate of Achievement
+        </h2>
+
+        <p data-i18n="certificatePresented">
+            Proudly presented to
+        </p>
+
+        <div class="certificate-name">
+            GODWILL
+        </div>
+
+        <p class="certificate-description" data-i18n="certificateDescription">
+            For successfully completing the Future Surgeon Academy educational programme and demonstrating curiosity, dedication and a passion for medical science.
+        </p>
+
+        <div class="certificate-seal">
+            ★
+        </div>
+
+        <strong data-i18n="futureSurgeon">
+            Future Surgeon
+        </strong>
+
+        <p class="certificate-date" id="certificateDate"></p>
+
+        <p>
+            <strong>GODZYA GROUP</strong>
+        </p>
+
+        <p>Learn. Care. Heal.</p>
+
+        <p class="certificate-disclaimer" data-i18n="certificateDisclaimer">
+            Educational recognition only. This certificate is not a medical qualification, professional licence or accredited diploma.
+        </p>
+
+    </div>
+
+    <div class="certificate-actions">
+
+        <button type="button" class="btn btn-primary" id="printCertificate" data-i18n="printCertificate">
+            Print / Save PDF
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="closeCertificate" data-i18n="closeCertificate">
+            Close
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <h3>DR. GODWILL</h3>
+
+        <p data-i18n="brandSubtitle">
+            Future Surgeon Academy
+        </p>
+
+    </div>
+
+    <div class="footer-motto">
+
+        <span data-i18n="mottoLearn">Learn.</span>
+
+        <span data-i18n="mottoCare">Care.</span>
+
+        <span data-i18n="mottoHeal">Heal.</span>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+
+    </div>
+
+    <p class="education-notice" data-i18n="educationNotice">
+        Educational simulations only. Not medical training or advice.
+    </p>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 DR. GODWILL ACADEMY</p>
+
+        <p>
+
+            <span data-i18n="poweredBy">Powered by</span>
+
+            <strong>GODZYA GROUP</strong>
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="progress.js" defer></script>
+<script src="language.js" defer></script>
+<script src="script.js" defer></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    const P = window.AcademyProgress;
+
+    const L = window.AcademyLanguage;
+
+    const $ = id => document.getElementById(id);
+
+    /* FOUR-LANGUAGE INTERFACE */
+
+    const ui = {
+
+        en: {
+            achievementEyebrow: "CELEBRATE YOUR SUCCESS",
+            achievementTitle: "My",
+            achievementAccent: "Achievements",
+            achievementIntro: "Every lesson, every challenge and every achievement brings you closer to your dream.",
+            seeProgress: "View My Progress",
+            gameTrophies: "Game Trophies",
+            badgeEyebrow: "YOUR MEDICAL COLLECTION",
+            badgeTitle: "Medical",
+            badgeAccent: "Badges",
+            badgeIntro: "Earn a medical badge by passing each quiz with at least 80%.",
+            trophyEyebrow: "YOUR COMPLETED MISSIONS",
+            trophyTitle: "Game",
+            trophyAccent: "Trophies",
+            trophyIntro: "Complete medical games to collect all twelve trophies.",
+            graduationEyebrow: "YOUR GREATEST ACHIEVEMENT",
+            graduationTitle: "Academy",
+            graduationAccent: "Graduation",
+            graduationIntro: "Complete your entire medical adventure to unlock your personalised certificate of achievement.",
+            passedQuizzes: "Passed Quizzes",
+            completedGames: "Completed Games",
+            viewCertificate: "View My Certificate",
+            continueLearning: "Continue Learning",
+            certificateHeading: "Certificate of Achievement",
+            certificatePresented: "Proudly presented to",
+            certificateDescription: "For successfully completing the Future Surgeon Academy educational programme and demonstrating curiosity, dedication and a passion for medical science.",
+            certificateDisclaimer: "Educational recognition only. This certificate is not a medical qualification, professional licence or accredited diploma.",
+            printCertificate: "Print / Save PDF",
+            closeCertificate: "Close",
+            earned: "Earned",
+            notEarned: "Locked",
+            remainingXP: "XP until next level",
+            highestRank: "Highest student level achieved!",
+            overall: "Overall academy completion",
+            graduationLocked: "Complete all lessons, quizzes and games to unlock your certificate.",
+            graduationUnlocked: "Congratulations! Your certificate is unlocked.",
+            issued: "Issued on",
+            pageName: "Achievements"
+        },
+
+        fr: {
+            achievementEyebrow: "CÉLÈBRE TES RÉUSSITES",
+            achievementTitle: "Mes",
+            achievementAccent: "Réussites",
+            achievementIntro: "Chaque leçon, chaque défi et chaque réussite te rapproche de ton rêve.",
+            seeProgress: "Voir ma progression",
+            gameTrophies: "Trophées de jeux",
+            badgeEyebrow: "TA COLLECTION MÉDICALE",
+            badgeTitle: "Badges",
+            badgeAccent: "Médicaux",
+            badgeIntro: "Gagne un badge médical en réussissant chaque quiz avec au moins 80 %.",
+            trophyEyebrow: "TES MISSIONS ACCOMPLIES",
+            trophyTitle: "Trophées",
+            trophyAccent: "De jeux",
+            trophyIntro: "Termine les jeux médicaux pour collectionner les douze trophées.",
+            graduationEyebrow: "TA PLUS GRANDE RÉUSSITE",
+            graduationTitle: "Réussite de",
+            graduationAccent: "L'académie",
+            graduationIntro: "Termine toute ton aventure médicale pour débloquer ton certificat personnalisé.",
+            passedQuizzes: "Quiz réussis",
+            completedGames: "Jeux terminés",
+            viewCertificate: "Voir mon certificat",
+            continueLearning: "Continuer à apprendre",
+            certificateHeading: "Certificat de réussite",
+            certificatePresented: "Fièrement décerné à",
+            certificateDescription: "Pour avoir terminé avec succès le programme éducatif Future Surgeon Academy et démontré sa curiosité, son dévouement et sa passion pour les sciences médicales.",
+            certificateDisclaimer: "Reconnaissance éducative uniquement. Ce certificat ne constitue ni une qualification médicale, ni une autorisation professionnelle, ni un diplôme accrédité.",
+            printCertificate: "Imprimer / Enregistrer en PDF",
+            closeCertificate: "Fermer",
+            earned: "Obtenu",
+            notEarned: "Verrouillé",
+            remainingXP: "XP avant le prochain niveau",
+            highestRank: "Niveau maximal atteint !",
+            overall: "Progression globale de l'académie",
+            graduationLocked: "Termine toutes les leçons, les quiz et les jeux pour débloquer ton certificat.",
+            graduationUnlocked: "Félicitations ! Ton certificat est débloqué.",
+            issued: "Délivré le",
+            pageName: "Mes réussites"
+        },
+
+        af: {
+            achievementEyebrow: "VIER JOU SUKSES",
+            achievementTitle: "My",
+            achievementAccent: "Prestasies",
+            achievementIntro: "Elke les, uitdaging en prestasie bring jou nader aan jou droom.",
+            seeProgress: "Sien my vordering",
+            gameTrophies: "Speletjietrofeë",
+            badgeEyebrow: "JOU MEDIESE VERSAMELING",
+            badgeTitle: "Mediese",
+            badgeAccent: "Kentekens",
+            badgeIntro: "Verdien 'n mediese kenteken deur elke vasvra met minstens 80% te slaag.",
+            trophyEyebrow: "JOU VOLTOOIDE MISSIES",
+            trophyTitle: "Speletjie",
+            trophyAccent: "Trofeë",
+            trophyIntro: "Voltooi mediese speletjies om al twaalf trofeë te versamel.",
+            graduationEyebrow: "JOU GROOTSTE PRESTASIE",
+            graduationTitle: "Akademie",
+            graduationAccent: "Gradeplegtigheid",
+            graduationIntro: "Voltooi jou hele mediese avontuur om jou persoonlike prestasiesertifikaat te ontsluit.",
+            passedQuizzes: "Vasvrae geslaag",
+            completedGames: "Voltooide speletjies",
+            viewCertificate: "Sien my sertifikaat",
+            continueLearning: "Hou aan leer",
+            certificateHeading: "Prestasiesertifikaat",
+            certificatePresented: "Met trots toegeken aan",
+            certificateDescription: "Vir die suksesvolle voltooiing van die Future Surgeon Academy se opvoedkundige program en vir nuuskierigheid, toewyding en belangstelling in mediese wetenskap.",
+            certificateDisclaimer: "Slegs opvoedkundige erkenning. Hierdie sertifikaat is nie 'n mediese kwalifikasie, professionele lisensie of geakkrediteerde diploma nie.",
+            printCertificate: "Druk / Stoor PDF",
+            closeCertificate: "Maak toe",
+            earned: "Verdien",
+            notEarned: "Gesluit",
+            remainingXP: "XP tot volgende vlak",
+            highestRank: "Hoogste studentevlak bereik!",
+            overall: "Algehele akademievordering",
+            graduationLocked: "Voltooi alle lesse, vasvrae en speletjies om jou sertifikaat te ontsluit.",
+            graduationUnlocked: "Baie geluk! Jou sertifikaat is ontsluit.",
+            issued: "Uitgereik op",
+            pageName: "My prestasies"
+        },
+
+        es: {
+            achievementEyebrow: "CELEBRA TUS ÉXITOS",
+            achievementTitle: "Mis",
+            achievementAccent: "Logros",
+            achievementIntro: "Cada lección, cada desafío y cada logro te acerca a tu sueño.",
+            seeProgress: "Ver mi progreso",
+            gameTrophies: "Trofeos de juegos",
+            badgeEyebrow: "TU COLECCIÓN MÉDICA",
+            badgeTitle: "Insignias",
+            badgeAccent: "Médicas",
+            badgeIntro: "Gana una insignia médica al aprobar cada cuestionario con al menos 80%.",
+            trophyEyebrow: "TUS MISIONES COMPLETADAS",
+            trophyTitle: "Trofeos",
+            trophyAccent: "De juegos",
+            trophyIntro: "Completa los juegos médicos para coleccionar los doce trofeos.",
+            graduationEyebrow: "TU MAYOR LOGRO",
+            graduationTitle: "Graduación",
+            graduationAccent: "De la academia",
+            graduationIntro: "Completa toda tu aventura médica para desbloquear tu certificado personalizado.",
+            passedQuizzes: "Cuestionarios aprobados",
+            completedGames: "Juegos completados",
+            viewCertificate: "Ver mi certificado",
+            continueLearning: "Seguir aprendiendo",
+            certificateHeading: "Certificado de logro",
+            certificatePresented: "Otorgado con orgullo a",
+            certificateDescription: "Por completar con éxito el programa educativo Future Surgeon Academy y demostrar curiosidad, dedicación y pasión por las ciencias médicas.",
+            certificateDisclaimer: "Reconocimiento exclusivamente educativo. Este certificado no constituye una cualificación médica, licencia profesional ni diploma acreditado.",
+            printCertificate: "Imprimir / Guardar PDF",
+            closeCertificate: "Cerrar",
+            earned: "Conseguido",
+            notEarned: "Bloqueado",
+            remainingXP: "XP hasta el siguiente nivel",
+            highestRank: "¡Nivel máximo alcanzado!",
+            overall: "Progreso general de la academia",
+            graduationLocked: "Completa todas las lecciones, cuestionarios y juegos para desbloquear tu certificado.",
+            graduationUnlocked: "¡Felicidades! Tu certificado está desbloqueado.",
+            issued: "Emitido el",
+            pageName: "Mis logros"
+        }
+
+    };
+
+    /* MEDICAL BADGES AND TROPHIES */
+
+    const medals = [
+
+        {
+            id: "human-body",
+            icon: "🔍",
+            badge: ["Body Explorer","Explorateur du corps","Liggaamsverkenner","Explorador del cuerpo"],
+            trophy: ["Organ Detective","Détective des organes","Orgaanspeurder","Detective de órganos"]
+        },
+
+        {
+            id: "skeleton",
+            icon: "🦴",
+            badge: ["Skeleton Expert","Expert du squelette","Skeletkenner","Experto del esqueleto"],
+            trophy: ["Skeleton Builder","Constructeur de squelette","Skeletbouer","Constructor de esqueletos"]
+        },
+
+        {
+            id: "heart",
+            icon: "❤️",
+            badge: ["Heart Specialist","Spécialiste du cœur","Hartspesialis","Especialista del corazón"],
+            trophy: ["Heart Mission","Mission cœur","Hartmissie","Misión corazón"]
+        },
+
+        {
+            id: "lungs",
+            icon: "🫁",
+            badge: ["Lung Explorer","Explorateur des poumons","Longverkenner","Explorador pulmonar"],
+            trophy: ["Oxygen Adventure","Aventure oxygène","Suurstofavontuur","Aventura oxígeno"]
+        },
+
+        {
+            id: "brain",
+            icon: "🧠",
+            badge: ["Brain Explorer","Explorateur du cerveau","Breinverkenner","Explorador cerebral"],
+            trophy: ["Memory Challenge","Défi mémoire","Geheue-uitdaging","Desafío de memoria"]
+        },
+
+        {
+            id: "digestion",
+            icon: "🍎",
+            badge: ["Digestion Expert","Expert de la digestion","Verteringskenner","Experto en digestión"],
+            trophy: ["Food Journey","Voyage des aliments","Kosreis","Viaje de los alimentos"]
+        },
+
+        {
+            id: "muscles",
+            icon: "💪",
+            badge: ["Muscle Explorer","Explorateur des muscles","Spierverkenner","Explorador muscular"],
+            trophy: ["Muscle Master","Maître des muscles","Spiermeester","Maestro muscular"]
+        },
+
+        {
+            id: "blood",
+            icon: "🩸",
+            badge: ["Blood Explorer","Explorateur du sang","Bloedverkenner","Explorador de la sangre"],
+            trophy: ["Blood Cell Adventure","Aventure des cellules sanguines","Bloedselavontuur","Aventura de células sanguíneas"]
+        },
+
+        {
+            id: "germs",
+            icon: "🛡️",
+            badge: ["Hygiene Champion","Champion de l'hygiène","Higiënekampioen","Campeón de higiene"],
+            trophy: ["Germ Fighter","Combattant des microbes","Kiemvegter","Defensor contra gérmenes"]
+        },
+
+        {
+            id: "first-aid",
+            icon: "🚑",
+            badge: ["Safety Champion","Champion de la sécurité","Veiligheidskampioen","Campeón de seguridad"],
+            trophy: ["Rescue Mission","Mission secours","Reddingsmissie","Misión rescate"]
+        },
+
+        {
+            id: "instruments",
+            icon: "🩺",
+            badge: ["Medical Tool Explorer","Explorateur des instruments","Instrumentverkenner","Explorador de instrumentos"],
+            trophy: ["Doctor's Toolbox","La boîte du médecin","Dokter se gereedskap","Herramientas del médico"]
+        },
+
+        {
+            id: "surgery",
+            icon: "🏥",
+            badge: ["Future Surgeon Badge","Badge futur chirurgien","Toekomstige chirurg-kenteken","Insignia de futuro cirujano"],
+            trophy: ["Junior Surgeon Simulator","Simulateur chirurgien junior","Junior chirurg-simulator","Simulador de cirujano junior"]
+        }
+
+    ];
+
+    const languages = ["en","fr","af","es"];
+
+    const locales = {
+        en: "en-ZA",
+        fr: "fr-FR",
+        af: "af-ZA",
+        es: "es-ES"
+    };
+
+    const dialog = $("certificateDialog");
+
+    const certificateKey = "drGodwillCertificateV1";
+
+    let issuedDate = null;
+
+    function language() {
+
+        return L.getLanguage();
+
+    }
+
+    function t(key) {
+
+        return ui[language()]?.[key]
+            || ui.en[key]
+            || L.translate(key);
+
+    }
+
+    function localized(values) {
+
+        return values[languages.indexOf(language())]
+            || values[0];
+
+    }
+
+    /* DASHBOARD */
+
+    function renderDashboard() {
+
+        const progress = P.getProgress();
+
+        const level = progress.level;
+
+        $("achievementXP").textContent = progress.xp;
+
+        $("achievementLessons").textContent =
+            `${progress.completedLessons.length}/12`;
+
+        $("achievementBadges").textContent =
+            `${progress.badges.length}/12`;
+
+        $("achievementTrophies").textContent =
+            `${progress.completedGames.length}/12`;
+
+        $("achievementLevel").textContent =
+            `${L.translate("levelLabel")} ${level.number}`;
+
+        $("achievementRank").textContent =
+            L.translate(level.translationKey);
+
+        let percentage = 100;
+
+        if (level.nextLevelXP !== null) {
+
+            percentage =
+
+                (progress.xp - level.minimumXP) /
+
+                (level.nextLevelXP - level.minimumXP) * 100;
+
+            $("nextRank").textContent =
+
+                `${level.nextLevelXP - progress.xp} ${t("remainingXP")}`;
+
+        } else {
+
+            $("nextRank").textContent =
+                t("highestRank");
+
+        }
+
+        $("rankFill").style.width =
+
+            `${Math.max(0,Math.min(100,percentage))}%`;
+
+        $("overallProgress").textContent =
+
+            `${t("overall")}: ${progress.completionPercentage}%`;
+
+    }
+
+    /* BADGE AND TROPHY COLLECTIONS */
+
+    function createMedal(medal,earned,type) {
+
+        const card = document.createElement("article");
+
+        card.className =
+            `medal-card ${earned ? "earned" : ""}`;
+
+        const icon = document.createElement("div");
+
+        icon.className = "medal-icon";
+
+        icon.textContent =
+            type === "badge" ? medal.icon : "🏆";
+
+        icon.setAttribute("aria-hidden","true");
+
+        const title = document.createElement("h3");
+
+        title.textContent =
+            localized(medal[type]);
+
+        const status = document.createElement("p");
+
+        status.className = "medal-status";
+
+        status.textContent = earned
+
+            ? `✓ ${t("earned")}`
+
+            : `🔒 ${t("notEarned")}`;
+
+        card.append(icon,title,status);
+
+        return card;
+
+    }
+
+    function renderCollections() {
+
+        const progress = P.getProgress();
+
+        const badgeGrid = $("badgeGrid");
+
+        const trophyGrid = $("trophyGrid");
+
+        badgeGrid.replaceChildren();
+
+        trophyGrid.replaceChildren();
+
+        medals.forEach(medal => {
+
+            badgeGrid.appendChild(
+
+                createMedal(
+
+                    medal,
+
+                    progress.badges.includes(medal.id),
+
+                    "badge"
+
+                )
+
+            );
+
+            trophyGrid.appendChild(
+
+                createMedal(
+
+                    medal,
+
+                    progress.completedGames.includes(medal.id),
+
+                    "trophy"
+
+                )
+
+            );
+
+        });
+
+    }
+
+    /* CERTIFICATE ISSUE DATE */
+
+    function getCertificateDate() {
+
+        const progress = P.getProgress();
+
+        if (!progress.academyCompleted) return null;
+
+        if (issuedDate) return issuedDate;
+
+        try {
+
+            const saved = JSON.parse(
+
+                localStorage.getItem(certificateKey) || "null"
+
+            );
+
+            if (
+
+                saved?.studentCreatedAt === progress.createdAt &&
+
+                saved?.date &&
+
+                !Number.isNaN(Date.parse(saved.date))
+
+            ) {
+
+                issuedDate = saved.date;
+
+                return issuedDate;
+
+            }
+
+        } catch (error) {
+
+            console.warn("Certificate date unavailable.");
+
+        }
+
+        issuedDate = new Date().toISOString();
+
+        try {
+
+            localStorage.setItem(
+
+                certificateKey,
+
+                JSON.stringify({
+
+                    studentCreatedAt: progress.createdAt,
+
+                    date: issuedDate
+
+                })
+
+            );
+
+        } catch (error) {
+
+            console.warn("Certificate date could not be saved.");
+
+        }
+
+        return issuedDate;
+
+    }
+
+    /* GRADUATION STATUS */
+
+    function renderGraduation() {
+
+        const progress = P.getProgress();
+
+        const completed = progress.academyCompleted;
+
+        $("graduationLessons").textContent =
+            `${progress.completedLessons.length}/12`;
+
+        $("graduationQuizzes").textContent =
+            `${progress.badges.length}/12`;
+
+        $("graduationGames").textContent =
+            `${progress.completedGames.length}/12`;
+
+        $("graduationFill").style.width =
+            `${progress.completionPercentage}%`;
+
+        const status = $("certificateStatus");
+
+        status.classList.toggle("unlocked",completed);
+
+        status.textContent = completed
+
+            ? `✓ ${t("graduationUnlocked")}`
+
+            : `🔒 ${t("graduationLocked")}`;
+
+        $("viewCertificate").hidden = !completed;
+
+        $("continueLearning").hidden = completed;
+
+        if (!completed) {
+
+            issuedDate = null;
+
+            if (dialog.open) dialog.close();
+
+        }
+
+    }
+
+    /* CERTIFICATE DISPLAY */
+
+    function renderCertificate() {
+
+        if (!P.isAcademyCompleted()) return;
+
+        const date = getCertificateDate();
+
+        if (!date) return;
+
+        const formattedDate = new Intl.DateTimeFormat(
+
+            locales[language()] || "en-ZA",
+
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+
+        ).format(new Date(date));
+
+        $("certificateDate").textContent =
+            `${t("issued")}: ${formattedDate}`;
+
+    }
+
+    $("viewCertificate").addEventListener("click", () => {
+
+        if (!P.isAcademyCompleted()) return;
+
+        renderCertificate();
+
+        if (!dialog.open) dialog.showModal();
+
+    });
+
+    $("closeCertificate").addEventListener("click", () => {
+
+        dialog.close();
+
+    });
+
+    $("printCertificate").addEventListener("click", () => {
+
+        if (!P.isAcademyCompleted()) {
+
+            dialog.close();
+
+            return;
+
+        }
+
+        renderCertificate();
+
+        window.print();
+
+    });
+
+    /* REFRESH ALL ACHIEVEMENTS */
+
+    function refreshPage() {
+
+        document.title =
+            `${t("pageName")} | Dr. Godwill`;
+
+        renderDashboard();
+
+        renderCollections();
+
+        renderGraduation();
+
+        if (dialog.open) {
+
+            renderCertificate();
+
+        }
+
+    }
+
+    L.addTranslations(ui);
+
+    document.addEventListener(
+
+        "academyLanguageChanged",
+
+        refreshPage
+
+    );
+
+    document.addEventListener(
+
+        "academyProgressChanged",
+
+        refreshPage
+
+    );
+
+    refreshPage();
+
+});
+
+</script>
+
+</body>
+</html>
