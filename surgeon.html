@@ -1,1 +1,1357 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Junior Surgeon | Dr. Godwill</title>
+
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .surgeon-hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(3,13,28,.96),
+                    rgba(3,13,28,.25)
+                ),
+                url("images/junior-surgeon.webp") center/cover;
+        }
+
+        .surgeon-hero-content {
+            max-width: 650px;
+        }
+
+        .surgeon-hero h1 {
+            font-size: clamp(42px,6vw,76px);
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .surgeon-hero .accent {
+            color: #00d9ff;
+        }
+
+        .surgeon-hero p {
+            color: #afc3da;
+            margin-bottom: 28px;
+            max-width: 550px;
+        }
+
+        .mission-section {
+            width: 88%;
+            max-width: 1400px;
+            margin: 65px auto;
+        }
+
+        .mission-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 18px;
+            margin-bottom: 55px;
+        }
+
+        .mission-stat {
+            background: #0b2340;
+            border: 1px solid rgba(0,217,255,.18);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .mission-stat strong {
+            display: block;
+            font-size: 32px;
+            color: #00d9ff;
+            margin-bottom: 8px;
+        }
+
+        .mission-stat span {
+            color: #afc3da;
+            font-size: 13px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .mission-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #0b2340;
+            border: 1px solid rgba(0,217,255,.15);
+            border-radius: 18px;
+            transition: transform .25s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            border-color: #00d9ff;
+        }
+
+        .mission-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .mission-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mission-number {
+            color: #00d9ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .mission-content h3 {
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .mission-content p {
+            color: #afc3da;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .mission-status {
+            color: #f5c76b;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .mission-status.completed {
+            color: #50e3b3;
+        }
+
+        .mission-content .btn {
+            margin-top: auto;
+        }
+
+        .mission-dialog {
+            width: min(800px,94%);
+            max-height: 90vh;
+            margin: auto;
+            padding: 0;
+            color: #ffffff;
+            background: #06172e;
+            border: 1px solid rgba(0,217,255,.35);
+            border-radius: 20px;
+            overflow-y: auto;
+        }
+
+        .mission-dialog::backdrop {
+            background: rgba(0,0,0,.85);
+            backdrop-filter: blur(6px);
+        }
+
+        .mission-dialog-image {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .mission-dialog-content {
+            padding: 30px;
+        }
+
+        .mission-dialog-content h2 {
+            color: #00d9ff;
+            font-size: 32px;
+            margin: 12px 0 20px;
+        }
+
+        .mission-scenario {
+            color: #afc3da;
+            margin-bottom: 25px;
+        }
+
+        .mission-question {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .mission-options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .mission-option {
+            padding: 16px;
+            text-align: left;
+            background: #0b2340;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 10px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .mission-option:hover:not(:disabled) {
+            border-color: #00d9ff;
+        }
+
+        .mission-option.correct {
+            border-color: #50e3b3;
+            background: rgba(80,227,179,.12);
+            color: #50e3b3;
+        }
+
+        .mission-option.incorrect {
+            border-color: #ff7b7b;
+            background: rgba(255,123,123,.08);
+        }
+
+        .mission-option:disabled {
+            cursor: default;
+        }
+
+        .mission-feedback {
+            margin: 20px 0;
+            color: #afc3da;
+            line-height: 1.7;
+        }
+
+        .mission-feedback.success {
+            color: #50e3b3;
+        }
+
+        .mission-feedback.retry {
+            color: #f5c76b;
+        }
+
+        .close-mission {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #00d9ff;
+            border-radius: 50%;
+            background: #06172e;
+            color: white;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .mission-safety {
+            padding: 25px;
+            margin-top: 40px;
+            background: rgba(0,217,255,.04);
+            border: 1px solid rgba(0,217,255,.15);
+            border-radius: 14px;
+        }
+
+        .mission-safety h3 {
+            color: #00d9ff;
+            margin-bottom: 12px;
+        }
+
+        .mission-safety p {
+            color: #afc3da;
+        }
+
+        @media(max-width:900px) {
+
+            .mission-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .surgeon-hero {
+                min-height: 400px;
+                text-align: center;
+                background-position: 65% center;
+            }
+
+            .mission-section {
+                width: 92%;
+                margin: 40px auto;
+            }
+
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mission-dashboard {
+                gap: 8px;
+            }
+
+            .mission-stat {
+                padding: 15px 8px;
+            }
+
+            .mission-stat strong {
+                font-size: 24px;
+            }
+
+            .mission-stat span {
+                font-size: 11px;
+            }
+
+            .mission-dialog-content {
+                padding: 22px;
+            }
+
+            .mission-dialog-image {
+                height: 190px;
+            }
+
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .mission-card {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <div class="brand-text">
+
+                <strong>DR. GODWILL</strong>
+
+                <span data-i18n="brandSubtitle">
+                    Future Surgeon Academy
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+            <a href="surgeon.html" class="active" data-i18n="navSurgeon">Junior Surgeon</a>
+
+            <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+            <a href="games.html" data-i18n="navGames">Games</a>
+
+            <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <div class="language-switch" aria-label="Choose language">
+
+                <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                    <img src="https://flagcdn.com/w80/gb.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/fr.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/za.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/es.png" alt="">
+                </button>
+
+            </div>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="surgeon-hero">
+
+            <div class="surgeon-hero-content">
+
+                <span class="eyebrow" data-i18n="surgeonEyebrow">
+                    YOUR NEXT MEDICAL MISSION
+                </span>
+
+                <h1>
+
+                    <span data-i18n="surgeonTitle">Junior</span>
+
+                    <span class="accent" data-i18n="surgeonAccent">
+                        Surgeon
+                    </span>
+
+                </h1>
+
+                <p data-i18n="surgeonIntro">
+                    Put your medical knowledge to the test through fictional missions. Think carefully, make safe choices and discover how healthcare teams help people.
+                </p>
+
+                <a href="#missions" class="btn btn-primary" data-i18n="enterMissions">
+                    Enter Mission Centre
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- MISSION DASHBOARD -->
+
+        <section class="mission-section" id="missions">
+
+            <div class="mission-dashboard">
+
+                <div class="mission-stat">
+
+                    <strong>06</strong>
+
+                    <span data-i18n="totalMissions">
+                        Total Missions
+                    </span>
+
+                </div>
+
+                <div class="mission-stat">
+
+                    <strong id="completedMissions">0/6</strong>
+
+                    <span data-i18n="missionsCompleted">
+                        Missions Completed
+                    </span>
+
+                </div>
+
+                <div class="mission-stat">
+
+                    <strong id="missionPercentage">0%</strong>
+
+                    <span data-i18n="missionProgress">
+                        Mission Progress
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="missionCentre">
+                    VIRTUAL MISSION CENTRE
+                </span>
+
+                <h2>
+
+                    <span data-i18n="selectMission">
+                        Choose Your
+                    </span>
+
+                    <span class="accent" data-i18n="missionAccent">
+                        Mission
+                    </span>
+
+                </h2>
+
+                <p data-i18n="missionInstructions">
+                    Read each scenario and choose the best answer.
+                </p>
+
+            </div>
+
+            <div class="mission-grid" id="missionGrid"></div>
+
+            <div class="mission-safety">
+
+                <h3 data-i18n="safetyTitle">
+                    Learn Safely
+                </h3>
+
+                <p data-i18n="safetyDescription">
+                    These are fictional educational activities. Never attempt real medical procedures. Always ask a trusted adult or qualified healthcare professional for help.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- MISSION WINDOW -->
+
+    <dialog class="mission-dialog" id="missionDialog" aria-labelledby="missionTitle">
+
+        <button type="button" class="close-mission" id="closeMission" aria-label="Close">
+            &times;
+        </button>
+
+        <img class="mission-dialog-image" id="missionImage" alt="">
+
+        <div class="mission-dialog-content">
+
+            <span class="eyebrow" id="missionLabel"></span>
+
+            <h2 id="missionTitle"></h2>
+
+            <p class="mission-scenario" id="missionScenario"></p>
+
+            <h3 class="mission-question" id="missionQuestion"></h3>
+
+            <div class="mission-options" id="missionOptions"></div>
+
+            <p class="mission-feedback" id="missionFeedback" role="status"></p>
+
+            <button type="button" class="btn btn-primary" id="missionAction" hidden></button>
+
+        </div>
+
+    </dialog>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <h3>DR. GODWILL</h3>
+
+            <p data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </p>
+
+        </div>
+
+        <div class="footer-motto">
+
+            <span data-i18n="mottoLearn">Learn.</span>
+            <span data-i18n="mottoCare">Care.</span>
+            <span data-i18n="mottoHeal">Heal.</span>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+
+        </div>
+
+        <p class="education-notice" data-i18n="educationNotice">
+            Educational simulations only. Not medical training or advice.
+        </p>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 DR. GODWILL ACADEMY</p>
+
+            <p>
+                <span data-i18n="poweredBy">Powered by</span>
+                <strong>GODZYA GROUP</strong>
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="progress.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <!-- JUNIOR SURGEON ENGINE -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            "use strict";
+
+            const interfaceText = {
+
+                en: {
+                    surgeonEyebrow: "YOUR NEXT MEDICAL MISSION",
+                    surgeonTitle: "Junior",
+                    surgeonAccent: "Surgeon",
+                    surgeonIntro: "Put your medical knowledge to the test through fictional missions. Think carefully, make safe choices and discover how healthcare teams help people.",
+                    enterMissions: "Enter Mission Centre",
+                    totalMissions: "Total Missions",
+                    missionsCompleted: "Missions Completed",
+                    missionProgress: "Mission Progress",
+                    missionCentre: "VIRTUAL MISSION CENTRE",
+                    selectMission: "Choose Your",
+                    missionAccent: "Mission",
+                    missionInstructions: "Read each scenario and choose the best answer.",
+                    safetyTitle: "Learn Safely",
+                    safetyDescription: "These are fictional educational activities. Never attempt real medical procedures. Always ask a trusted adult or qualified healthcare professional for help.",
+                    mission: "MISSION",
+                    startMission: "Start Mission",
+                    replayMission: "Replay Mission",
+                    missionReady: "Ready",
+                    missionComplete: "Completed",
+                    missionSuccess: "Excellent! Mission completed.",
+                    missionRetry: "Not quite. Read the explanation and try again.",
+                    tryAgain: "Try Again",
+                    finishMission: "Finish Mission",
+                    close: "Close",
+                    pageName: "Junior Surgeon"
+                },
+
+                fr: {
+                    surgeonEyebrow: "TA PROCHAINE MISSION MÉDICALE",
+                    surgeonTitle: "Chirurgien",
+                    surgeonAccent: "Junior",
+                    surgeonIntro: "Teste tes connaissances à travers des missions fictives. Réfléchis, fais des choix sûrs et découvre comment les équipes médicales aident les patients.",
+                    enterMissions: "Entrer dans le centre de missions",
+                    totalMissions: "Missions totales",
+                    missionsCompleted: "Missions terminées",
+                    missionProgress: "Progression",
+                    missionCentre: "CENTRE DE MISSIONS VIRTUELLES",
+                    selectMission: "Choisis ta",
+                    missionAccent: "Mission",
+                    missionInstructions: "Lis chaque scénario et choisis la meilleure réponse.",
+                    safetyTitle: "Apprendre en sécurité",
+                    safetyDescription: "Ces activités éducatives sont fictives. Ne pratique jamais de véritables gestes médicaux. Demande toujours l'aide d'un adulte de confiance ou d'un professionnel de santé.",
+                    mission: "MISSION",
+                    startMission: "Commencer",
+                    replayMission: "Rejouer",
+                    missionReady: "Prête",
+                    missionComplete: "Terminée",
+                    missionSuccess: "Excellent ! Mission terminée.",
+                    missionRetry: "Pas tout à fait. Lis l'explication et réessaie.",
+                    tryAgain: "Réessayer",
+                    finishMission: "Terminer la mission",
+                    close: "Fermer",
+                    pageName: "Chirurgien junior"
+                },
+
+                af: {
+                    surgeonEyebrow: "JOU VOLGENDE MEDIESE MISSIE",
+                    surgeonTitle: "Junior",
+                    surgeonAccent: "Chirurg",
+                    surgeonIntro: "Toets jou mediese kennis deur fiktiewe missies. Dink mooi, maak veilige keuses en ontdek hoe gesondheidspanne mense help.",
+                    enterMissions: "Betree die missiesentrum",
+                    totalMissions: "Totale missies",
+                    missionsCompleted: "Voltooide missies",
+                    missionProgress: "Missievordering",
+                    missionCentre: "VIRTUELE MISSIESENTRUM",
+                    selectMission: "Kies jou",
+                    missionAccent: "Missie",
+                    missionInstructions: "Lees elke scenario en kies die beste antwoord.",
+                    safetyTitle: "Leer veilig",
+                    safetyDescription: "Hierdie opvoedkundige aktiwiteite is fiktief. Moet nooit werklike mediese prosedures probeer nie. Vra altyd hulp van 'n betroubare volwassene of gekwalifiseerde gesondheidswerker.",
+                    mission: "MISSIE",
+                    startMission: "Begin missie",
+                    replayMission: "Speel weer",
+                    missionReady: "Gereed",
+                    missionComplete: "Voltooi",
+                    missionSuccess: "Uitstekend! Missie voltooi.",
+                    missionRetry: "Nie heeltemal nie. Lees die verduideliking en probeer weer.",
+                    tryAgain: "Probeer weer",
+                    finishMission: "Voltooi missie",
+                    close: "Maak toe",
+                    pageName: "Junior chirurg"
+                },
+
+                es: {
+                    surgeonEyebrow: "TU PRÓXIMA MISIÓN MÉDICA",
+                    surgeonTitle: "Cirujano",
+                    surgeonAccent: "Junior",
+                    surgeonIntro: "Pon a prueba tus conocimientos con misiones ficticias. Piensa, toma decisiones seguras y descubre cómo los equipos médicos ayudan a las personas.",
+                    enterMissions: "Entrar al centro de misiones",
+                    totalMissions: "Misiones totales",
+                    missionsCompleted: "Misiones completadas",
+                    missionProgress: "Progreso",
+                    missionCentre: "CENTRO DE MISIONES VIRTUALES",
+                    selectMission: "Elige tu",
+                    missionAccent: "Misión",
+                    missionInstructions: "Lee cada escenario y elige la mejor respuesta.",
+                    safetyTitle: "Aprende con seguridad",
+                    safetyDescription: "Estas actividades educativas son ficticias. Nunca intentes realizar procedimientos médicos reales. Pide siempre ayuda a un adulto de confianza o profesional sanitario cualificado.",
+                    mission: "MISIÓN",
+                    startMission: "Comenzar misión",
+                    replayMission: "Volver a jugar",
+                    missionReady: "Lista",
+                    missionComplete: "Completada",
+                    missionSuccess: "¡Excelente! Misión completada.",
+                    missionRetry: "No exactamente. Lee la explicación e inténtalo de nuevo.",
+                    tryAgain: "Intentar de nuevo",
+                    finishMission: "Finalizar misión",
+                    close: "Cerrar",
+                    pageName: "Cirujano junior"
+                }
+
+            };
+
+            /* =============================
+               FICTIONAL MEDICAL MISSIONS
+
+               CONTENT STRUCTURE:
+               0 - Title
+               1 - Description
+               2 - Scenario
+               3 - Question
+               4 - Answer options
+               5 - Explanation
+               ============================= */
+
+            const missions = [
+
+                {
+                    id: "heart-mission",
+                    image: "heart.webp",
+                    correct: 1,
+
+                    en: [
+                        "Heart Mission",
+                        "Discover the importance of blood circulation.",
+                        "A virtual medical team is studying how blood travels through the body.",
+                        "Which organ pumps blood?",
+                        ["The brain","The heart","The stomach"],
+                        "The heart pumps blood throughout the body, carrying oxygen and nutrients."
+                    ],
+
+                    fr: [
+                        "Mission cœur",
+                        "Découvre l'importance de la circulation sanguine.",
+                        "Une équipe médicale virtuelle étudie la circulation du sang.",
+                        "Quel organe pompe le sang ?",
+                        ["Le cerveau","Le cœur","L'estomac"],
+                        "Le cœur pompe le sang dans le corps pour transporter l'oxygène et les nutriments."
+                    ],
+
+                    af: [
+                        "Hartmissie",
+                        "Ontdek die belangrikheid van bloedsomloop.",
+                        "'n Virtuele mediese span bestudeer hoe bloed deur die liggaam beweeg.",
+                        "Watter orgaan pomp bloed?",
+                        ["Die brein","Die hart","Die maag"],
+                        "Die hart pomp bloed deur die liggaam om suurstof en voedingstowwe te vervoer."
+                    ],
+
+                    es: [
+                        "Misión corazón",
+                        "Descubre la importancia de la circulación sanguínea.",
+                        "Un equipo médico virtual estudia cómo circula la sangre.",
+                        "¿Qué órgano bombea sangre?",
+                        ["El cerebro","El corazón","El estómago"],
+                        "El corazón bombea sangre por el cuerpo para transportar oxígeno y nutrientes."
+                    ]
+                },
+
+                {
+                    id: "oxygen-mission",
+                    image: "lungs.webp",
+                    correct: 2,
+
+                    en: [
+                        "Oxygen Mission",
+                        "Explore breathing and oxygen.",
+                        "Your virtual laboratory is investigating how oxygen enters the blood.",
+                        "Which organs help exchange oxygen and carbon dioxide?",
+                        ["The kidneys","The stomach","The lungs"],
+                        "The lungs exchange oxygen and carbon dioxide between the air and blood."
+                    ],
+
+                    fr: [
+                        "Mission oxygène",
+                        "Explore la respiration et l'oxygène.",
+                        "Ton laboratoire virtuel étudie comment l'oxygène entre dans le sang.",
+                        "Quels organes permettent les échanges gazeux ?",
+                        ["Les reins","L'estomac","Les poumons"],
+                        "Les poumons permettent les échanges d'oxygène et de dioxyde de carbone."
+                    ],
+
+                    af: [
+                        "Suurstofmissie",
+                        "Verken asemhaling en suurstof.",
+                        "Jou virtuele laboratorium ondersoek hoe suurstof die bloed bereik.",
+                        "Watter organe help met gaswisseling?",
+                        ["Die niere","Die maag","Die longe"],
+                        "Die longe help om suurstof en koolstofdioksied tussen lug en bloed uit te ruil."
+                    ],
+
+                    es: [
+                        "Misión oxígeno",
+                        "Explora la respiración y el oxígeno.",
+                        "Tu laboratorio virtual investiga cómo llega el oxígeno a la sangre.",
+                        "¿Qué órganos permiten el intercambio de gases?",
+                        ["Los riñones","El estómago","Los pulmones"],
+                        "Los pulmones intercambian oxígeno y dióxido de carbono entre el aire y la sangre."
+                    ]
+                },
+
+                {
+                    id: "bone-mission",
+                    image: "skeleton.webp",
+                    correct: 0,
+
+                    en: [
+                        "Bone Mission",
+                        "Explore the protective structure of the body.",
+                        "Your virtual team is examining a model of the human skeleton.",
+                        "Which bone structure protects the brain?",
+                        ["The skull","The ribs","The pelvis"],
+                        "The skull surrounds and protects the brain."
+                    ],
+
+                    fr: [
+                        "Mission squelette",
+                        "Explore la structure protectrice du corps.",
+                        "Ton équipe virtuelle examine un modèle du squelette humain.",
+                        "Quelle structure osseuse protège le cerveau ?",
+                        ["Le crâne","Les côtes","Le bassin"],
+                        "Le crâne entoure et protège le cerveau."
+                    ],
+
+                    af: [
+                        "Beenmissie",
+                        "Verken die beskermende struktuur van die liggaam.",
+                        "Jou virtuele span bestudeer 'n model van die menslike skelet.",
+                        "Watter beenstruktuur beskerm die brein?",
+                        ["Die skedel","Die ribbes","Die bekken"],
+                        "Die skedel omring en beskerm die brein."
+                    ],
+
+                    es: [
+                        "Misión esqueleto",
+                        "Explora la estructura protectora del cuerpo.",
+                        "Tu equipo virtual examina un modelo del esqueleto humano.",
+                        "¿Qué estructura ósea protege el cerebro?",
+                        ["El cráneo","Las costillas","La pelvis"],
+                        "El cráneo rodea y protege el cerebro."
+                    ]
+                },
+
+                {
+                    id: "brain-mission",
+                    image: "brain.webp",
+                    correct: 2,
+
+                    en: [
+                        "Brain Mission",
+                        "Discover the body's control centre.",
+                        "Your virtual team is learning how the body sends messages.",
+                        "Which system includes the brain, spinal cord and nerves?",
+                        ["Digestive system","Skeletal system","Nervous system"],
+                        "The nervous system carries messages and helps coordinate body functions."
+                    ],
+
+                    fr: [
+                        "Mission cerveau",
+                        "Découvre le centre de commande du corps.",
+                        "Ton équipe virtuelle étudie la transmission des messages dans le corps.",
+                        "Quel système comprend le cerveau, la moelle épinière et les nerfs ?",
+                        ["Système digestif","Système osseux","Système nerveux"],
+                        "Le système nerveux transmet les messages et coordonne les fonctions du corps."
+                    ],
+
+                    af: [
+                        "Breinmissie",
+                        "Ontdek die liggaam se beheersentrum.",
+                        "Jou virtuele span leer hoe die liggaam boodskappe stuur.",
+                        "Watter stelsel sluit die brein, rugmurg en senuwees in?",
+                        ["Spysverteringstelsel","Skeletstelsel","Senuweestelsel"],
+                        "Die senuweestelsel dra boodskappe en help om liggaamsfunksies te koördineer."
+                    ],
+
+                    es: [
+                        "Misión cerebro",
+                        "Descubre el centro de control del cuerpo.",
+                        "Tu equipo virtual aprende cómo el cuerpo transmite mensajes.",
+                        "¿Qué sistema incluye el cerebro, la médula espinal y los nervios?",
+                        ["Sistema digestivo","Sistema óseo","Sistema nervioso"],
+                        "El sistema nervioso transmite mensajes y ayuda a coordinar las funciones corporales."
+                    ]
+                },
+
+                {
+                    id: "emergency-mission",
+                    image: "first-aid.webp",
+                    correct: 1,
+
+                    en: [
+                        "Emergency Mission",
+                        "Learn to recognise danger and seek help.",
+                        "In a fictional playground scenario, another child is injured.",
+                        "What is the safest first choice?",
+                        ["Give them medicine","Alert a trusted adult","Try a medical procedure"],
+                        "Tell a trusted adult immediately. In a serious emergency, contact emergency services. Never attempt medical procedures yourself."
+                    ],
+
+                    fr: [
+                        "Mission urgence",
+                        "Apprends à reconnaître le danger et à demander de l'aide.",
+                        "Dans un scénario fictif, un enfant se blesse dans la cour de récréation.",
+                        "Quel est le premier choix le plus sûr ?",
+                        ["Donner un médicament","Prévenir un adulte de confiance","Essayer un geste médical"],
+                        "Préviens immédiatement un adulte de confiance. En cas d'urgence grave, contacte les secours. Ne pratique jamais de geste médical seul."
+                    ],
+
+                    af: [
+                        "Noodmissie",
+                        "Leer om gevaar te herken en hulp te vra.",
+                        "In 'n fiktiewe speelgrondscenario word 'n ander kind beseer.",
+                        "Wat is die veiligste eerste keuse?",
+                        ["Gee medisyne","Waarsku 'n betroubare volwassene","Probeer 'n mediese prosedure"],
+                        "Vertel onmiddellik 'n betroubare volwassene. Kontak nooddienste in 'n ernstige noodgeval. Moet nooit self mediese prosedures probeer nie."
+                    ],
+
+                    es: [
+                        "Misión emergencia",
+                        "Aprende a reconocer el peligro y pedir ayuda.",
+                        "En una situación ficticia, otro niño se lesiona en el patio.",
+                        "¿Cuál es la primera opción más segura?",
+                        ["Darle medicamentos","Avisar a un adulto de confianza","Intentar un procedimiento médico"],
+                        "Avisa inmediatamente a un adulto de confianza. En una emergencia grave, contacta con los servicios de emergencia. Nunca realices procedimientos médicos por tu cuenta."
+                    ]
+                },
+
+                {
+                    id: "surgeon-mission",
+                    image: "junior-surgeon.webp",
+                    correct: 0,
+
+                    en: [
+                        "Junior Surgeon Mission",
+                        "Discover teamwork and patient safety.",
+                        "A fictional hospital team is preparing to care for a patient.",
+                        "What helps a medical team keep patients safe?",
+                        ["Training, communication and teamwork","Working without preparation","Ignoring safety rules"],
+                        "Healthcare professionals use training, communication and safety procedures to care for patients together."
+                    ],
+
+                    fr: [
+                        "Mission chirurgien junior",
+                        "Découvre le travail d'équipe et la sécurité des patients.",
+                        "Une équipe hospitalière fictive se prépare à prendre soin d'un patient.",
+                        "Qu'est-ce qui aide à protéger les patients ?",
+                        ["Formation, communication et travail d'équipe","Travailler sans préparation","Ignorer les règles de sécurité"],
+                        "Les professionnels de santé utilisent leur formation, la communication et les règles de sécurité pour prendre soin des patients ensemble."
+                    ],
+
+                    af: [
+                        "Junior chirurg-missie",
+                        "Ontdek spanwerk en pasiëntveiligheid.",
+                        "'n Fiktiewe hospitaalspan berei voor om 'n pasiënt te versorg.",
+                        "Wat help 'n mediese span om pasiënte veilig te hou?",
+                        ["Opleiding, kommunikasie en spanwerk","Werk sonder voorbereiding","Ignoreer veiligheidsreëls"],
+                        "Gesondheidswerkers gebruik opleiding, kommunikasie en veiligheidsprosedures om saam vir pasiënte te sorg."
+                    ],
+
+                    es: [
+                        "Misión cirujano junior",
+                        "Descubre el trabajo en equipo y la seguridad del paciente.",
+                        "Un equipo hospitalario ficticio se prepara para atender a un paciente.",
+                        "¿Qué ayuda al equipo médico a proteger a los pacientes?",
+                        ["Formación, comunicación y trabajo en equipo","Trabajar sin preparación","Ignorar las normas de seguridad"],
+                        "Los profesionales sanitarios utilizan la formación, la comunicación y las normas de seguridad para cuidar juntos a los pacientes."
+                    ]
+                }
+
+            ];
+
+            /* =============================
+               MISSION PROGRESS
+               ============================= */
+
+            const STORAGE_KEY = "drGodwillMissionsV1";
+
+            let completed = new Set();
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "[]"
+                );
+
+                if (Array.isArray(saved)) {
+
+                    completed = new Set(
+
+                        saved.filter(id =>
+                            missions.some(mission => mission.id === id)
+                        )
+
+                    );
+
+                }
+
+            } catch (error) {
+
+                completed = new Set();
+
+            }
+
+            const grid = document.getElementById("missionGrid");
+            const dialog = document.getElementById("missionDialog");
+            const options = document.getElementById("missionOptions");
+            const feedback = document.getElementById("missionFeedback");
+            const action = document.getElementById("missionAction");
+
+            let selectedMission = null;
+
+            let selectedAnswer = null;
+
+            function language() {
+
+                return window.AcademyLanguage.getLanguage();
+
+            }
+
+            function t(key) {
+
+                return interfaceText[language()]?.[key]
+                    || interfaceText.en[key]
+                    || key;
+
+            }
+
+            function content(mission) {
+
+                return mission[language()] || mission.en;
+
+            }
+
+            function saveMissions() {
+
+                try {
+
+                    localStorage.setItem(
+
+                        STORAGE_KEY,
+
+                        JSON.stringify([...completed])
+
+                    );
+
+                } catch (error) {
+
+                    console.warn("Mission progress could not be saved.");
+
+                }
+
+                updateDashboard();
+
+            }
+
+            function updateDashboard() {
+
+                document.getElementById("completedMissions")
+                    .textContent = `${completed.size}/${missions.length}`;
+
+                document.getElementById("missionPercentage")
+                    .textContent = `${Math.round(completed.size / missions.length * 100)}%`;
+
+            }
+
+            /* =============================
+               RENDER MISSION CARDS
+               ============================= */
+
+            function renderMissions() {
+
+                grid.replaceChildren();
+
+                missions.forEach((mission,index) => {
+
+                    const data = content(mission);
+
+                    const finished = completed.has(mission.id);
+
+                    const card = document.createElement("article");
+
+                    card.className = "mission-card";
+
+                    card.innerHTML = `
+                        <img src="images/${mission.image}" alt="" loading="lazy">
+
+                        <div class="mission-content">
+
+                            <span class="mission-number">
+                                ${t("mission")} ${String(index + 1).padStart(2,"0")}
+                            </span>
+
+                            <h3></h3>
+
+                            <p></p>
+
+                            <span class="mission-status ${finished ? "completed" : ""}">
+                                ${finished ? t("missionComplete") : t("missionReady")}
+                            </span>
+
+                            <button type="button" class="btn btn-primary">
+                                ${finished ? t("replayMission") : t("startMission")}
+                            </button>
+
+                        </div>
+                    `;
+
+                    card.querySelector("h3").textContent = data[0];
+
+                    card.querySelector("p").textContent = data[1];
+
+                    card.querySelector("button").addEventListener("click", () => {
+
+                        selectedMission = mission;
+
+                        selectedAnswer = null;
+
+                        renderMission();
+
+                        dialog.showModal();
+
+                    });
+
+                    grid.appendChild(card);
+
+                });
+
+                updateDashboard();
+
+            }
+
+            /* =============================
+               INTERACTIVE MISSION
+               ============================= */
+
+            function renderMission() {
+
+                if (!selectedMission) return;
+
+                const data = content(selectedMission);
+
+                const index = missions.indexOf(selectedMission);
+
+                document.getElementById("missionImage").src =
+                    `images/${selectedMission.image}`;
+
+                document.getElementById("missionLabel").textContent =
+                    `${t("mission")} ${String(index + 1).padStart(2,"0")}`;
+
+                document.getElementById("missionTitle").textContent =
+                    data[0];
+
+                document.getElementById("missionScenario").textContent =
+                    data[2];
+
+                document.getElementById("missionQuestion").textContent =
+                    data[3];
+
+                options.replaceChildren();
+
+                data[4].forEach((answer,index) => {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "mission-option";
+
+                    button.textContent = answer;
+
+                    if (selectedAnswer !== null) {
+
+                        button.disabled = true;
+
+                        if (index === selectedAnswer) {
+
+                            button.classList.add(
+
+                                index === selectedMission.correct
+                                    ? "correct"
+                                    : "incorrect"
+
+                            );
+
+                        }
+
+                    }
+
+                    button.addEventListener("click", () => {
+
+                        answerMission(index);
+
+                    });
+
+                    options.appendChild(button);
+
+                });
+
+                updateFeedback();
+
+            }
+
+            function answerMission(index) {
+
+                if (selectedAnswer !== null) return;
+
+                selectedAnswer = index;
+
+                if (index === selectedMission.correct) {
+
+                    completed.add(selectedMission.id);
+
+                    saveMissions();
+
+                    renderMissions();
+
+                }
+
+                renderMission();
+
+            }
+
+            function updateFeedback() {
+
+                feedback.className = "mission-feedback";
+
+                if (selectedAnswer === null) {
+
+                    feedback.textContent = "";
+
+                    action.hidden = true;
+
+                    action.style.display = "none";
+
+                    return;
+
+                }
+
+                const correct =
+                    selectedAnswer === selectedMission.correct;
+
+                feedback.classList.add(
+
+                    correct ? "success" : "retry"
+
+                );
+
+                feedback.textContent =
+
+                    `${t(correct ? "missionSuccess" : "missionRetry")} ${content(selectedMission)[5]}`;
+
+                action.hidden = false;
+
+                action.style.display = "inline-flex";
+
+                action.textContent =
+
+                    t(correct ? "finishMission" : "tryAgain");
+
+            }
+
+            action.addEventListener("click", () => {
+
+                if (!selectedMission) return;
+
+                if (selectedAnswer === selectedMission.correct) {
+
+                    dialog.close();
+
+                } else {
+
+                    selectedAnswer = null;
+
+                    renderMission();
+
+                    options.querySelector("button")?.focus();
+
+                }
+
+            });
+
+            document.getElementById("closeMission")
+                .addEventListener("click", () => {
+
+                    dialog.close();
+
+                });
+
+            /* =============================
+               LANGUAGE SYSTEM
+               ============================= */
+
+            function refreshLanguage() {
+
+                document.title =
+                    `${t("pageName")} | Dr. Godwill`;
+
+                document.getElementById("closeMission")
+                    .setAttribute("aria-label",t("close"));
+
+                renderMissions();
+
+                if (dialog.open) {
+
+                    renderMission();
+
+                }
+
+            }
+
+            window.AcademyLanguage.addTranslations(interfaceText);
+
+            document.addEventListener(
+
+                "academyLanguageChanged",
+
+                refreshLanguage
+
+            );
+
+            refreshLanguage();
+
+        });
+
+    </script>
+
+</body>
+</html>
