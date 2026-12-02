@@ -1,1 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#06172e">
 
+    <meta name="description" content="An interactive medical learning academy for future young doctors and surgeons.">
+
+    <title>Dr. Godwill | Future Surgeon Academy</title>
+
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="brand">
+            <img src="images/logo.png" alt="Academy logo">
+
+            <div class="brand-text">
+                <strong>DR. GODWILL</strong>
+                <span data-i18n="brandSubtitle">Future Surgeon Academy</span>
+            </div>
+        </a>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" class="active" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+            <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+            <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+            <a href="games.html" data-i18n="navGames">Games</a>
+
+            <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+        </nav>
+
+        <!-- HEADER ACTIONS -->
+        <div class="header-actions">
+
+            <!-- FOUR LANGUAGES -->
+            <div class="language-switch" role="group" aria-label="Choose language">
+
+                <button type="button"
+                    class="language-btn active"
+                    data-lang="en"
+                    title="English"
+                    aria-label="English"
+                    aria-pressed="true">
+
+                    <img src="https://flagcdn.com/w80/gb.png"
+                        alt="" width="28" height="20">
+                </button>
+
+                <button type="button"
+                    class="language-btn"
+                    data-lang="fr"
+                    title="Français"
+                    aria-label="Français"
+                    aria-pressed="false">
+
+                    <img src="https://flagcdn.com/w80/fr.png"
+                        alt="" width="28" height="20">
+                </button>
+
+                <button type="button"
+                    class="language-btn"
+                    data-lang="af"
+                    title="Afrikaans"
+                    aria-label="Afrikaans"
+                    aria-pressed="false">
+
+                    <img src="https://flagcdn.com/w80/za.png"
+                        alt="" width="28" height="20">
+                </button>
+
+                <button type="button"
+                    class="language-btn"
+                    data-lang="es"
+                    title="Español"
+                    aria-label="Español"
+                    aria-pressed="false">
+
+                    <img src="https://flagcdn.com/w80/es.png"
+                        alt="" width="28" height="20">
+                </button>
+
+            </div>
+
+            <!-- MOBILE MENU -->
+            <button type="button"
+                class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation"
+                aria-controls="navigation"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-eyebrow" data-i18n="heroEyebrow">
+                    YOUR MEDICAL ADVENTURE STARTS HERE
+                </div>
+
+                <h1>
+                    <span data-i18n="heroWelcome">Hello, Future</span>
+                    <span class="accent">Dr. Godwill!</span>
+                </h1>
+
+                <p data-i18n="heroDescription">
+                    Discover the human body, explore the science of medicine
+                    and develop the knowledge to help others.
+                    Your journey to becoming a future surgeon begins today.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="academy.html"
+                        class="btn btn-primary"
+                        data-i18n="startAdventure">
+
+                        Start My Medical Adventure
+
+                    </a>
+
+                    <a href="anatomy.html"
+                        class="btn btn-secondary"
+                        data-i18n="exploreAnatomy">
+
+                        Explore Anatomy
+
+                    </a>
+
+                </div>
+
+                <div class="hero-motto">
+                    <span data-i18n="mottoLearn">Learn.</span>
+                    <span class="accent" data-i18n="mottoCare">Care.</span>
+                    <span data-i18n="mottoHeal">Heal.</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- STUDENT DASHBOARD -->
+        <section class="student-dashboard">
+
+            <div class="student-profile">
+
+                <img src="images/dr-godwill-avatar.webp"
+                    alt="Junior doctor avatar">
+
+                <div>
+                    <span id="studentLevel" data-i18n="studentLevel">
+                        LEVEL 1
+                    </span>
+
+                    <h2 id="studentRank" data-i18n="medicalExplorer">
+                        Medical Explorer
+                    </h2>
+                </div>
+
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="xpCount">0</strong>
+                <span data-i18n="experiencePoints">
+                    Experience Points
+                </span>
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="lessonCount">0/12</strong>
+                <span data-i18n="completedLessons">
+                    Lessons Completed
+                </span>
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="badgeCount">0/12</strong>
+                <span data-i18n="medicalBadges">
+                    Medical Badges
+                </span>
+            </div>
+
+            <div class="dashboard-stat">
+                <strong id="gameCount">0/12</strong>
+                <span data-i18n="unlockedGames">
+                    Games Unlocked
+                </span>
+            </div>
+
+        </section>
+
+        <!-- ACADEMY FEATURES -->
+        <section class="academy-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="discoverAcademy">
+                    DISCOVER YOUR ACADEMY
+                </span>
+
+                <h2>
+                    <span data-i18n="learnExplore">
+                        Learn. Explore.
+                    </span>
+
+                    <span class="accent" data-i18n="achieve">
+                        Achieve.
+                    </span>
+                </h2>
+
+                <p data-i18n="academyDescription">
+                    Every lesson brings you closer to your next medical mission.
+                </p>
+
+            </div>
+
+            <div class="academy-grid">
+
+                <!-- MEDICAL ACADEMY -->
+                <a href="academy.html" class="feature-card">
+
+                    <img src="images/academy.webp"
+                        alt="Medical academy" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">01</span>
+
+                        <h3 data-i18n="medicalAcademy">
+                            Medical Academy
+                        </h3>
+
+                        <p data-i18n="medicalAcademyDesc">
+                            Discover 12 exciting medical lessons.
+                        </p>
+
+                        <span class="card-link" data-i18n="exploreNow">
+                            Explore Now
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- ANATOMY LAB -->
+                <a href="anatomy.html" class="feature-card">
+
+                    <img src="images/anatomy.webp"
+                        alt="Anatomy laboratory" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">02</span>
+
+                        <h3 data-i18n="anatomyLab">
+                            Anatomy Lab
+                        </h3>
+
+                        <p data-i18n="anatomyLabDesc">
+                            Explore the incredible human body.
+                        </p>
+
+                        <span class="card-link" data-i18n="exploreNow">
+                            Explore Now
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- JUNIOR SURGEON -->
+                <a href="surgeon.html" class="feature-card">
+
+                    <img src="images/junior-surgeon.webp"
+                        alt="Junior surgeon" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">03</span>
+
+                        <h3 data-i18n="juniorSurgeon">
+                            Junior Surgeon
+                        </h3>
+
+                        <p data-i18n="juniorSurgeonDesc">
+                            Complete safe virtual medical missions.
+                        </p>
+
+                        <span class="card-link" data-i18n="exploreNow">
+                            Explore Now
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- MEDICAL QUIZZES -->
+                <a href="quiz.html" class="feature-card">
+
+                    <img src="images/quiz.webp"
+                        alt="Medical quizzes" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">04</span>
+
+                        <h3 data-i18n="medicalQuizzes">
+                            Medical Quizzes
+                        </h3>
+
+                        <p data-i18n="medicalQuizzesDesc">
+                            Challenge your knowledge and unlock rewards.
+                        </p>
+
+                        <span class="card-link" data-i18n="takeChallenge">
+                            Take the Challenge
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- GAMING CENTRE -->
+                <a href="games.html" class="feature-card">
+
+                    <img src="images/games.webp"
+                        alt="Medical games" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">05</span>
+
+                        <h3 data-i18n="gamingCentre">
+                            Gaming Centre
+                        </h3>
+
+                        <p data-i18n="gamingCentreDesc">
+                            Pass your quizzes to unlock medical games.
+                        </p>
+
+                        <span class="card-link" data-i18n="viewGames">
+                            View Games
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <!-- ACHIEVEMENTS -->
+                <a href="achievements.html" class="feature-card">
+
+                    <img src="images/achievements.webp"
+                        alt="Medical achievements" loading="lazy">
+
+                    <div class="card-content">
+
+                        <span class="card-number">06</span>
+
+                        <h3 data-i18n="myAchievements">
+                            My Achievements
+                        </h3>
+
+                        <p data-i18n="myAchievementsDesc">
+                            Earn badges, trophies and certificates.
+                        </p>
+
+                        <span class="card-link" data-i18n="viewAchievements">
+                            View Achievements
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING JOURNEY -->
+        <section class="journey-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="yourMission">
+                    YOUR MISSION
+                </span>
+
+                <h2>
+                    <span data-i18n="journeyTitle">
+                        The Road to
+                    </span>
+
+                    <span class="accent" data-i18n="journeySuccess">
+                        Success
+                    </span>
+                </h2>
+
+            </div>
+
+            <div class="journey-grid">
+
+                <article class="journey-step">
+
+                    <span>01</span>
+
+                    <h3 data-i18n="stepLearn">Learn</h3>
+
+                    <p data-i18n="stepLearnDesc">
+                        Study your medical lesson.
+                    </p>
+
+                </article>
+
+                <article class="journey-step">
+
+                    <span>02</span>
+
+                    <h3 data-i18n="stepQuiz">Challenge</h3>
+
+                    <p data-i18n="stepQuizDesc">
+                        Pass your quiz with at least 80%.
+                    </p>
+
+                </article>
+
+                <article class="journey-step">
+
+                    <span>03</span>
+
+                    <h3 data-i18n="stepUnlock">Unlock</h3>
+
+                    <p data-i18n="stepUnlockDesc">
+                        Unlock your next medical game.
+                    </p>
+
+                </article>
+
+                <article class="journey-step">
+
+                    <span>04</span>
+
+                    <h3 data-i18n="stepMaster">Master</h3>
+
+                    <p data-i18n="stepMasterDesc">
+                        Earn badges and advance your knowledge.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- LEARNING LEVELS -->
+        <section class="levels-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="yourProgression">
+                    YOUR PROGRESSION
+                </span>
+
+                <h2>
+                    <span data-i18n="threeLevels">Three Levels.</span>
+
+                    <span class="accent" data-i18n="oneDream">
+                        One Dream.
+                    </span>
+                </h2>
+
+            </div>
+
+            <div class="levels-grid">
+
+                <article class="level-card current-level">
+
+                    <span class="level-number">01</span>
+
+                    <h3 data-i18n="medicalExplorer">
+                        Medical Explorer
+                    </h3>
+
+                    <p data-i18n="levelOneDesc">
+                        Discover the human body, organs and basic medical science.
+                    </p>
+
+                    <span class="level-status" data-i18n="available">
+                        Available
+                    </span>
+
+                </article>
+
+                <article class="level-card locked-level">
+
+                    <span class="level-number">02</span>
+
+                    <h3 data-i18n="juniorDoctor">
+                        Junior Doctor
+                    </h3>
+
+                    <p data-i18n="levelTwoDesc">
+                        Understand illnesses, symptoms and how doctors help patients.
+                    </p>
+
+                    <span class="level-status" data-i18n="locked">
+                        Locked
+                    </span>
+
+                </article>
+
+                <article class="level-card locked-level">
+
+                    <span class="level-number">03</span>
+
+                    <h3 data-i18n="futureSurgeon">
+                        Future Surgeon
+                    </h3>
+
+                    <p data-i18n="levelThreeDesc">
+                        Solve fictional medical cases and complete advanced learning challenges.
+                    </p>
+
+                    <span class="level-status" data-i18n="locked">
+                        Locked
+                    </span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- MOTIVATION -->
+        <section class="motivation-section">
+
+            <img src="images/graduation.webp"
+                alt="Medical academy graduation" loading="lazy">
+
+            <div class="motivation-content">
+
+                <span class="eyebrow" data-i18n="futureStarts">
+                    YOUR FUTURE STARTS TODAY
+                </span>
+
+                <h2 data-i18n="motivationTitle">
+                    Little hands today. Healing hands tomorrow.
+                </h2>
+
+                <p data-i18n="motivationDescription">
+                    Great doctors begin with curiosity, courage and compassion.
+                    Keep learning, keep exploring and never stop asking questions.
+                </p>
+
+                <a href="academy.html"
+                    class="btn btn-primary"
+                    data-i18n="beginMission">
+
+                    Begin My First Mission
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/logo.png" alt="Academy logo">
+
+            <h3>DR. GODWILL</h3>
+
+            <p data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </p>
+
+            <div class="footer-motto">
+
+                <span data-i18n="mottoLearn">Learn.</span>
+
+                <span class="accent" data-i18n="mottoCare">Care.</span>
+
+                <span data-i18n="mottoHeal">Heal.</span>
+
+            </div>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+            <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+            <a href="games.html" data-i18n="navGames">Games</a>
+
+            <a href="achievements.html" data-i18n="navAchievements">
+                Achievements
+            </a>
+
+            <a href="parent.html" data-i18n="parentDashboard">
+                Parent Dashboard
+            </a>
+
+        </div>
+
+        <p class="education-notice" data-i18n="educationNotice">
+            Educational simulations only. Not medical training or advice.
+        </p>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; 2026 Dr. Godwill —
+                <span data-i18n="brandSubtitle">Future Surgeon Academy</span>.
+            </p>
+
+            <p>
+                <span data-i18n="poweredBy">Powered by</span>
+                <strong>GODZYA GROUP</strong>
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="progress.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="script.js" defer></script>
+
+</body>
+</html>
