@@ -1,1 +1,1909 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Parent Dashboard | Dr. Godwill</title>
+
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.parent-hero {
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    padding: 70px 7%;
+    background:
+        linear-gradient(90deg,rgba(3,13,28,.98),rgba(3,13,28,.35)),
+        url("images/graduation.webp") center/cover;
+}
+
+.parent-hero-content {
+    max-width: 650px;
+}
+
+.parent-hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.accent {
+    color: #00d9ff;
+}
+
+.parent-hero p {
+    color: #afc3da;
+    margin-bottom: 28px;
+}
+
+.parent-container {
+    width: 88%;
+    max-width: 1400px;
+    margin: 60px auto;
+}
+
+.parent-profile {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    border: 1px solid rgba(0,217,255,.25);
+    border-radius: 20px;
+    background: linear-gradient(135deg,#0b2340,#06172e);
+    margin-bottom: 30px;
+}
+
+.parent-profile img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #00d9ff;
+}
+
+.parent-profile h2 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.parent-profile p {
+    color: #afc3da;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.parent-stats {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.parent-stat {
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+.parent-stat strong {
+    display: block;
+    color: #00d9ff;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.parent-stat span {
+    color: #afc3da;
+    font-size: 13px;
+}
+
+.parent-panel {
+    padding: 30px;
+    border-radius: 18px;
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.15);
+    margin-bottom: 35px;
+}
+
+.parent-panel h2 {
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+.parent-panel p {
+    color: #afc3da;
+    line-height: 1.7;
+}
+
+.progress-item {
+    margin: 25px 0;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.progress-label strong {
+    color: #50e3b3;
+}
+
+.parent-track {
+    height: 10px;
+    background: rgba(255,255,255,.09);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.parent-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#00d9ff,#50e3b3);
+    border-radius: 20px;
+    transition: width .4s ease;
+}
+
+.report-heading {
+    margin: 60px 0 25px;
+}
+
+.report-heading h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin: 10px 0;
+}
+
+.report-heading p {
+    color: #afc3da;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    border-radius: 15px;
+    border: 1px solid rgba(0,217,255,.2);
+    margin-bottom: 35px;
+}
+
+.report-table {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    background: #0b2340;
+    text-align: left;
+}
+
+.report-table th {
+    padding: 20px 15px;
+    background: #06172e;
+    color: #00d9ff;
+    font-size: 12px;
+}
+
+.report-table td {
+    padding: 18px 15px;
+    border-top: 1px solid rgba(255,255,255,.08);
+    font-size: 13px;
+}
+
+.report-table tbody tr:hover {
+    background: rgba(0,217,255,.04);
+}
+
+.subject-name {
+    font-weight: 600;
+}
+
+.status-complete {
+    color: #50e3b3;
+}
+
+.status-pending {
+    color: #afc3da;
+}
+
+.status-locked {
+    color: #f5c76b;
+}
+
+.parent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.graduation-summary {
+    border-color: rgba(245,199,107,.35);
+}
+
+.graduation-summary h2 {
+    color: #f5c76b;
+}
+
+.parent-notice {
+    padding: 20px;
+    background: rgba(0,217,255,.04);
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 12px;
+    margin: 20px 0;
+    color: #afc3da;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.parent-warning {
+    border-color: rgba(255,100,100,.3);
+}
+
+.parent-warning h2 {
+    color: #ff9696;
+}
+
+.reset-button {
+    padding: 13px 22px;
+    border: 1px solid #ff9696;
+    background: transparent;
+    color: #ff9696;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reset-button:hover {
+    background: rgba(255,100,100,.1);
+}
+
+.reset-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+.reset-dialog {
+    width: min(500px,92%);
+    margin: auto;
+    padding: 30px;
+    background: #06172e;
+    color: white;
+    border: 1px solid #ff9696;
+    border-radius: 18px;
+}
+
+.reset-dialog::backdrop {
+    background: rgba(0,0,0,.85);
+}
+
+.reset-dialog h2 {
+    color: #ff9696;
+    margin-bottom: 15px;
+}
+
+.reset-dialog p {
+    color: #afc3da;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.reset-dialog input {
+    width: 100%;
+    padding: 14px;
+    background: #0b2340;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    margin-bottom: 20px;
+}
+
+.reset-dialog label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.parent-feedback {
+    color: #50e3b3;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.print-heading {
+    display: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+
+    .parent-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .parent-hero {
+        min-height: 360px;
+        text-align: center;
+        background-position: 65% center;
+    }
+
+    .parent-container {
+        width: 92%;
+        margin: 35px auto;
+    }
+
+    .parent-profile {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .parent-stats {
+        gap: 10px;
+    }
+
+    .parent-stat {
+        padding: 20px 10px;
+    }
+
+    .parent-stat strong {
+        font-size: 27px;
+    }
+
+    .parent-panel {
+        padding: 20px;
+    }
+
+    .parent-panel h2 {
+        font-size: 23px;
+    }
+
+    .parent-actions {
+        flex-direction: column;
+    }
+
+    .parent-actions .btn {
+        justify-content: center;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .parent-fill {
+        transition: none;
+    }
+
+}
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+
+    body {
+        background: white !important;
+        color: #10243d !important;
+    }
+
+    .header,
+    .footer,
+    .parent-hero,
+    .parent-actions,
+    .parent-warning,
+    .reset-dialog,
+    .parent-notice,
+    #backToTop {
+        display: none !important;
+    }
+
+    .print-heading {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .print-heading img {
+        width: 65px;
+        height: 65px;
+        object-fit: contain;
+    }
+
+    .parent-container {
+        width: 100%;
+        margin: 0;
+    }
+
+    .parent-profile,
+    .parent-panel,
+    .parent-stat,
+    .report-table,
+    .report-table th {
+        background: white !important;
+        color: #10243d !important;
+        border-color: #b7c4d1 !important;
+    }
+
+    .parent-profile p,
+    .parent-panel p,
+    .parent-stat span,
+    .report-heading p,
+    .report-table td,
+    .report-table th,
+    .status-complete,
+    .status-pending,
+    .status-locked {
+        color: #10243d !important;
+    }
+
+    .parent-stat strong,
+    .progress-label strong,
+    .accent {
+        color: #12637b !important;
+    }
+
+    .parent-profile {
+        padding: 15px;
+    }
+
+    .parent-profile img {
+        width: 70px;
+        height: 70px;
+    }
+
+    .parent-stats {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+    }
+
+    .parent-stat {
+        padding: 12px;
+    }
+
+    .parent-panel {
+        padding: 15px;
+        break-inside: avoid;
+    }
+
+    .parent-track {
+        background: #dbe4eb;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .parent-fill {
+        background: #12637b;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .report-table {
+        min-width: 0;
+    }
+
+    .report-table th,
+    .report-table td {
+        padding: 10px;
+        border-color: #dbe4eb;
+    }
+
+    .report-table thead {
+        display: table-header-group;
+    }
+
+    .report-table tr {
+        break-inside: avoid;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    .report-heading {
+        margin-top: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="index.html" class="brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <div class="brand-text">
+
+            <strong>DR. GODWILL</strong>
+
+            <span data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </span>
+
+        </div>
+
+    </a>
+
+    <nav class="navigation" id="navigation">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+        <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+        <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+        <a href="games.html" data-i18n="navGames">Games</a>
+
+        <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="language-switch" aria-label="Choose language">
+
+            <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                <img src="https://flagcdn.com/w80/gb.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/fr.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/za.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/es.png" alt="">
+            </button>
+
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="parent-hero">
+
+        <div class="parent-hero-content">
+
+            <span class="eyebrow" data-i18n="parentEyebrow">
+                SUPPORTING THE NEXT GENERATION
+            </span>
+
+            <h1>
+
+                <span data-i18n="parentTitle">Parent</span>
+
+                <span class="accent" data-i18n="parentAccent">
+                    Dashboard
+                </span>
+
+            </h1>
+
+            <p data-i18n="parentIntro">
+                Follow your child's learning journey, celebrate every achievement and help nurture a lifelong passion for medical science.
+            </p>
+
+            <a href="#parentReport" class="btn btn-primary" data-i18n="viewReport">
+                View Learning Report
+            </a>
+
+        </div>
+
+    </section>
+
+    <section class="parent-container" id="parentReport">
+
+        <div class="print-heading">
+
+            <img src="images/logo.png" alt="">
+
+            <h2>DR. GODWILL — FUTURE SURGEON ACADEMY</h2>
+
+            <p data-i18n="learningReport">Student Learning Report</p>
+
+            <p id="reportDate"></p>
+
+        </div>
+
+        <!-- STUDENT PROFILE -->
+
+        <div class="parent-profile">
+
+            <img src="images/dr-godwill-avatar.webp" alt="">
+
+            <div>
+
+                <span class="eyebrow" data-i18n="studentProfile">
+                    STUDENT PROFILE
+                </span>
+
+                <h2>Godwill</h2>
+
+                <p id="parentRank"></p>
+
+                <p id="lastActivity"></p>
+
+            </div>
+
+        </div>
+
+        <!-- STATISTICS -->
+
+        <div class="parent-stats">
+
+            <div class="parent-stat">
+
+                <strong id="parentXP">0</strong>
+
+                <span data-i18n="experiencePoints">Experience Points</span>
+
+            </div>
+
+            <div class="parent-stat">
+
+                <strong id="parentAverage">—</strong>
+
+                <span data-i18n="averageScore">Average Best Quiz Score</span>
+
+            </div>
+
+            <div class="parent-stat">
+
+                <strong id="parentAttempts">0</strong>
+
+                <span data-i18n="totalAttempts">Total Quiz Attempts</span>
+
+            </div>
+
+            <div class="parent-stat">
+
+                <strong id="parentCompletion">0%</strong>
+
+                <span data-i18n="overallCompletion">Overall Completion</span>
+
+            </div>
+
+        </div>
+
+        <!-- PROGRESS OVERVIEW -->
+
+        <div class="parent-panel">
+
+            <h2>
+
+                <span data-i18n="learningTitle">Learning</span>
+
+                <span class="accent" data-i18n="learningAccent">Overview</span>
+
+            </h2>
+
+            <p data-i18n="learningIntro">
+                Monitor progress across the three core stages of the academy.
+            </p>
+
+            <div class="progress-item">
+
+                <div class="progress-label">
+
+                    <span data-i18n="completedLessons">Completed Lessons</span>
+
+                    <strong id="lessonProgressText">0/12</strong>
+
+                </div>
+
+                <div class="parent-track">
+
+                    <div class="parent-fill" id="lessonProgressFill"></div>
+
+                </div>
+
+            </div>
+
+            <div class="progress-item">
+
+                <div class="progress-label">
+
+                    <span data-i18n="passedQuizzes">Passed Quizzes</span>
+
+                    <strong id="quizProgressText">0/12</strong>
+
+                </div>
+
+                <div class="parent-track">
+
+                    <div class="parent-fill" id="quizProgressFill"></div>
+
+                </div>
+
+            </div>
+
+            <div class="progress-item">
+
+                <div class="progress-label">
+
+                    <span data-i18n="completedGames">Completed Games</span>
+
+                    <strong id="gameProgressText">0/12</strong>
+
+                </div>
+
+                <div class="parent-track">
+
+                    <div class="parent-fill" id="gameProgressFill"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SUBJECT REPORT -->
+
+        <div class="report-heading">
+
+            <span class="eyebrow" data-i18n="academicEyebrow">
+                DETAILED LEARNING REPORT
+            </span>
+
+            <h2>
+
+                <span data-i18n="academicTitle">Academic</span>
+
+                <span class="accent" data-i18n="academicAccent">
+                    Performance
+                </span>
+
+            </h2>
+
+            <p data-i18n="academicIntro">
+                Review individual results for all twelve medical subjects.
+            </p>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="report-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col" data-i18n="subject">Subject</th>
+
+                        <th scope="col" data-i18n="lesson">Lesson</th>
+
+                        <th scope="col" data-i18n="bestScore">Best Score</th>
+
+                        <th scope="col" data-i18n="attempts">Attempts</th>
+
+                        <th scope="col" data-i18n="quizStatus">Quiz Status</th>
+
+                        <th scope="col" data-i18n="gameStatus">Game Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="reportBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <!-- GRADUATION -->
+
+        <div class="parent-panel graduation-summary">
+
+            <h2 data-i18n="graduationReadiness">
+                Graduation Readiness
+            </h2>
+
+            <p id="graduationMessage"></p>
+
+            <div class="progress-item">
+
+                <div class="progress-label">
+
+                    <span data-i18n="overallCompletion">Overall Completion</span>
+
+                    <strong id="graduationPercentage">0%</strong>
+
+                </div>
+
+                <div class="parent-track">
+
+                    <div class="parent-fill" id="graduationProgressFill"></div>
+
+                </div>
+
+            </div>
+
+            <div class="parent-actions">
+
+                <a href="achievements.html" class="btn btn-secondary" data-i18n="viewAchievements">
+                    View Achievements
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- REPORT ACTIONS -->
+
+        <div class="parent-panel">
+
+            <h2 data-i18n="reportTools">
+                Learning Report Tools
+            </h2>
+
+            <p data-i18n="reportToolsIntro">
+                Keep a record of your child's achievements by printing or saving this report.
+            </p>
+
+            <div class="parent-actions">
+
+                <button type="button" class="btn btn-primary" id="printReport" data-i18n="printReport">
+                    Print / Save PDF
+                </button>
+
+                <button type="button" class="btn btn-secondary" id="exportReport" data-i18n="exportReport">
+                    Export Progress
+                </button>
+
+            </div>
+
+            <p class="parent-feedback" id="reportFeedback" role="status"></p>
+
+        </div>
+
+        <!-- PRIVACY -->
+
+        <div class="parent-panel">
+
+            <h2 data-i18n="privacyTitle">
+                Privacy & Learning Safety
+            </h2>
+
+            <p data-i18n="privacyIntro">
+                Academy progress is stored in this browser. It is not automatically shared with a server or synchronised between devices.
+            </p>
+
+            <div class="parent-notice" data-i18n="privacyNotice">
+                Clearing browser data may erase learning progress. Export a copy of the progress report before changing devices or clearing browser storage.
+            </div>
+
+            <div class="parent-notice" data-i18n="parentAccessNotice">
+                This dashboard is not password protected. Anyone using this browser can access the report. Adult supervision is recommended.
+            </div>
+
+            <div class="parent-notice" data-i18n="medicalSafetyNotice">
+                The academy provides educational activities only. It does not provide medical qualifications or professional medical training.
+            </div>
+
+            <p id="storageStatus" role="status"></p>
+
+        </div>
+
+        <!-- RESET PROGRESS -->
+
+        <div class="parent-panel parent-warning">
+
+            <h2 data-i18n="resetTitle">
+                Reset Student Progress
+            </h2>
+
+            <p data-i18n="resetIntro">
+                This action permanently removes saved lessons, quiz results, badges, games and experience points from this browser.
+            </p>
+
+            <div class="parent-actions">
+
+                <button type="button" class="reset-button" id="openReset" data-i18n="resetTitle">
+                    Reset Student Progress
+                </button>
+
+            </div>
+
+            <p class="parent-feedback" id="resetFeedback" role="status"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- RESET CONFIRMATION -->
+
+<dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetHeading">
+
+    <h2 id="resetHeading" data-i18n="confirmReset">
+        Confirm Progress Reset
+    </h2>
+
+    <p data-i18n="resetWarning">
+        This action cannot be undone. Export the current progress first if you wish to keep a record.
+    </p>
+
+    <label for="resetConfirmation" data-i18n="typeReset">
+        Type RESET to confirm.
+    </label>
+
+    <input
+        type="text"
+        id="resetConfirmation"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="RESET"
+    >
+
+    <div class="parent-actions">
+
+        <button type="button" class="reset-button" id="confirmResetButton" disabled data-i18n="confirmReset">
+            Confirm Progress Reset
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="cancelReset" data-i18n="cancel">
+            Cancel
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <h3>DR. GODWILL</h3>
+
+        <p data-i18n="brandSubtitle">
+            Future Surgeon Academy
+        </p>
+
+    </div>
+
+    <div class="footer-motto">
+
+        <span data-i18n="mottoLearn">Learn.</span>
+
+        <span data-i18n="mottoCare">Care.</span>
+
+        <span data-i18n="mottoHeal">Heal.</span>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="parent.html" aria-current="page" data-i18n="parentDashboard">Parent Dashboard</a>
+
+    </div>
+
+    <p class="education-notice" data-i18n="educationNotice">
+        Educational simulations only. Not medical training or advice.
+    </p>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 DR. GODWILL ACADEMY</p>
+
+        <p>
+
+            <span data-i18n="poweredBy">Powered by</span>
+
+            <strong>GODZYA GROUP</strong>
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="progress.js" defer></script>
+<script src="language.js" defer></script>
+<script src="script.js" defer></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    const P = window.AcademyProgress;
+
+    const L = window.AcademyLanguage;
+
+    const $ = id => document.getElementById(id);
+
+    /* FOUR-LANGUAGE INTERFACE */
+
+    const ui = {
+
+        en: {
+            parentEyebrow: "SUPPORTING THE NEXT GENERATION",
+            parentTitle: "Parent",
+            parentAccent: "Dashboard",
+            parentIntro: "Follow your child's learning journey, celebrate every achievement and help nurture a lifelong passion for medical science.",
+            viewReport: "View Learning Report",
+            learningReport: "Student Learning Report",
+            studentProfile: "STUDENT PROFILE",
+            averageScore: "Average Best Quiz Score",
+            totalAttempts: "Total Quiz Attempts",
+            overallCompletion: "Overall Completion",
+            learningTitle: "Learning",
+            learningAccent: "Overview",
+            learningIntro: "Monitor progress across the three core stages of the academy.",
+            passedQuizzes: "Passed Quizzes",
+            completedGames: "Completed Games",
+            academicEyebrow: "DETAILED LEARNING REPORT",
+            academicTitle: "Academic",
+            academicAccent: "Performance",
+            academicIntro: "Review individual results for all twelve medical subjects.",
+            subject: "Subject",
+            lesson: "Lesson",
+            bestScore: "Best Score",
+            attempts: "Attempts",
+            quizStatus: "Quiz Status",
+            gameStatus: "Game Status",
+            graduationReadiness: "Graduation Readiness",
+            reportTools: "Learning Report Tools",
+            reportToolsIntro: "Keep a record of your child's achievements by printing or saving this report.",
+            printReport: "Print / Save PDF",
+            exportReport: "Export Progress",
+            privacyTitle: "Privacy & Learning Safety",
+            privacyIntro: "Academy progress is stored in this browser. It is not automatically shared with a server or synchronised between devices.",
+            privacyNotice: "Clearing browser data may erase learning progress. Export a copy of the progress report before changing devices or clearing browser storage.",
+            parentAccessNotice: "This dashboard is not password protected. Anyone using this browser can access the report. Adult supervision is recommended.",
+            medicalSafetyNotice: "The academy provides educational activities only. It does not provide medical qualifications or professional medical training.",
+            resetTitle: "Reset Student Progress",
+            resetIntro: "This action permanently removes saved lessons, quiz results, badges, games and experience points from this browser.",
+            confirmReset: "Confirm Progress Reset",
+            resetWarning: "This action cannot be undone. Export the current progress first if you wish to keep a record.",
+            typeReset: "Type RESET to confirm.",
+            cancel: "Cancel",
+            completed: "Completed",
+            pending: "Pending",
+            passed: "Passed",
+            retry: "Try again",
+            notAttempted: "Not attempted",
+            gameUnlocked: "Unlocked",
+            gameLocked: "Locked",
+            lastActivity: "Last activity",
+            noActivity: "Learning has not started yet.",
+            graduationReady: "Congratulations! All graduation requirements have been completed.",
+            graduationPending: "Learning activities remaining",
+            exportReady: "Progress export prepared.",
+            resetSuccess: "Student progress has been reset.",
+            resetFailure: "Progress was reset for this session, but browser storage could not be updated.",
+            storageReady: "Browser storage is available.",
+            storageError: "Browser storage is unavailable. Progress may not be saved.",
+            reportGenerated: "Report generated"
+        },
+
+        fr: {
+            parentEyebrow: "ACCOMPAGNER LA PROCHAINE GÉNÉRATION",
+            parentTitle: "Espace",
+            parentAccent: "Parents",
+            parentIntro: "Suivez le parcours de votre enfant, célébrez ses réussites et encouragez sa passion pour les sciences médicales.",
+            viewReport: "Voir le rapport",
+            learningReport: "Rapport d'apprentissage",
+            studentProfile: "PROFIL DE L'ÉLÈVE",
+            averageScore: "Moyenne des meilleurs scores",
+            totalAttempts: "Nombre total de tentatives",
+            overallCompletion: "Progression globale",
+            learningTitle: "Suivi de",
+            learningAccent: "L'apprentissage",
+            learningIntro: "Suivez les trois étapes principales de l'académie.",
+            passedQuizzes: "Quiz réussis",
+            completedGames: "Jeux terminés",
+            academicEyebrow: "RAPPORT DÉTAILLÉ",
+            academicTitle: "Résultats",
+            academicAccent: "Scolaires",
+            academicIntro: "Consultez les résultats des douze matières médicales.",
+            subject: "Matière",
+            lesson: "Leçon",
+            bestScore: "Meilleur score",
+            attempts: "Tentatives",
+            quizStatus: "Statut du quiz",
+            gameStatus: "Statut du jeu",
+            graduationReadiness: "Préparation à la graduation",
+            reportTools: "Outils de rapport",
+            reportToolsIntro: "Conservez les résultats de votre enfant en imprimant ou en enregistrant ce rapport.",
+            printReport: "Imprimer / Enregistrer en PDF",
+            exportReport: "Exporter la progression",
+            privacyTitle: "Confidentialité et sécurité",
+            privacyIntro: "La progression est enregistrée dans ce navigateur. Elle n'est pas automatiquement partagée avec un serveur ni synchronisée entre appareils.",
+            privacyNotice: "Effacer les données du navigateur peut supprimer la progression. Exportez le rapport avant de changer d'appareil ou d'effacer les données.",
+            parentAccessNotice: "Cet espace n'est pas protégé par mot de passe. Toute personne utilisant ce navigateur peut consulter le rapport. La supervision d'un adulte est recommandée.",
+            medicalSafetyNotice: "L'académie propose uniquement des activités éducatives. Elle ne délivre aucune qualification médicale ni formation professionnelle.",
+            resetTitle: "Réinitialiser la progression",
+            resetIntro: "Cette action supprime les leçons, les résultats, les badges, les jeux et les points enregistrés dans ce navigateur.",
+            confirmReset: "Confirmer la réinitialisation",
+            resetWarning: "Cette action est irréversible. Exportez d'abord la progression pour en conserver une copie.",
+            typeReset: "Saisissez RESET pour confirmer.",
+            cancel: "Annuler",
+            completed: "Terminé",
+            pending: "En attente",
+            passed: "Réussi",
+            retry: "À réessayer",
+            notAttempted: "Non commencé",
+            gameUnlocked: "Débloqué",
+            gameLocked: "Verrouillé",
+            lastActivity: "Dernière activité",
+            noActivity: "L'apprentissage n'a pas encore commencé.",
+            graduationReady: "Félicitations ! Toutes les conditions de réussite sont remplies.",
+            graduationPending: "Activités restantes",
+            exportReady: "Exportation préparée.",
+            resetSuccess: "La progression a été réinitialisée.",
+            resetFailure: "La progression de cette session a été réinitialisée, mais le stockage n'a pas pu être mis à jour.",
+            storageReady: "Le stockage du navigateur est disponible.",
+            storageError: "Le stockage est indisponible. La progression pourrait ne pas être enregistrée.",
+            reportGenerated: "Rapport généré le"
+        },
+
+        af: {
+            parentEyebrow: "ONDERSTEUN DIE VOLGENDE GENERASIE",
+            parentTitle: "Ouer",
+            parentAccent: "Kontroleskerm",
+            parentIntro: "Volg jou kind se leerreis, vier elke prestasie en moedig 'n passie vir mediese wetenskap aan.",
+            viewReport: "Sien leerverslag",
+            learningReport: "Studenteleerverslag",
+            studentProfile: "STUDENTEPROFIEL",
+            averageScore: "Gemiddelde beste vasvrapunt",
+            totalAttempts: "Totale vasvrapogings",
+            overallCompletion: "Algehele voltooiing",
+            learningTitle: "Leer",
+            learningAccent: "Oorsig",
+            learningIntro: "Volg vordering deur die drie kernstadia van die akademie.",
+            passedQuizzes: "Vasvrae geslaag",
+            completedGames: "Voltooide speletjies",
+            academicEyebrow: "GEDETAILLEERDE LEERVERSLAG",
+            academicTitle: "Akademiese",
+            academicAccent: "Prestasie",
+            academicIntro: "Hersien individuele resultate vir al twaalf mediese vakke.",
+            subject: "Vak",
+            lesson: "Les",
+            bestScore: "Beste punt",
+            attempts: "Pogings",
+            quizStatus: "Vasvrastatus",
+            gameStatus: "Speletjiestatus",
+            graduationReadiness: "Gereedheid vir gradeplegtigheid",
+            reportTools: "Verslaghulpmiddels",
+            reportToolsIntro: "Hou rekord van jou kind se prestasies deur hierdie verslag te druk of te stoor.",
+            printReport: "Druk / Stoor PDF",
+            exportReport: "Voer vordering uit",
+            privacyTitle: "Privaatheid en leerveiligheid",
+            privacyIntro: "Vordering word in hierdie blaaier gestoor. Dit word nie outomaties met 'n bediener gedeel of tussen toestelle gesinkroniseer nie.",
+            privacyNotice: "Die uitvee van blaaierdata kan vordering verwyder. Voer die verslag uit voordat jy toestelle verander of blaaierdata uitvee.",
+            parentAccessNotice: "Hierdie kontroleskerm is nie wagwoordbeskerm nie. Enigiemand wat hierdie blaaier gebruik, kan die verslag sien. Volwasse toesig word aanbeveel.",
+            medicalSafetyNotice: "Die akademie bied slegs opvoedkundige aktiwiteite. Dit bied nie mediese kwalifikasies of professionele opleiding nie.",
+            resetTitle: "Herstel studentevordering",
+            resetIntro: "Hierdie aksie verwyder gestoorde lesse, resultate, kentekens, speletjies en ervaringspunte uit hierdie blaaier.",
+            confirmReset: "Bevestig terugstelling",
+            resetWarning: "Hierdie aksie kan nie ongedaan gemaak word nie. Voer eers die vordering uit om 'n rekord te hou.",
+            typeReset: "Tik RESET om te bevestig.",
+            cancel: "Kanselleer",
+            completed: "Voltooi",
+            pending: "Hangende",
+            passed: "Geslaag",
+            retry: "Probeer weer",
+            notAttempted: "Nog nie probeer nie",
+            gameUnlocked: "Ontsluit",
+            gameLocked: "Gesluit",
+            lastActivity: "Laaste aktiwiteit",
+            noActivity: "Leer het nog nie begin nie.",
+            graduationReady: "Baie geluk! Alle voltooiingsvereistes is nagekom.",
+            graduationPending: "Oorblywende leeraktiwiteite",
+            exportReady: "Vorderinguitvoer voorberei.",
+            resetSuccess: "Studentevordering is teruggestel.",
+            resetFailure: "Sessievordering is teruggestel, maar blaaierberging kon nie opgedateer word nie.",
+            storageReady: "Blaaierberging is beskikbaar.",
+            storageError: "Blaaierberging is nie beskikbaar nie. Vordering word moontlik nie gestoor nie.",
+            reportGenerated: "Verslag gegenereer"
+        },
+
+        es: {
+            parentEyebrow: "APOYANDO A LA PRÓXIMA GENERACIÓN",
+            parentTitle: "Panel de",
+            parentAccent: "Padres",
+            parentIntro: "Sigue el aprendizaje de tu hijo, celebra cada logro y fomenta su pasión por las ciencias médicas.",
+            viewReport: "Ver informe de aprendizaje",
+            learningReport: "Informe de aprendizaje",
+            studentProfile: "PERFIL DEL ESTUDIANTE",
+            averageScore: "Promedio de mejores puntuaciones",
+            totalAttempts: "Intentos totales",
+            overallCompletion: "Progreso general",
+            learningTitle: "Resumen del",
+            learningAccent: "Aprendizaje",
+            learningIntro: "Supervisa el progreso en las tres etapas principales de la academia.",
+            passedQuizzes: "Cuestionarios aprobados",
+            completedGames: "Juegos completados",
+            academicEyebrow: "INFORME DETALLADO",
+            academicTitle: "Rendimiento",
+            academicAccent: "Académico",
+            academicIntro: "Consulta los resultados individuales de las doce materias médicas.",
+            subject: "Materia",
+            lesson: "Lección",
+            bestScore: "Mejor puntuación",
+            attempts: "Intentos",
+            quizStatus: "Estado del cuestionario",
+            gameStatus: "Estado del juego",
+            graduationReadiness: "Preparación para la graduación",
+            reportTools: "Herramientas del informe",
+            reportToolsIntro: "Conserva los logros de tu hijo imprimiendo o guardando este informe.",
+            printReport: "Imprimir / Guardar PDF",
+            exportReport: "Exportar progreso",
+            privacyTitle: "Privacidad y seguridad",
+            privacyIntro: "El progreso se guarda en este navegador. No se comparte automáticamente con un servidor ni se sincroniza entre dispositivos.",
+            privacyNotice: "Borrar los datos del navegador puede eliminar el progreso. Exporta el informe antes de cambiar de dispositivo o borrar los datos.",
+            parentAccessNotice: "Este panel no está protegido por contraseña. Cualquier persona que utilice este navegador puede consultar el informe. Se recomienda supervisión adulta.",
+            medicalSafetyNotice: "La academia ofrece únicamente actividades educativas. No proporciona cualificaciones médicas ni formación profesional.",
+            resetTitle: "Restablecer progreso",
+            resetIntro: "Esta acción elimina las lecciones, resultados, insignias, juegos y puntos guardados en este navegador.",
+            confirmReset: "Confirmar restablecimiento",
+            resetWarning: "Esta acción no se puede deshacer. Exporta primero el progreso para conservar un registro.",
+            typeReset: "Escribe RESET para confirmar.",
+            cancel: "Cancelar",
+            completed: "Completado",
+            pending: "Pendiente",
+            passed: "Aprobado",
+            retry: "Reintentar",
+            notAttempted: "Sin intentar",
+            gameUnlocked: "Desbloqueado",
+            gameLocked: "Bloqueado",
+            lastActivity: "Última actividad",
+            noActivity: "El aprendizaje aún no ha comenzado.",
+            graduationReady: "¡Felicidades! Se han completado todos los requisitos de graduación.",
+            graduationPending: "Actividades de aprendizaje restantes",
+            exportReady: "Exportación del progreso preparada.",
+            resetSuccess: "Se ha restablecido el progreso.",
+            resetFailure: "Se restableció el progreso de esta sesión, pero no se pudo actualizar el almacenamiento.",
+            storageReady: "El almacenamiento del navegador está disponible.",
+            storageError: "El almacenamiento no está disponible. Es posible que el progreso no se guarde.",
+            reportGenerated: "Informe generado"
+        }
+
+    };
+
+    /* MEDICAL SUBJECTS */
+
+    const subjects = {
+
+        "human-body": ["Human Body","Corps humain","Menslike liggaam","Cuerpo humano"],
+
+        "skeleton": ["Skeleton","Squelette","Skelet","Esqueleto"],
+
+        "heart": ["Heart","Cœur","Hart","Corazón"],
+
+        "lungs": ["Lungs","Poumons","Longe","Pulmones"],
+
+        "brain": ["Brain","Cerveau","Brein","Cerebro"],
+
+        "digestion": ["Digestion","Digestion","Spysvertering","Digestión"],
+
+        "muscles": ["Muscles","Muscles","Spiere","Músculos"],
+
+        "blood": ["Blood","Sang","Bloed","Sangre"],
+
+        "germs": ["Germs","Microbes","Kieme","Gérmenes"],
+
+        "first-aid": ["First Aid","Premiers secours","Noodhulp","Primeros auxilios"],
+
+        "instruments": ["Medical Instruments","Instruments médicaux","Mediese instrumente","Instrumentos médicos"],
+
+        "surgery": ["Surgery","Chirurgie","Chirurgie","Cirugía"]
+
+    };
+
+    const languages = ["en","fr","af","es"];
+
+    const locales = {
+        en: "en-ZA",
+        fr: "fr-FR",
+        af: "af-ZA",
+        es: "es-ES"
+    };
+
+    const dialog = $("resetDialog");
+
+    function language() {
+
+        return L.getLanguage();
+
+    }
+
+    function t(key) {
+
+        return ui[language()]?.[key]
+            || ui.en[key]
+            || L.translate(key);
+
+    }
+
+    function localized(values) {
+
+        return values[languages.indexOf(language())]
+            || values[0];
+
+    }
+
+    function formatDate(value) {
+
+        if (!value || Number.isNaN(Date.parse(value))) {
+
+            return "—";
+
+        }
+
+        return new Intl.DateTimeFormat(
+
+            locales[language()] || "en-ZA",
+
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+
+        ).format(new Date(value));
+
+    }
+
+    /* PROGRESS BARS */
+
+    function setProgress(prefix,value,total) {
+
+        $(prefix + "Text").textContent =
+            `${value}/${total}`;
+
+        $(prefix + "Fill").style.width =
+            `${value / total * 100}%`;
+
+    }
+
+    /* DASHBOARD */
+
+    function renderDashboard() {
+
+        const progress = P.getProgress();
+
+        const results = Object.values(progress.quizResults);
+
+        const average = results.length
+
+            ? Math.round(
+
+                results.reduce(
+
+                    (sum,result) => sum + result.bestScore,
+
+                    0
+
+                ) / results.length
+
+            )
+
+            : null;
+
+        const attempts = results.reduce(
+
+            (sum,result) => sum + result.attempts,
+
+            0
+
+        );
+
+        $("parentXP").textContent = progress.xp;
+
+        $("parentAverage").textContent =
+            average === null ? "—" : `${average}%`;
+
+        $("parentAttempts").textContent = attempts;
+
+        $("parentCompletion").textContent =
+            `${progress.completionPercentage}%`;
+
+        $("parentRank").textContent =
+
+            `${L.translate("levelLabel")} ${progress.level.number} — ${L.translate(progress.level.translationKey)}`;
+
+        $("lastActivity").textContent =
+
+            progress.updatedAt
+
+                ? `${t("lastActivity")}: ${formatDate(progress.updatedAt)}`
+
+                : t("noActivity");
+
+        setProgress(
+
+            "lessonProgress",
+
+            progress.completedLessons.length,
+
+            progress.totalModules
+
+        );
+
+        setProgress(
+
+            "quizProgress",
+
+            progress.badges.length,
+
+            progress.totalModules
+
+        );
+
+        setProgress(
+
+            "gameProgress",
+
+            progress.completedGames.length,
+
+            progress.totalModules
+
+        );
+
+        $("reportDate").textContent =
+
+            `${t("reportGenerated")}: ${formatDate(new Date().toISOString())}`;
+
+    }
+
+    /* SUBJECT PERFORMANCE TABLE */
+
+    function createCell(value,className = "") {
+
+        const cell = document.createElement("td");
+
+        cell.textContent = value;
+
+        if (className) {
+
+            cell.className = className;
+
+        }
+
+        return cell;
+
+    }
+
+    function renderReport() {
+
+        const progress = P.getProgress();
+
+        const body = $("reportBody");
+
+        body.replaceChildren();
+
+        P.modules.forEach(id => {
+
+            const lessonCompleted =
+                progress.completedLessons.includes(id);
+
+            const result =
+                progress.quizResults[id];
+
+            const gameCompleted =
+                progress.completedGames.includes(id);
+
+            const gameUnlocked =
+                progress.unlockedGames.includes(id);
+
+            const row = document.createElement("tr");
+
+            row.appendChild(
+
+                createCell(
+
+                    localized(subjects[id]),
+
+                    "subject-name"
+
+                )
+
+            );
+
+            row.appendChild(
+
+                createCell(
+
+                    lessonCompleted
+
+                        ? `✓ ${t("completed")}`
+
+                        : t("pending"),
+
+                    lessonCompleted
+
+                        ? "status-complete"
+
+                        : "status-pending"
+
+                )
+
+            );
+
+            row.appendChild(
+
+                createCell(
+
+                    result ? `${result.bestScore}%` : "—",
+
+                    result?.passed
+
+                        ? "status-complete"
+
+                        : "status-pending"
+
+                )
+
+            );
+
+            row.appendChild(
+
+                createCell(result?.attempts || 0)
+
+            );
+
+            row.appendChild(
+
+                createCell(
+
+                    !result
+
+                        ? t("notAttempted")
+
+                        : result.passed
+
+                            ? `✓ ${t("passed")}`
+
+                            : t("retry"),
+
+                    result?.passed
+
+                        ? "status-complete"
+
+                        : "status-pending"
+
+                )
+
+            );
+
+            row.appendChild(
+
+                createCell(
+
+                    gameCompleted
+
+                        ? `✓ ${t("completed")}`
+
+                        : gameUnlocked
+
+                            ? t("gameUnlocked")
+
+                            : t("gameLocked"),
+
+                    gameCompleted || gameUnlocked
+
+                        ? "status-complete"
+
+                        : "status-locked"
+
+                )
+
+            );
+
+            body.appendChild(row);
+
+        });
+
+    }
+
+    /* GRADUATION READINESS */
+
+    function renderGraduation() {
+
+        const progress = P.getProgress();
+
+        const remaining =
+
+            progress.totalModules * 3 -
+
+            progress.completedLessons.length -
+
+            progress.badges.length -
+
+            progress.completedGames.length;
+
+        $("graduationPercentage").textContent =
+            `${progress.completionPercentage}%`;
+
+        $("graduationProgressFill").style.width =
+            `${progress.completionPercentage}%`;
+
+        $("graduationMessage").textContent =
+
+            progress.academyCompleted
+
+                ? t("graduationReady")
+
+                : `${t("graduationPending")}: ${remaining}`;
+
+    }
+
+    /* CHECK LOCAL STORAGE */
+
+    function renderStorageStatus() {
+
+        let available = P.getProgress().storageAvailable;
+
+        try {
+
+            const testKey = "drGodwillStorageTest";
+
+            localStorage.setItem(testKey,"1");
+
+            localStorage.removeItem(testKey);
+
+        } catch (error) {
+
+            available = false;
+
+        }
+
+        $("storageStatus").textContent =
+
+            available
+
+                ? t("storageReady")
+
+                : t("storageError");
+
+        $("storageStatus").style.color =
+
+            available ? "#50e3b3" : "#ff9696";
+
+    }
+
+    /* PRINT LEARNING REPORT */
+
+    $("printReport").addEventListener("click", () => {
+
+        refreshPage();
+
+        window.print();
+
+    });
+
+    /* EXPORT PROGRESS REPORT */
+
+    $("exportReport").addEventListener("click", () => {
+
+        const report = {
+
+            academy: "DR. GODWILL — Future Surgeon Academy",
+
+            student: "Godwill",
+
+            exportedAt: new Date().toISOString(),
+
+            progress: P.getProgress()
+
+        };
+
+        const file = new Blob(
+
+            [JSON.stringify(report,null,2)],
+
+            {type:"application/json"}
+
+        );
+
+        const url = URL.createObjectURL(file);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+
+            `dr-godwill-progress-${new Date().toISOString().slice(0,10)}.json`;
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url),1000);
+
+        $("reportFeedback").textContent =
+            t("exportReady");
+
+    });
+
+    /* RESET CONFIRMATION */
+
+    $("openReset").addEventListener("click", () => {
+
+        $("resetConfirmation").value = "";
+
+        $("confirmResetButton").disabled = true;
+
+        $("resetFeedback").textContent = "";
+
+        dialog.showModal();
+
+        $("resetConfirmation").focus();
+
+    });
+
+    $("resetConfirmation").addEventListener("input", () => {
+
+        $("confirmResetButton").disabled =
+
+            $("resetConfirmation").value.trim().toUpperCase()
+
+            !== "RESET";
+
+    });
+
+    $("cancelReset").addEventListener("click", () => {
+
+        dialog.close();
+
+    });
+
+    $("confirmResetButton").addEventListener("click", () => {
+
+        if (
+
+            $("resetConfirmation").value.trim().toUpperCase()
+
+            !== "RESET"
+
+        ) return;
+
+        const reset = P.resetProgress(true);
+
+        if (!reset) return;
+
+        const saved = P.getProgress().storageAvailable;
+
+        if (saved) {
+
+            try {
+
+                localStorage.removeItem("drGodwillCertificateV1");
+
+            } catch (error) {
+
+                console.warn("Certificate storage unavailable.");
+
+            }
+
+        }
+
+        dialog.close();
+
+        refreshPage();
+
+        $("resetFeedback").textContent =
+
+            saved
+
+                ? t("resetSuccess")
+
+                : t("resetFailure");
+
+        $("resetFeedback").style.color =
+
+            saved ? "#50e3b3" : "#ff9696";
+
+    });
+
+    /* REFRESH DASHBOARD */
+
+    function refreshPage() {
+
+        document.title =
+
+            `${t("parentTitle")} ${t("parentAccent")} | Dr. Godwill`;
+
+        renderDashboard();
+
+        renderReport();
+
+        renderGraduation();
+
+        renderStorageStatus();
+
+    }
+
+    /* LANGUAGE INTEGRATION */
+
+    L.addTranslations(ui);
+
+    document.addEventListener(
+
+        "academyLanguageChanged",
+
+        () => {
+
+            $("reportFeedback").textContent = "";
+
+            $("resetFeedback").textContent = "";
+
+            refreshPage();
+
+        }
+
+    );
+
+    document.addEventListener(
+
+        "academyProgressChanged",
+
+        refreshPage
+
+    );
+
+    refreshPage();
+
+});
+
+</script>
+
+</body>
+</html>
