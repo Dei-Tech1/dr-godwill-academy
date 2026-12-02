@@ -1,1 +1,1662 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Gaming Centre | Dr. Godwill</title>
+
+<link rel="icon" href="images/logo.png">
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.games-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 80px 7%;
+    background:
+        linear-gradient(90deg,rgba(3,13,28,.96),rgba(3,13,28,.25)),
+        url("images/games.webp") center/cover;
+}
+
+.games-hero-content {
+    max-width: 650px;
+}
+
+.games-hero h1 {
+    font-size: clamp(42px,6vw,76px);
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.games-hero .accent,
+.games-section .accent {
+    color: #00d9ff;
+}
+
+.games-hero p {
+    color: #afc3da;
+    margin-bottom: 28px;
+}
+
+.games-section {
+    width: 88%;
+    max-width: 1400px;
+    margin: 65px auto;
+}
+
+.games-dashboard {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+    margin-bottom: 50px;
+}
+
+.game-stat {
+    padding: 25px;
+    text-align: center;
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.18);
+    border-radius: 15px;
+}
+
+.game-stat strong {
+    display: block;
+    color: #00d9ff;
+    font-size: 32px;
+}
+
+.game-stat span {
+    color: #afc3da;
+    font-size: 13px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.game-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #0b2340;
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 18px;
+    transition: transform .25s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px);
+}
+
+.game-image {
+    position: relative;
+}
+
+.game-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.game-card.is-locked img {
+    filter: brightness(.45) saturate(.5);
+}
+
+.game-label {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #06172e;
+    border: 1px solid #f5c76b;
+    color: #f5c76b;
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.game-card.is-unlocked .game-label {
+    border-color: #50e3b3;
+    color: #50e3b3;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 25px;
+}
+
+.game-content h3 {
+    font-size: 24px;
+    margin: 12px 0;
+}
+
+.game-content p {
+    color: #afc3da;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.game-reward {
+    color: #f5c76b;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.game-content .btn {
+    margin-top: auto;
+}
+
+.game-dialog {
+    width: min(850px,94%);
+    max-height: 90vh;
+    margin: auto;
+    padding: 30px;
+    color: white;
+    background: #06172e;
+    border: 1px solid rgba(0,217,255,.35);
+    border-radius: 20px;
+    overflow-y: auto;
+}
+
+.game-dialog::backdrop {
+    background: rgba(0,0,0,.85);
+    backdrop-filter: blur(6px);
+}
+
+.game-close {
+    display: block;
+    margin-left: auto;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #00d9ff;
+    border-radius: 50%;
+    background: #0b2340;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.game-dialog h2 {
+    color: #00d9ff;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.game-dialog-image {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.game-instructions {
+    color: #afc3da;
+    margin-bottom: 20px;
+}
+
+.game-scoreboard {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 20px 0;
+    color: #50e3b3;
+    font-size: 14px;
+}
+
+.game-track {
+    height: 8px;
+    background: rgba(255,255,255,.08);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.game-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg,#00d9ff,#50e3b3);
+    transition: width .3s ease;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+
+.game-tile {
+    min-height: 85px;
+    padding: 15px;
+    border: 1px solid rgba(0,217,255,.25);
+    border-radius: 12px;
+    background: #0b2340;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.game-tile:hover:not(:disabled) {
+    border-color: #00d9ff;
+}
+
+.game-tile.selected {
+    background: rgba(0,217,255,.15);
+    border-color: #00d9ff;
+    color: #00d9ff;
+}
+
+.game-tile.matched {
+    background: rgba(80,227,179,.1);
+    border-color: #50e3b3;
+    color: #50e3b3;
+}
+
+.game-tile:disabled {
+    cursor: default;
+}
+
+.game-feedback {
+    min-height: 28px;
+    margin: 20px 0;
+    color: #afc3da;
+}
+
+.game-result {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.game-trophy {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.game-result h3 {
+    font-size: 32px;
+    color: #50e3b3;
+    margin-bottom: 15px;
+}
+
+.game-result p {
+    color: #afc3da;
+    margin-bottom: 20px;
+}
+
+.game-xp {
+    color: #f5c76b;
+    font-size: 42px;
+    font-weight: 800;
+    margin: 20px 0;
+}
+
+.game-result-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.game-safety {
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(0,217,255,.04);
+    border: 1px solid rgba(0,217,255,.15);
+    border-radius: 14px;
+    color: #afc3da;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media(max-width:900px) {
+
+    .games-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+}
+
+@media(max-width:600px) {
+
+    .games-hero {
+        min-height: 400px;
+        text-align: center;
+        background-position: 65% center;
+    }
+
+    .games-section {
+        width: 92%;
+        margin: 40px auto;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .games-dashboard {
+        gap: 8px;
+    }
+
+    .game-stat {
+        padding: 15px 8px;
+    }
+
+    .game-stat strong {
+        font-size: 24px;
+    }
+
+    .game-stat span {
+        font-size: 11px;
+    }
+
+    .game-dialog {
+        padding: 18px;
+    }
+
+    .game-dialog-image {
+        height: 160px;
+    }
+
+    .game-tile {
+        min-height: 80px;
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .game-result-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .game-card,
+    .game-fill {
+        transition: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <a href="index.html" class="brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <div class="brand-text">
+
+            <strong>DR. GODWILL</strong>
+
+            <span data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </span>
+
+        </div>
+
+    </a>
+
+    <nav class="navigation" id="navigation">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="anatomy.html" data-i18n="navAnatomy">Anatomy Lab</a>
+
+        <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+        <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+        <a href="games.html" class="active" data-i18n="navGames">Games</a>
+
+        <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+    </nav>
+
+    <div class="header-actions">
+
+        <div class="language-switch" aria-label="Choose language">
+
+            <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                <img src="https://flagcdn.com/w80/gb.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/fr.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/za.png" alt="">
+            </button>
+
+            <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                <img src="https://flagcdn.com/w80/es.png" alt="">
+            </button>
+
+        </div>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="games-hero">
+
+        <div class="games-hero-content">
+
+            <span class="eyebrow" data-i18n="gamesEyebrow">
+                LEARN THROUGH ADVENTURE
+            </span>
+
+            <h1>
+
+                <span data-i18n="gamesTitle">Medical</span>
+
+                <span class="accent" data-i18n="gamesAccent">
+                    Gaming Centre
+                </span>
+
+            </h1>
+
+            <p data-i18n="gamesIntro">
+                Unlock exciting medical adventures, challenge your memory and earn experience points while discovering the science of life.
+            </p>
+
+            <a href="#gamingCentre" class="btn btn-primary" data-i18n="enterGames">
+                Enter Gaming Centre
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- GAMING CENTRE -->
+
+    <section class="games-section" id="gamingCentre">
+
+        <div class="games-dashboard">
+
+            <div class="game-stat">
+
+                <strong>12</strong>
+
+                <span data-i18n="totalGames">Total Games</span>
+
+            </div>
+
+            <div class="game-stat">
+
+                <strong id="unlockedCount">0/12</strong>
+
+                <span data-i18n="unlockedGames">Unlocked Games</span>
+
+            </div>
+
+            <div class="game-stat">
+
+                <strong id="completedGameCount">0/12</strong>
+
+                <span data-i18n="gamesCompleted">Games Completed</span>
+
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+
+            <span class="eyebrow" data-i18n="gamingAdventure">
+                YOUR NEXT ADVENTURE
+            </span>
+
+            <h2>
+
+                <span data-i18n="chooseAdventure">Choose Your</span>
+
+                <span class="accent" data-i18n="adventureWord">
+                    Adventure
+                </span>
+
+            </h2>
+
+            <p data-i18n="unlockInstructions">
+                Pass a medical quiz with at least 80% to unlock its corresponding game.
+            </p>
+
+        </div>
+
+        <div class="games-grid" id="gamesGrid"></div>
+
+        <div class="game-safety" data-i18n="gameSafety">
+            All games are fictional educational activities. No real medical procedures are performed.
+        </div>
+
+    </section>
+
+</main>
+
+<!-- GAME WINDOW -->
+
+<dialog class="game-dialog" id="gameDialog" aria-labelledby="activeGameTitle">
+
+    <button type="button" class="game-close" id="closeGame" aria-label="Close">
+        &times;
+    </button>
+
+    <h2 id="activeGameTitle"></h2>
+
+    <img class="game-dialog-image" id="activeGameImage" alt="">
+
+    <div id="gamePlayPanel">
+
+        <p class="game-instructions" id="activeInstructions"></p>
+
+        <div class="game-scoreboard">
+
+            <span id="matchedCount"></span>
+
+            <span id="moveCount"></span>
+
+        </div>
+
+        <div class="game-track">
+
+            <div class="game-fill" id="gameFill"></div>
+
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <p class="game-feedback" id="gameFeedback" role="status"></p>
+
+    </div>
+
+    <!-- GAME RESULTS -->
+
+    <div class="game-result" id="gameResultPanel" hidden>
+
+        <div class="game-trophy">🏆</div>
+
+        <h3 id="gameResultTitle"></h3>
+
+        <p id="gameResultMessage"></p>
+
+        <div class="game-xp" id="gameEarnedXP">+0 XP</div>
+
+        <p id="finalMoves"></p>
+
+        <div class="game-result-actions">
+
+            <button type="button" class="btn btn-primary" id="replayGame" data-i18n="replayGame">
+                Play Again
+            </button>
+
+            <a href="achievements.html" class="btn btn-secondary" data-i18n="viewAchievements">
+                View Achievements
+            </a>
+
+            <button type="button" class="btn btn-secondary" id="finishGame" data-i18n="finishGame">
+                Back to Games
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-brand">
+
+        <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+        <h3>DR. GODWILL</h3>
+
+        <p data-i18n="brandSubtitle">
+            Future Surgeon Academy
+        </p>
+
+    </div>
+
+    <div class="footer-motto">
+
+        <span data-i18n="mottoLearn">Learn.</span>
+
+        <span data-i18n="mottoCare">Care.</span>
+
+        <span data-i18n="mottoHeal">Heal.</span>
+
+    </div>
+
+    <div class="footer-links">
+
+        <a href="index.html" data-i18n="navHome">Home</a>
+
+        <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+        <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+
+    </div>
+
+    <p class="education-notice" data-i18n="educationNotice">
+        Educational simulations only. Not medical training or advice.
+    </p>
+
+    <div class="footer-bottom">
+
+        <p>© 2026 DR. GODWILL ACADEMY</p>
+
+        <p>
+
+            <span data-i18n="poweredBy">Powered by</span>
+
+            <strong>GODZYA GROUP</strong>
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script src="progress.js" defer></script>
+<script src="language.js" defer></script>
+<script src="script.js" defer></script>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    "use strict";
+
+    const P = window.AcademyProgress;
+
+    const L = window.AcademyLanguage;
+
+    const $ = id => document.getElementById(id);
+
+    /* =====================================
+       FOUR-LANGUAGE INTERFACE
+       ===================================== */
+
+    const ui = {
+
+        en: {
+            gamesEyebrow: "LEARN THROUGH ADVENTURE",
+            gamesTitle: "Medical",
+            gamesAccent: "Gaming Centre",
+            gamesIntro: "Unlock exciting medical adventures, challenge your memory and earn experience points while discovering the science of life.",
+            enterGames: "Enter Gaming Centre",
+            totalGames: "Total Games",
+            gamesCompleted: "Games Completed",
+            gamingAdventure: "YOUR NEXT ADVENTURE",
+            chooseAdventure: "Choose Your",
+            adventureWord: "Adventure",
+            unlockInstructions: "Pass a medical quiz with at least 80% to unlock its corresponding game.",
+            gameSafety: "All games are fictional educational activities. No real medical procedures are performed.",
+            replayGame: "Play Again",
+            finishGame: "Back to Games",
+            gameLocked: "Locked",
+            gameReady: "Unlocked",
+            gameCompleted: "Completed",
+            unlockGame: "Take Required Quiz",
+            startGame: "Play Game",
+            reward: "First completion reward",
+            matched: "Pairs matched",
+            moves: "Attempts",
+            matchInstructions: "Select a medical term and its matching description. Match all five pairs to complete the adventure.",
+            matchSuccess: "Excellent! Correct match.",
+            matchError: "Not quite. Try another pair.",
+            selectOther: "Now select its matching card.",
+            gameVictory: "Mission Accomplished!",
+            victoryMessage: "Congratulations! You completed your medical adventure.",
+            replayMessage: "Excellent practice! You have already earned this game's XP reward.",
+            close: "Close",
+            abandon: "Leave this game? Your current round will not be saved.",
+            saveError: "Unable to record game completion.",
+            pageName: "Medical Gaming Centre"
+        },
+
+        fr: {
+            gamesEyebrow: "APPRENDS EN VIVANT L'AVENTURE",
+            gamesTitle: "Centre de",
+            gamesAccent: "Jeux médicaux",
+            gamesIntro: "Débloque des aventures médicales, entraîne ta mémoire et gagne des points d'expérience en découvrant la science de la vie.",
+            enterGames: "Entrer dans le centre de jeux",
+            totalGames: "Jeux disponibles",
+            gamesCompleted: "Jeux terminés",
+            gamingAdventure: "TA PROCHAINE AVENTURE",
+            chooseAdventure: "Choisis ton",
+            adventureWord: "Aventure",
+            unlockInstructions: "Réussis un quiz médical avec au moins 80 % pour débloquer le jeu correspondant.",
+            gameSafety: "Tous les jeux sont des activités éducatives fictives. Aucun véritable geste médical n'est réalisé.",
+            replayGame: "Rejouer",
+            finishGame: "Retour aux jeux",
+            gameLocked: "Verrouillé",
+            gameReady: "Débloqué",
+            gameCompleted: "Terminé",
+            unlockGame: "Passer le quiz requis",
+            startGame: "Jouer",
+            reward: "Récompense de première réussite",
+            matched: "Paires trouvées",
+            moves: "Tentatives",
+            matchInstructions: "Sélectionne un terme médical et sa description. Trouve les cinq paires pour terminer l'aventure.",
+            matchSuccess: "Excellent ! Bonne association.",
+            matchError: "Pas tout à fait. Essaie une autre paire.",
+            selectOther: "Sélectionne maintenant la carte correspondante.",
+            gameVictory: "Mission accomplie !",
+            victoryMessage: "Félicitations ! Tu as terminé ton aventure médicale.",
+            replayMessage: "Excellent entraînement ! Tu as déjà gagné les XP de ce jeu.",
+            close: "Fermer",
+            abandon: "Quitter ce jeu ? La partie actuelle ne sera pas enregistrée.",
+            saveError: "Impossible d'enregistrer la réussite.",
+            pageName: "Centre de jeux médicaux"
+        },
+
+        af: {
+            gamesEyebrow: "LEER DEUR AVONTUUR",
+            gamesTitle: "Mediese",
+            gamesAccent: "Speletjiesentrum",
+            gamesIntro: "Ontsluit mediese avonture, oefen jou geheue en verdien ervaringspunte terwyl jy die wetenskap van lewe ontdek.",
+            enterGames: "Betree die speletjiesentrum",
+            totalGames: "Totale speletjies",
+            gamesCompleted: "Voltooide speletjies",
+            gamingAdventure: "JOU VOLGENDE AVONTUUR",
+            chooseAdventure: "Kies jou",
+            adventureWord: "Avontuur",
+            unlockInstructions: "Slaag 'n mediese vasvra met minstens 80% om die ooreenstemmende speletjie te ontsluit.",
+            gameSafety: "Alle speletjies is fiktiewe opvoedkundige aktiwiteite. Geen werklike mediese prosedures word uitgevoer nie.",
+            replayGame: "Speel weer",
+            finishGame: "Terug na speletjies",
+            gameLocked: "Gesluit",
+            gameReady: "Ontsluit",
+            gameCompleted: "Voltooi",
+            unlockGame: "Doen die vereiste vasvra",
+            startGame: "Speel",
+            reward: "Beloning vir eerste voltooiing",
+            matched: "Pare gevind",
+            moves: "Pogings",
+            matchInstructions: "Kies 'n mediese term en die passende beskrywing. Pas al vyf pare om die avontuur te voltooi.",
+            matchSuccess: "Uitstekend! Korrekte paar.",
+            matchError: "Nie heeltemal nie. Probeer 'n ander paar.",
+            selectOther: "Kies nou die passende kaart.",
+            gameVictory: "Missie voltooi!",
+            victoryMessage: "Baie geluk! Jy het jou mediese avontuur voltooi.",
+            replayMessage: "Uitstekende oefening! Jy het reeds hierdie speletjie se XP verdien.",
+            close: "Maak toe",
+            abandon: "Verlaat die speletjie? Jou huidige rondte sal nie gestoor word nie.",
+            saveError: "Kon nie voltooiing aanteken nie.",
+            pageName: "Mediese speletjiesentrum"
+        },
+
+        es: {
+            gamesEyebrow: "APRENDE MEDIANTE LA AVENTURA",
+            gamesTitle: "Centro de",
+            gamesAccent: "Juegos médicos",
+            gamesIntro: "Desbloquea aventuras médicas, ejercita tu memoria y gana puntos de experiencia mientras descubres la ciencia de la vida.",
+            enterGames: "Entrar al centro de juegos",
+            totalGames: "Juegos totales",
+            gamesCompleted: "Juegos completados",
+            gamingAdventure: "TU PRÓXIMA AVENTURA",
+            chooseAdventure: "Elige tu",
+            adventureWord: "Aventura",
+            unlockInstructions: "Aprueba un cuestionario médico con al menos 80% para desbloquear su juego correspondiente.",
+            gameSafety: "Todos los juegos son actividades educativas ficticias. No se realizan procedimientos médicos reales.",
+            replayGame: "Volver a jugar",
+            finishGame: "Volver a los juegos",
+            gameLocked: "Bloqueado",
+            gameReady: "Desbloqueado",
+            gameCompleted: "Completado",
+            unlockGame: "Hacer el cuestionario requerido",
+            startGame: "Jugar",
+            reward: "Recompensa por primera finalización",
+            matched: "Parejas encontradas",
+            moves: "Intentos",
+            matchInstructions: "Selecciona un término médico y su descripción correspondiente. Encuentra las cinco parejas para completar la aventura.",
+            matchSuccess: "¡Excelente! Pareja correcta.",
+            matchError: "No exactamente. Prueba otra pareja.",
+            selectOther: "Selecciona ahora la tarjeta correspondiente.",
+            gameVictory: "¡Misión cumplida!",
+            victoryMessage: "¡Felicidades! Has completado tu aventura médica.",
+            replayMessage: "¡Excelente práctica! Ya has ganado los XP de este juego.",
+            close: "Cerrar",
+            abandon: "¿Salir del juego? No se guardará la ronda actual.",
+            saveError: "No se pudo registrar la finalización.",
+            pageName: "Centro de juegos médicos"
+        }
+
+    };
+
+    /* =====================================
+       MEDICAL GAME DATABASE
+
+       Language order: EN, FR, AF, ES
+
+       Each adventure has five matching pairs.
+       ===================================== */
+
+    const games = [
+
+        {
+            id: "human-body",
+            image: "human-body.webp",
+            icon: "🔍",
+            title: ["Organ Detective","Détective des organes","Orgaanspeurder","Detective de órganos"],
+            description: ["Discover organs and their functions.","Découvre les organes et leurs fonctions.","Ontdek organe en hul funksies.","Descubre los órganos y sus funciones."],
+            pairs: [
+                [["Heart","Cœur","Hart","Corazón"],["Pumps blood","Pompe le sang","Pomp bloed","Bombea sangre"]],
+                [["Brain","Cerveau","Brein","Cerebro"],["Supports thinking","Permet la pensée","Ondersteun denke","Permite pensar"]],
+                [["Lungs","Poumons","Longe","Pulmones"],["Exchange gases","Échangent les gaz","Ruil gasse uit","Intercambian gases"]],
+                [["Stomach","Estomac","Maag","Estómago"],["Mixes food","Mélange les aliments","Meng kos","Mezcla alimentos"]],
+                [["Kidneys","Reins","Niere","Riñones"],["Filter blood","Filtrent le sang","Filtreer bloed","Filtran la sangre"]]
+            ]
+        },
+
+        {
+            id: "skeleton",
+            image: "skeleton.webp",
+            icon: "🦴",
+            title: ["Skeleton Builder","Constructeur de squelette","Skeletbouer","Constructor de esqueletos"],
+            description: ["Match bones with their roles.","Associe les os à leurs rôles.","Pas bene by hul rolle.","Relaciona los huesos con sus funciones."],
+            pairs: [
+                [["Skull","Crâne","Skedel","Cráneo"],["Protects the brain","Protège le cerveau","Beskerm die brein","Protege el cerebro"]],
+                [["Ribs","Côtes","Ribbes","Costillas"],["Protect chest organs","Protègent les organes du thorax","Beskerm borskasorgane","Protegen órganos del pecho"]],
+                [["Femur","Fémur","Dybeen","Fémur"],["Thigh bone","Os de la cuisse","Been van die dy","Hueso del muslo"]],
+                [["Spine","Colonne vertébrale","Ruggraat","Columna vertebral"],["Protects the spinal cord","Protège la moelle épinière","Beskerm die rugmurg","Protege la médula espinal"]],
+                [["Joints","Articulations","Gewrigte","Articulaciones"],["Where bones meet","Jonctions entre les os","Waar bene bymekaarkom","Donde se unen los huesos"]]
+            ]
+        },
+
+        {
+            id: "heart",
+            image: "heart.webp",
+            icon: "❤️",
+            title: ["Heart Mission","Mission cœur","Hartmissie","Misión corazón"],
+            description: ["Discover the world of circulation.","Découvre la circulation sanguine.","Ontdek bloedsomloop.","Descubre la circulación sanguínea."],
+            pairs: [
+                [["Heart","Cœur","Hart","Corazón"],["Muscular pump","Pompe musculaire","Spierpomp","Bomba muscular"]],
+                [["Arteries","Artères","Slagare","Arterias"],["Carry blood away from the heart","Transportent le sang hors du cœur","Vervoer bloed weg van die hart","Llevan sangre desde el corazón"]],
+                [["Veins","Veines","Are","Venas"],["Return blood to the heart","Ramènent le sang au cœur","Bring bloed terug na die hart","Devuelven sangre al corazón"]],
+                [["Four","Quatre","Vier","Cuatro"],["Number of heart chambers","Nombre de cavités du cœur","Aantal hartkamers","Número de cavidades cardíacas"]],
+                [["Pulse","Pouls","Polsslag","Pulso"],["Rhythmic arterial beat","Battement rythmique artériel","Ritmiese slagaarpols","Latido arterial rítmico"]]
+            ]
+        },
+
+        {
+            id: "lungs",
+            image: "lungs.webp",
+            icon: "🫁",
+            title: ["Oxygen Adventure","Aventure oxygène","Suurstofavontuur","Aventura oxígeno"],
+            description: ["Explore breathing and gas exchange.","Explore la respiration.","Verken asemhaling.","Explora la respiración."],
+            pairs: [
+                [["Oxygen","Oxygène","Suurstof","Oxígeno"],["Gas entering the blood from the lungs","Gaz entrant dans le sang depuis les poumons","Gas wat uit die longe na die bloed gaan","Gas que entra en la sangre desde los pulmones"]],
+                [["Carbon dioxide","Dioxyde de carbone","Koolstofdioksied","Dióxido de carbono"],["Gas removed from the blood by lungs","Gaz éliminé du sang par les poumons","Gas wat longe uit bloed verwyder","Gas eliminado de la sangre por los pulmones"]],
+                [["Diaphragm","Diaphragme","Diafragma","Diafragma"],["Breathing muscle","Muscle respiratoire","Asemhalingspier","Músculo respiratorio"]],
+                [["Trachea","Trachée","Lugpyp","Tráquea"],["Main airway","Voie respiratoire principale","Hooflugweg","Vía respiratoria principal"]],
+                [["Alveoli","Alvéoles","Longblasies","Alvéolos"],["Tiny air sacs","Petits sacs d'air","Klein lugsakkies","Pequeños sacos de aire"]]
+            ]
+        },
+
+        {
+            id: "brain",
+            image: "brain.webp",
+            icon: "🧠",
+            title: ["Memory Challenge","Défi mémoire","Geheue-uitdaging","Desafío de memoria"],
+            description: ["Train your memory with brain science.","Entraîne ta mémoire.","Oefen jou geheue.","Entrena tu memoria."],
+            pairs: [
+                [["Brain","Cerveau","Brein","Cerebro"],["Control centre","Centre de commande","Beheersentrum","Centro de control"]],
+                [["Neurons","Neurones","Neurone","Neuronas"],["Nerve cells","Cellules nerveuses","Senuweeselle","Células nerviosas"]],
+                [["Memory","Mémoire","Geheue","Memoria"],["Remembering information","Conservation des informations","Onthou van inligting","Recordar información"]],
+                [["Sleep","Sommeil","Slaap","Sueño"],["Supports brain recovery","Favorise la récupération du cerveau","Ondersteun breinherstel","Favorece la recuperación cerebral"]],
+                [["Skull","Crâne","Skedel","Cráneo"],["Bony protection","Protection osseuse","Beenbeskerming","Protección ósea"]]
+            ]
+        },
+
+        {
+            id: "digestion",
+            image: "digestion.webp",
+            icon: "🍎",
+            title: ["Food Journey","Voyage des aliments","Kosreis","Viaje de los alimentos"],
+            description: ["Follow food through the digestive system.","Suis le parcours des aliments.","Volg kos deur die spysverteringstelsel.","Sigue el recorrido de los alimentos."],
+            pairs: [
+                [["Mouth","Bouche","Mond","Boca"],["Digestion begins","La digestion commence","Vertering begin","Comienza la digestión"]],
+                [["Oesophagus","Œsophage","Slukderm","Esófago"],["Carries food to the stomach","Transporte les aliments vers l'estomac","Vervoer kos na die maag","Lleva alimentos al estómago"]],
+                [["Stomach","Estomac","Maag","Estómago"],["Mixes food with digestive juices","Mélange les aliments aux sucs digestifs","Meng kos met verteringsappe","Mezcla alimentos con jugos digestivos"]],
+                [["Small intestine","Intestin grêle","Dunderm","Intestino delgado"],["Absorbs most nutrients","Absorbe la plupart des nutriments","Absorbeer die meeste voedingstowwe","Absorbe la mayoría de los nutrientes"]],
+                [["Large intestine","Gros intestin","Dikderm","Intestino grueso"],["Absorbs remaining water","Absorbe l'eau restante","Absorbeer oorblywende water","Absorbe el agua restante"]]
+            ]
+        },
+
+        {
+            id: "muscles",
+            image: "muscles.webp",
+            icon: "💪",
+            title: ["Muscle Master","Maître des muscles","Spiermeester","Maestro muscular"],
+            description: ["Discover how muscles help you move.","Découvre le mouvement musculaire.","Ontdek hoe spiere jou laat beweeg.","Descubre cómo los músculos permiten moverte."],
+            pairs: [
+                [["Biceps","Biceps","Biseps","Bíceps"],["Helps bend the elbow","Aide à plier le coude","Help om die elmboog te buig","Ayuda a flexionar el codo"]],
+                [["Triceps","Triceps","Triseps","Tríceps"],["Helps straighten the elbow","Aide à tendre le coude","Help om die elmboog reguit te maak","Ayuda a extender el codo"]],
+                [["Cardiac muscle","Muscle cardiaque","Hartspier","Músculo cardíaco"],["Found in the heart","Présent dans le cœur","Kom in die hart voor","Presente en el corazón"]],
+                [["Contraction","Contraction","Sametrekking","Contracción"],["Muscle develops tension","Le muscle développe une tension","Spier ontwikkel spanning","El músculo desarrolla tensión"]],
+                [["Relaxation","Relâchement","Ontspanning","Relajación"],["Muscle tension decreases","La tension musculaire diminue","Spierspanning neem af","Disminuye la tensión muscular"]]
+            ]
+        },
+
+        {
+            id: "blood",
+            image: "blood.webp",
+            icon: "🩸",
+            title: ["Blood Cell Adventure","Aventure des cellules sanguines","Bloedselavontuur","Aventura de células sanguíneas"],
+            description: ["Explore the components of blood.","Explore les composants du sang.","Verken die dele van bloed.","Explora los componentes de la sangre."],
+            pairs: [
+                [["Red cells","Globules rouges","Rooibloedselle","Glóbulos rojos"],["Carry oxygen","Transportent l'oxygène","Vervoer suurstof","Transportan oxígeno"]],
+                [["White cells","Globules blancs","Witbloedselle","Glóbulos blancos"],["Help fight infections","Aident à combattre les infections","Help infeksies beveg","Ayudan a combatir infecciones"]],
+                [["Platelets","Plaquettes","Bloedplaatjies","Plaquetas"],["Help blood clot","Aident à la coagulation","Help bloed stol","Ayudan a coagular"]],
+                [["Plasma","Plasma","Plasma","Plasma"],["Liquid part of blood","Partie liquide du sang","Vloeibare deel van bloed","Parte líquida de la sangre"]],
+                [["Haemoglobin","Hémoglobine","Hemoglobien","Hemoglobina"],["Oxygen-carrying protein","Protéine transportant l'oxygène","Proteïen wat suurstof vervoer","Proteína que transporta oxígeno"]]
+            ]
+        },
+
+        {
+            id: "germs",
+            image: "germs.webp",
+            icon: "🛡️",
+            title: ["Germ Fighter","Combattant des microbes","Kiemvegter","Defensor contra gérmenes"],
+            description: ["Learn about germs and healthy habits.","Découvre les microbes et l'hygiène.","Leer oor kieme en gesonde gewoontes.","Aprende sobre gérmenes y hábitos saludables."],
+            pairs: [
+                [["Soap","Savon","Seep","Jabón"],["Helps remove germs from hands","Aide à éliminer les microbes des mains","Help kieme van hande verwyder","Ayuda a eliminar gérmenes de las manos"]],
+                [["Microscope","Microscope","Mikroskoop","Microscopio"],["Magnifies tiny objects","Agrandit les objets minuscules","Vergroot klein voorwerpe","Amplía objetos diminutos"]],
+                [["Pathogens","Agents pathogènes","Patogene","Patógenos"],["Can cause disease","Peuvent provoquer des maladies","Kan siektes veroorsaak","Pueden causar enfermedades"]],
+                [["Helpful bacteria","Bactéries utiles","Nuttige bakterieë","Bacterias beneficiosas"],["Can support body functions","Peuvent soutenir les fonctions du corps","Kan liggaamsfunksies ondersteun","Pueden favorecer funciones corporales"]],
+                [["Hygiene","Hygiène","Higiëne","Higiene"],["Healthy cleanliness habits","Habitudes de propreté","Gesonde skoonheidsgewoontes","Hábitos saludables de limpieza"]]
+            ]
+        },
+
+        {
+            id: "first-aid",
+            image: "first-aid.webp",
+            icon: "🚑",
+            title: ["Rescue Mission","Mission secours","Reddingsmissie","Misión rescate"],
+            description: ["Practise recognising safe choices.","Apprends à reconnaître les choix sûrs.","Oefen veilige keuses.","Practica decisiones seguras."],
+            pairs: [
+                [["Injured friend","Ami blessé","Beseerde vriend","Amigo herido"],["Alert a trusted adult","Prévenir un adulte de confiance","Waarsku 'n betroubare volwassene","Avisar a un adulto de confianza"]],
+                [["Serious emergency","Urgence grave","Ernstige noodgeval","Emergencia grave"],["Contact emergency services","Contacter les secours","Kontak nooddienste","Contactar con emergencias"]],
+                [["Unsafe location","Lieu dangereux","Onveilige plek","Lugar peligroso"],["Stay away from danger","Rester loin du danger","Bly weg van gevaar","Alejarse del peligro"]],
+                [["Unknown medicine","Médicament inconnu","Onbekende medisyne","Medicamento desconocido"],["Do not take or give it","Ne pas le prendre ni le donner","Moet dit nie neem of gee nie","No tomarlo ni administrarlo"]],
+                [["Medical procedure","Geste médical","Mediese prosedure","Procedimiento médico"],["Leave it to trained professionals","Laisser agir les professionnels formés","Laat dit aan opgeleide professionele persone oor","Dejarlo a profesionales capacitados"]]
+            ]
+        },
+
+        {
+            id: "instruments",
+            image: "instruments.webp",
+            icon: "🩺",
+            title: ["Doctor's Toolbox","La boîte du médecin","Dokter se gereedskap","Herramientas del médico"],
+            description: ["Identify common medical instruments.","Identifie les instruments médicaux.","Identifiseer mediese instrumente.","Identifica instrumentos médicos."],
+            pairs: [
+                [["Stethoscope","Stéthoscope","Stetoskoop","Estetoscopio"],["Listens to body sounds","Écoute les sons du corps","Luister na liggaamsgeluide","Escucha sonidos corporales"]],
+                [["Thermometer","Thermomètre","Termometer","Termómetro"],["Measures temperature","Mesure la température","Meet temperatuur","Mide la temperatura"]],
+                [["Microscope","Microscope","Mikroskoop","Microscopio"],["Magnifies small objects","Agrandit les petits objets","Vergroot klein voorwerpe","Amplía objetos pequeños"]],
+                [["Medical gloves","Gants médicaux","Mediese handskoene","Guantes médicos"],["Provide a protective barrier","Fournissent une barrière protectrice","Bied 'n beskermende versperring","Proporcionan una barrera protectora"]],
+                [["Blood pressure monitor","Tensiomètre","Bloeddrukmeter","Tensiómetro"],["Measures blood pressure","Mesure la pression artérielle","Meet bloeddruk","Mide la presión arterial"]]
+            ]
+        },
+
+        {
+            id: "surgery",
+            image: "junior-surgeon.webp",
+            icon: "🏥",
+            title: ["Junior Surgeon Simulator","Simulateur chirurgien junior","Junior chirurg-simulator","Simulador de cirujano junior"],
+            description: ["Explore fictional hospital teamwork and safety.","Explore le travail d'équipe hospitalier.","Verken hospitaalspanwerk en veiligheid.","Explora el trabajo en equipo hospitalario."],
+            pairs: [
+                [["Surgeon","Chirurgien","Chirurg","Cirujano"],["Specially trained doctor","Médecin spécialement formé","Spesiaal opgeleide dokter","Médico especialmente capacitado"]],
+                [["Teamwork","Travail d'équipe","Spanwerk","Trabajo en equipo"],["Working together","Travailler ensemble","Werk saam","Trabajar juntos"]],
+                [["Communication","Communication","Kommunikasie","Comunicación"],["Sharing important information","Partager les informations importantes","Deel belangrike inligting","Compartir información importante"]],
+                [["Patient safety","Sécurité des patients","Pasiëntveiligheid","Seguridad del paciente"],["Preventing avoidable harm","Prévenir les dommages évitables","Voorkom vermybare skade","Prevenir daños evitables"]],
+                [["Training","Formation","Opleiding","Formación"],["Required professional education","Éducation professionnelle nécessaire","Vereiste professionele onderrig","Educación profesional necesaria"]]
+            ]
+        }
+
+    ];
+
+    /* =====================================
+       GAME STATE
+       ===================================== */
+
+    const languages = ["en","fr","af","es"];
+
+    const dialog = $("gameDialog");
+
+    let activeGame = null;
+
+    let tiles = [];
+
+    let selectedTile = null;
+
+    let matchedPairs = new Set();
+
+    let attempts = 0;
+
+    let finalResult = null;
+
+    let feedbackKey = "";
+
+    function language() {
+
+        return L.getLanguage();
+
+    }
+
+    function t(key) {
+
+        return ui[language()]?.[key] || ui.en[key] || key;
+
+    }
+
+    function localized(values) {
+
+        return values[languages.indexOf(language())] || values[0];
+
+    }
+
+    function shuffle(items) {
+
+        const result = [...items];
+
+        for (let i = result.length - 1; i > 0; i--) {
+
+            const j = Math.floor(Math.random() * (i + 1));
+
+            [result[i],result[j]] = [result[j],result[i]];
+
+        }
+
+        return result;
+
+    }
+
+    /* =====================================
+       GAMING DASHBOARD
+       ===================================== */
+
+    function updateDashboard() {
+
+        const progress = P.getProgress();
+
+        $("unlockedCount").textContent =
+            `${progress.unlockedGames.length}/12`;
+
+        $("completedGameCount").textContent =
+            `${progress.completedGames.length}/12`;
+
+    }
+
+    /* =====================================
+       GAME CARDS
+       ===================================== */
+
+    function renderGames() {
+
+        const grid = $("gamesGrid");
+
+        grid.replaceChildren();
+
+        const progress = P.getProgress();
+
+        games.forEach((game,index) => {
+
+            const unlocked = P.isGameUnlocked(game.id);
+
+            const completed =
+                progress.completedGames.includes(game.id);
+
+            const card = document.createElement("article");
+
+            card.className =
+                `game-card ${unlocked ? "is-unlocked" : "is-locked"}`;
+
+            card.innerHTML = `
+                <div class="game-image">
+
+                    <img src="images/${game.image}" alt="" loading="lazy">
+
+                    <span class="game-label"></span>
+
+                </div>
+
+                <div class="game-content">
+
+                    <span class="eyebrow">
+                        ${game.icon} ${String(index + 1).padStart(2,"0")}
+                    </span>
+
+                    <h3></h3>
+
+                    <p></p>
+
+                    <div class="game-reward"></div>
+
+                    <button type="button" class="btn btn-primary"></button>
+
+                </div>
+            `;
+
+            card.querySelector("h3").textContent =
+                localized(game.title);
+
+            card.querySelector("p").textContent =
+                localized(game.description);
+
+            card.querySelector(".game-label").textContent =
+
+                completed
+
+                    ? `✓ ${t("gameCompleted")}`
+
+                    : unlocked
+
+                        ? `🔓 ${t("gameReady")}`
+
+                        : `🔒 ${t("gameLocked")}`;
+
+            card.querySelector(".game-reward").textContent =
+                `${t("reward")}: ${P.rewards.game} XP`;
+
+            const button = card.querySelector("button");
+
+            button.textContent =
+
+                !unlocked
+
+                    ? t("unlockGame")
+
+                    : completed
+
+                        ? t("replayGame")
+
+                        : t("startGame");
+
+            button.addEventListener("click", () => {
+
+                if (!P.isGameUnlocked(game.id)) {
+
+                    window.location.href =
+                        `quiz.html?lesson=${encodeURIComponent(game.id)}`;
+
+                    return;
+
+                }
+
+                startGame(game);
+
+            });
+
+            grid.appendChild(card);
+
+        });
+
+        updateDashboard();
+
+    }
+
+    /* =====================================
+       START MEDICAL GAME
+       ===================================== */
+
+    function startGame(game) {
+
+        if (!P.isGameUnlocked(game.id)) return;
+
+        activeGame = game;
+
+        selectedTile = null;
+
+        matchedPairs = new Set();
+
+        attempts = 0;
+
+        finalResult = null;
+
+        feedbackKey = "";
+
+        tiles = shuffle(
+
+            game.pairs.flatMap((pair,index) => [
+
+                {
+                    id: `${index}-term`,
+                    pair: index,
+                    side: 0
+                },
+
+                {
+                    id: `${index}-definition`,
+                    pair: index,
+                    side: 1
+                }
+
+            ])
+
+        );
+
+        $("gamePlayPanel").hidden = false;
+
+        $("gameResultPanel").hidden = true;
+
+        $("activeGameImage").src =
+            `images/${game.image}`;
+
+        renderBoard();
+
+        if (!dialog.open) {
+
+            dialog.showModal();
+
+        }
+
+    }
+
+    /* =====================================
+       RENDER INTERACTIVE BOARD
+       ===================================== */
+
+    function renderBoard() {
+
+        if (!activeGame) return;
+
+        $("activeGameTitle").textContent =
+            localized(activeGame.title);
+
+        $("activeInstructions").textContent =
+            t("matchInstructions");
+
+        $("matchedCount").textContent =
+            `${t("matched")}: ${matchedPairs.size}/${activeGame.pairs.length}`;
+
+        $("moveCount").textContent =
+            `${t("moves")}: ${attempts}`;
+
+        $("gameFill").style.width =
+            `${matchedPairs.size / activeGame.pairs.length * 100}%`;
+
+        $("gameFeedback").textContent =
+            feedbackKey ? t(feedbackKey) : "";
+
+        const board = $("gameBoard");
+
+        const focusedId = document.activeElement?.dataset?.tile;
+
+        board.replaceChildren();
+
+        tiles.forEach(tile => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "game-tile";
+
+            button.dataset.tile = tile.id;
+
+            const matched = matchedPairs.has(tile.pair);
+
+            const selected = selectedTile?.id === tile.id;
+
+            button.textContent = localized(
+
+                activeGame.pairs[tile.pair][tile.side]
+
+            );
+
+            button.classList.toggle("matched",matched);
+
+            button.classList.toggle("selected",selected);
+
+            button.setAttribute("aria-pressed",String(selected));
+
+            button.disabled = matched || Boolean(finalResult);
+
+            if (matched) {
+
+                button.textContent =
+                    `✓ ${button.textContent}`;
+
+            }
+
+            button.addEventListener("click", () => {
+
+                selectTile(tile);
+
+            });
+
+            board.appendChild(button);
+
+        });
+
+        if (focusedId) {
+
+            const focused = [...board.querySelectorAll("button")]
+                .find(button => button.dataset.tile === focusedId);
+
+            if (focused && !focused.disabled) {
+
+                focused.focus();
+
+            } else {
+
+                board.querySelector("button:not(:disabled)")?.focus();
+
+            }
+
+        }
+
+    }
+
+    /* =====================================
+       MATCHING GAME LOGIC
+       ===================================== */
+
+    function selectTile(tile) {
+
+        if (finalResult) return;
+
+        if (matchedPairs.has(tile.pair)) return;
+
+        if (selectedTile?.id === tile.id) {
+
+            selectedTile = null;
+
+            feedbackKey = "";
+
+            renderBoard();
+
+            return;
+
+        }
+
+        if (!selectedTile) {
+
+            selectedTile = tile;
+
+            feedbackKey = "selectOther";
+
+            renderBoard();
+
+            return;
+
+        }
+
+        if (selectedTile.side === tile.side) {
+
+            selectedTile = tile;
+
+            feedbackKey = "selectOther";
+
+            renderBoard();
+
+            return;
+
+        }
+
+        attempts++;
+
+        if (selectedTile.pair === tile.pair) {
+
+            matchedPairs.add(tile.pair);
+
+            feedbackKey = "matchSuccess";
+
+        } else {
+
+            feedbackKey = "matchError";
+
+        }
+
+        selectedTile = null;
+
+        renderBoard();
+
+        if (matchedPairs.size === activeGame.pairs.length) {
+
+            completeAdventure();
+
+        }
+
+    }
+
+    /* =====================================
+       COMPLETE GAME AND AWARD XP
+       ===================================== */
+
+    function completeAdventure() {
+
+        if (finalResult) return;
+
+        if (!P.isGameUnlocked(activeGame.id)) {
+
+            $("gameFeedback").textContent = t("saveError");
+
+            return;
+
+        }
+
+        const result = P.completeGame(activeGame.id);
+
+        if (!result.success) {
+
+            $("gameFeedback").textContent = t("saveError");
+
+            return;
+
+        }
+
+        finalResult = result;
+
+        $("gamePlayPanel").hidden = true;
+
+        $("gameResultPanel").hidden = false;
+
+        renderResults();
+
+        renderGames();
+
+        $("replayGame").focus();
+
+    }
+
+    function renderResults() {
+
+        if (!finalResult) return;
+
+        $("activeGameTitle").textContent =
+            localized(activeGame.title);
+
+        $("gameResultTitle").textContent =
+            t("gameVictory");
+
+        $("gameResultMessage").textContent =
+
+            finalResult.alreadyCompleted
+
+                ? t("replayMessage")
+
+                : t("victoryMessage");
+
+        $("gameEarnedXP").textContent =
+            `+${finalResult.earnedXP} XP`;
+
+        $("finalMoves").textContent =
+            `${t("moves")}: ${attempts}`;
+
+        if (!P.getProgress().storageAvailable) {
+
+            $("gameResultMessage").textContent +=
+                ` ${t("saveError")}`;
+
+        }
+
+    }
+
+    /* =====================================
+       GAME CONTROLS
+       ===================================== */
+
+    $("replayGame").addEventListener("click", () => {
+
+        if (activeGame) {
+
+            startGame(activeGame);
+
+        }
+
+    });
+
+    $("finishGame").addEventListener("click", () => {
+
+        dialog.close();
+
+    });
+
+    function requestClose() {
+
+        if (activeGame && !finalResult) {
+
+            if (!window.confirm(t("abandon"))) return;
+
+        }
+
+        dialog.close();
+
+    }
+
+    $("closeGame").addEventListener("click",requestClose);
+
+    dialog.addEventListener("cancel",event => {
+
+        event.preventDefault();
+
+        requestClose();
+
+    });
+
+    /* =====================================
+       LANGUAGE INTEGRATION
+       ===================================== */
+
+    function refreshLanguage() {
+
+        document.title =
+            `${t("pageName")} | Dr. Godwill`;
+
+        $("closeGame").setAttribute("aria-label",t("close"));
+
+        renderGames();
+
+        if (dialog.open) {
+
+            if (finalResult) {
+
+                renderResults();
+
+            } else {
+
+                renderBoard();
+
+            }
+
+        }
+
+    }
+
+    L.addTranslations(ui);
+
+    document.addEventListener(
+
+        "academyLanguageChanged",
+
+        refreshLanguage
+
+    );
+
+    document.addEventListener(
+
+        "academyProgressChanged",
+
+        renderGames
+
+    );
+
+    refreshLanguage();
+
+    /* =====================================
+       DIRECT GAME LINKS FROM QUIZ CENTRE
+       ===================================== */
+
+    const requestedLesson = new URLSearchParams(
+
+        window.location.search
+
+    ).get("lesson");
+
+    const requestedGame = games.find(
+
+        game => game.id === requestedLesson
+
+    );
+
+    if (requestedGame) {
+
+        if (P.isGameUnlocked(requestedGame.id)) {
+
+            startGame(requestedGame);
+
+        } else {
+
+            $("gamingCentre").scrollIntoView();
+
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
