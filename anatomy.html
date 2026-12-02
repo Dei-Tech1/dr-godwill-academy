@@ -1,1 +1,1371 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore the human body at Dr. Godwill's interactive Anatomy Laboratory.">
+
+    <title>Anatomy Laboratory | Dr. Godwill</title>
+
+    <link rel="icon" href="images/logo.png">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ANATOMY HERO */
+
+        .anatomy-hero {
+            min-height: 460px;
+            display: flex;
+            align-items: center;
+            padding: 80px 7%;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(3,13,28,.97),
+                    rgba(3,13,28,.25)
+                ),
+                url("images/anatomy.webp") center/cover;
+        }
+
+        .anatomy-hero-content {
+            max-width: 650px;
+        }
+
+        .anatomy-hero h1 {
+            font-size: clamp(42px,6vw,76px);
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .anatomy-hero h1 .accent {
+            color: #00d9ff;
+        }
+
+        .anatomy-hero p {
+            color: #afc3da;
+            max-width: 550px;
+            margin-bottom: 28px;
+        }
+
+        /* LABORATORY */
+
+        .laboratory {
+            width: 88%;
+            max-width: 1400px;
+            margin: 70px auto;
+        }
+
+        .lab-layout {
+            display: grid;
+            grid-template-columns: 260px minmax(0,1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .organ-navigation {
+            padding: 20px;
+            background: #0b2340;
+            border: 1px solid rgba(0,217,255,.15);
+            border-radius: 18px;
+        }
+
+        .organ-navigation h3 {
+            color: #00d9ff;
+            font-size: 13px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .organ-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .organ-button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            text-align: left;
+            background: rgba(255,255,255,.03);
+            color: #afc3da;
+            border: 1px solid rgba(255,255,255,.08);
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 14px;
+            transition: .25s ease;
+        }
+
+        .organ-button:hover,
+        .organ-button.active {
+            color: #00d9ff;
+            border-color: #00d9ff;
+            background: rgba(0,217,255,.08);
+        }
+
+        .organ-button img {
+            width: 42px;
+            height: 42px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* ORGAN DISPLAY */
+
+        .organ-display {
+            overflow: hidden;
+            background: #0b2340;
+            border: 1px solid rgba(0,217,255,.15);
+            border-radius: 20px;
+        }
+
+        .organ-visual {
+            position: relative;
+            min-height: 340px;
+            background: #030d1c;
+            overflow: hidden;
+        }
+
+        .organ-visual img {
+            width: 100%;
+            height: 420px;
+            object-fit: contain;
+            display: block;
+            transition: transform .4s ease;
+        }
+
+        .organ-visual img.zoomed {
+            transform: scale(1.35);
+        }
+
+        .lab-indicator {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            padding: 8px 14px;
+            background: rgba(3,13,28,.85);
+            border: 1px solid #00d9ff;
+            color: #00d9ff;
+            font-size: 11px;
+            letter-spacing: 2px;
+            border-radius: 6px;
+        }
+
+        .zoom-button {
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            width: 45px;
+            height: 45px;
+            border: 1px solid #00d9ff;
+            background: #06172e;
+            color: #00d9ff;
+            border-radius: 10px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        .organ-information {
+            padding: 35px;
+        }
+
+        .organ-information h2 {
+            font-size: clamp(30px,4vw,46px);
+            color: #00d9ff;
+            margin-bottom: 15px;
+        }
+
+        .organ-description {
+            color: #afc3da;
+            margin-bottom: 25px;
+        }
+
+        .organ-facts {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .organ-fact {
+            padding: 20px;
+            background: rgba(0,217,255,.035);
+            border: 1px solid rgba(0,217,255,.13);
+            border-radius: 12px;
+        }
+
+        .organ-fact h4 {
+            color: #50e3b3;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .organ-fact p {
+            font-size: 14px;
+            color: #afc3da;
+        }
+
+        .discovery-box {
+            padding: 22px;
+            border-left: 3px solid #f5c76b;
+            background: rgba(245,199,107,.06);
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .discovery-box h3 {
+            color: #f5c76b;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .discovery-box p {
+            color: #afc3da;
+        }
+
+        .organ-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* DISCOVERY TRACKER */
+
+        .discovery-tracker {
+            margin-top: 30px;
+            padding: 25px;
+            background: #0b2340;
+            border: 1px solid rgba(0,217,255,.15);
+            border-radius: 15px;
+        }
+
+        .tracker-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .tracker-heading strong {
+            color: #50e3b3;
+        }
+
+        .tracker-track {
+            height: 8px;
+            border-radius: 20px;
+            background: rgba(255,255,255,.08);
+            overflow: hidden;
+        }
+
+        .tracker-fill {
+            width: 0;
+            height: 100%;
+            background: linear-gradient(
+                90deg,#00d9ff,#50e3b3
+            );
+            transition: width .4s ease;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width:900px) {
+
+            .lab-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .organ-buttons {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+        }
+
+        @media(max-width:600px) {
+
+            .anatomy-hero {
+                min-height: 400px;
+                text-align: center;
+                background-position: 65% center;
+            }
+
+            .laboratory {
+                width: 92%;
+                margin: 45px auto;
+            }
+
+            .organ-navigation {
+                padding: 12px;
+            }
+
+            .organ-button {
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .organ-button img {
+                width: 32px;
+                height: 32px;
+            }
+
+            .organ-visual {
+                min-height: 260px;
+            }
+
+            .organ-visual img {
+                height: 300px;
+            }
+
+            .organ-information {
+                padding: 22px;
+            }
+
+            .organ-facts {
+                grid-template-columns: 1fr;
+            }
+
+            .organ-actions .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .organ-visual img,
+            .tracker-fill,
+            .organ-button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <a href="index.html" class="brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <div class="brand-text">
+
+                <strong>DR. GODWILL</strong>
+
+                <span data-i18n="brandSubtitle">
+                    Future Surgeon Academy
+                </span>
+
+            </div>
+
+        </a>
+
+        <nav class="navigation" id="navigation">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="anatomy.html" class="active" data-i18n="navAnatomy">Anatomy Lab</a>
+
+            <a href="surgeon.html" data-i18n="navSurgeon">Junior Surgeon</a>
+
+            <a href="quiz.html" data-i18n="navQuiz">Quizzes</a>
+
+            <a href="games.html" data-i18n="navGames">Games</a>
+
+            <a href="achievements.html" data-i18n="navAchievements">Achievements</a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <div class="language-switch" aria-label="Choose language">
+
+                <button type="button" class="language-btn active" data-lang="en" aria-label="English" aria-pressed="true">
+                    <img src="https://flagcdn.com/w80/gb.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="fr" aria-label="Français" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/fr.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="af" aria-label="Afrikaans" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/za.png" alt="">
+                </button>
+
+                <button type="button" class="language-btn" data-lang="es" aria-label="Español" aria-pressed="false">
+                    <img src="https://flagcdn.com/w80/es.png" alt="">
+                </button>
+
+            </div>
+
+            <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="anatomy-hero">
+
+            <div class="anatomy-hero-content">
+
+                <span class="eyebrow" data-i18n="labEyebrow">
+                    DISCOVER THE SCIENCE OF LIFE
+                </span>
+
+                <h1>
+
+                    <span data-i18n="labTitle">Anatomy</span>
+
+                    <span class="accent" data-i18n="labTitleAccent">
+                        Laboratory
+                    </span>
+
+                </h1>
+
+                <p data-i18n="labIntro">
+                    Step inside your virtual anatomy laboratory and discover the incredible systems that make the human body work.
+                </p>
+
+                <a href="#laboratory" class="btn btn-primary" data-i18n="enterLab">
+                    Enter the Laboratory
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- INTERACTIVE LABORATORY -->
+
+        <section class="laboratory" id="laboratory">
+
+            <div class="section-heading">
+
+                <span class="eyebrow" data-i18n="interactiveDiscovery">
+                    INTERACTIVE DISCOVERY
+                </span>
+
+                <h2>
+
+                    <span data-i18n="exploreThe">Explore the</span>
+
+                    <span class="accent" data-i18n="humanBodyTitle">
+                        Human Body
+                    </span>
+
+                </h2>
+
+                <p data-i18n="selectInstructions">
+                    Select a body system to discover how it works.
+                </p>
+
+            </div>
+
+            <div class="lab-layout">
+
+                <aside class="organ-navigation">
+
+                    <h3 data-i18n="bodySystems">
+                        BODY SYSTEMS
+                    </h3>
+
+                    <div class="organ-buttons" id="organButtons"></div>
+
+                </aside>
+
+                <article class="organ-display">
+
+                    <div class="organ-visual">
+
+                        <img id="organImage" src="images/human-body.webp" alt="">
+
+                        <span class="lab-indicator" data-i18n="labMode">
+                            ANATOMY MODE
+                        </span>
+
+                        <button type="button" class="zoom-button" id="zoomButton" aria-label="Zoom image" aria-pressed="false">
+                            +
+                        </button>
+
+                    </div>
+
+                    <div class="organ-information" aria-live="polite">
+
+                        <h2 id="organTitle"></h2>
+
+                        <p class="organ-description" id="organDescription"></p>
+
+                        <div class="organ-facts">
+
+                            <div class="organ-fact">
+
+                                <h4 data-i18n="mainFunction">
+                                    MAIN FUNCTION
+                                </h4>
+
+                                <p id="organFunction"></p>
+
+                            </div>
+
+                            <div class="organ-fact">
+
+                                <h4 data-i18n="bodyLocation">
+                                    LOCATION
+                                </h4>
+
+                                <p id="organLocation"></p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="discovery-box">
+
+                            <h3 data-i18n="didYouKnow">
+                                Did You Know?
+                            </h3>
+
+                            <p id="organDiscovery"></p>
+
+                        </div>
+
+                        <div class="organ-actions">
+
+                            <a href="academy.html" class="btn btn-primary" data-i18n="studyLesson">
+                                Study Medical Lessons
+                            </a>
+
+                            <a href="quiz.html" class="btn btn-secondary" id="organQuiz" data-i18n="takeChallenge">
+                                Take the Challenge
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- DISCOVERY PROGRESS -->
+
+            <div class="discovery-tracker">
+
+                <div class="tracker-heading">
+
+                    <h3 data-i18n="systemsExplored">
+                        Body Systems Explored
+                    </h3>
+
+                    <strong id="discoveryCount">0/8</strong>
+
+                </div>
+
+                <div class="tracker-track"
+                     id="trackerTrack"
+                     role="progressbar"
+                     aria-label="Body systems explored"
+                     aria-valuemin="0"
+                     aria-valuemax="8"
+                     aria-valuenow="0">
+
+                    <div class="tracker-fill" id="trackerFill"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <img src="images/logo.png" alt="Dr. Godwill Academy">
+
+            <h3>DR. GODWILL</h3>
+
+            <p data-i18n="brandSubtitle">
+                Future Surgeon Academy
+            </p>
+
+        </div>
+
+        <div class="footer-motto">
+
+            <span data-i18n="mottoLearn">Learn.</span>
+            <span data-i18n="mottoCare">Care.</span>
+            <span data-i18n="mottoHeal">Heal.</span>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html" data-i18n="navHome">Home</a>
+
+            <a href="academy.html" data-i18n="navAcademy">Academy</a>
+
+            <a href="parent.html" data-i18n="parentDashboard">Parent Dashboard</a>
+
+        </div>
+
+        <p class="education-notice" data-i18n="educationNotice">
+            Educational simulations only. Not medical training or advice.
+        </p>
+
+        <div class="footer-bottom">
+
+            <p>© 2026 DR. GODWILL ACADEMY</p>
+
+            <p>
+                <span data-i18n="poweredBy">Powered by</span>
+                <strong>GODZYA GROUP</strong>
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- SHARED SYSTEMS -->
+
+    <script src="progress.js" defer></script>
+    <script src="language.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <!-- ANATOMY LAB ENGINE -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            "use strict";
+
+            const interfaceText = {
+
+                en: {
+                    labEyebrow: "DISCOVER THE SCIENCE OF LIFE",
+                    labTitle: "Anatomy",
+                    labTitleAccent: "Laboratory",
+                    labIntro: "Step inside your virtual anatomy laboratory and discover the incredible systems that make the human body work.",
+                    enterLab: "Enter the Laboratory",
+                    interactiveDiscovery: "INTERACTIVE DISCOVERY",
+                    exploreThe: "Explore the",
+                    humanBodyTitle: "Human Body",
+                    selectInstructions: "Select a body system to discover how it works.",
+                    bodySystems: "BODY SYSTEMS",
+                    labMode: "ANATOMY MODE",
+                    mainFunction: "MAIN FUNCTION",
+                    bodyLocation: "LOCATION",
+                    didYouKnow: "Did You Know?",
+                    studyLesson: "Study Medical Lessons",
+                    systemsExplored: "Body Systems Explored",
+                    zoomIn: "Zoom image",
+                    zoomOut: "Reset zoom",
+                    pageName: "Anatomy Laboratory"
+                },
+
+                fr: {
+                    labEyebrow: "DÉCOUVRE LA SCIENCE DE LA VIE",
+                    labTitle: "Laboratoire",
+                    labTitleAccent: "d'anatomie",
+                    labIntro: "Entre dans ton laboratoire virtuel et découvre les systèmes extraordinaires du corps humain.",
+                    enterLab: "Entrer dans le laboratoire",
+                    interactiveDiscovery: "DÉCOUVERTE INTERACTIVE",
+                    exploreThe: "Explore le",
+                    humanBodyTitle: "Corps humain",
+                    selectInstructions: "Sélectionne un système du corps pour découvrir son fonctionnement.",
+                    bodySystems: "SYSTÈMES DU CORPS",
+                    labMode: "MODE ANATOMIE",
+                    mainFunction: "FONCTION PRINCIPALE",
+                    bodyLocation: "EMPLACEMENT",
+                    didYouKnow: "Le savais-tu ?",
+                    studyLesson: "Étudier les leçons médicales",
+                    systemsExplored: "Systèmes explorés",
+                    zoomIn: "Agrandir l'image",
+                    zoomOut: "Réinitialiser le zoom",
+                    pageName: "Laboratoire d'anatomie"
+                },
+
+                af: {
+                    labEyebrow: "ONTDEK DIE WETENSKAP VAN LEWE",
+                    labTitle: "Anatomie",
+                    labTitleAccent: "Laboratorium",
+                    labIntro: "Betree jou virtuele anatomielaboratorium en ontdek die wonderlike stelsels van die menslike liggaam.",
+                    enterLab: "Betree die laboratorium",
+                    interactiveDiscovery: "INTERAKTIEWE ONTDEKKING",
+                    exploreThe: "Verken die",
+                    humanBodyTitle: "Menslike liggaam",
+                    selectInstructions: "Kies 'n liggaamstelsel om te ontdek hoe dit werk.",
+                    bodySystems: "LIGGAAMSTELSELS",
+                    labMode: "ANATOMIEMODUS",
+                    mainFunction: "HOOFFUNKSIE",
+                    bodyLocation: "LIGGING",
+                    didYouKnow: "Het jy geweet?",
+                    studyLesson: "Bestudeer mediese lesse",
+                    systemsExplored: "Liggaamstelsels verken",
+                    zoomIn: "Vergroot die beeld",
+                    zoomOut: "Herstel vergroting",
+                    pageName: "Anatomielaboratorium"
+                },
+
+                es: {
+                    labEyebrow: "DESCUBRE LA CIENCIA DE LA VIDA",
+                    labTitle: "Laboratorio",
+                    labTitleAccent: "de anatomía",
+                    labIntro: "Entra en tu laboratorio virtual y descubre los increíbles sistemas del cuerpo humano.",
+                    enterLab: "Entrar en el laboratorio",
+                    interactiveDiscovery: "DESCUBRIMIENTO INTERACTIVO",
+                    exploreThe: "Explora el",
+                    humanBodyTitle: "Cuerpo humano",
+                    selectInstructions: "Selecciona un sistema corporal para descubrir cómo funciona.",
+                    bodySystems: "SISTEMAS CORPORALES",
+                    labMode: "MODO ANATOMÍA",
+                    mainFunction: "FUNCIÓN PRINCIPAL",
+                    bodyLocation: "UBICACIÓN",
+                    didYouKnow: "¿Sabías que...?",
+                    studyLesson: "Estudiar lecciones médicas",
+                    systemsExplored: "Sistemas explorados",
+                    zoomIn: "Ampliar imagen",
+                    zoomOut: "Restablecer zoom",
+                    pageName: "Laboratorio de anatomía"
+                }
+
+            };
+
+            /* =============================
+               ANATOMY DATABASE
+               ============================= */
+
+            const organs = [
+
+                {
+                    id: "human-body",
+                    image: "human-body.webp",
+
+                    en: [
+                        "The Human Body",
+                        "Your body is an extraordinary collection of organs and systems working together.",
+                        "Keep the body alive and functioning.",
+                        "Throughout the entire body.",
+                        "The human body contains trillions of cells."
+                    ],
+
+                    fr: [
+                        "Le corps humain",
+                        "Ton corps est un ensemble extraordinaire d'organes et de systèmes qui travaillent ensemble.",
+                        "Maintenir le corps en vie et assurer son fonctionnement.",
+                        "Dans tout le corps.",
+                        "Le corps humain contient des milliers de milliards de cellules."
+                    ],
+
+                    af: [
+                        "Die menslike liggaam",
+                        "Jou liggaam bestaan uit wonderlike organe en stelsels wat saamwerk.",
+                        "Hou die liggaam lewendig en funksioneel.",
+                        "Regdeur die liggaam.",
+                        "Die menslike liggaam bevat biljoene selle."
+                    ],
+
+                    es: [
+                        "El cuerpo humano",
+                        "Tu cuerpo es un conjunto extraordinario de órganos y sistemas que trabajan juntos.",
+                        "Mantener el cuerpo vivo y funcionando.",
+                        "Por todo el cuerpo.",
+                        "El cuerpo humano contiene billones de células."
+                    ]
+                },
+
+                {
+                    id: "heart",
+                    image: "heart.webp",
+
+                    en: [
+                        "The Heart",
+                        "The heart is a muscular organ that continuously pumps blood.",
+                        "Circulate blood, oxygen and nutrients.",
+                        "Inside the chest, between the lungs.",
+                        "The heart has four chambers."
+                    ],
+
+                    fr: [
+                        "Le cœur",
+                        "Le cœur est un organe musculaire qui pompe continuellement le sang.",
+                        "Faire circuler le sang, l'oxygène et les nutriments.",
+                        "Dans la poitrine, entre les poumons.",
+                        "Le cœur possède quatre cavités."
+                    ],
+
+                    af: [
+                        "Die hart",
+                        "Die hart is 'n spierorgaan wat voortdurend bloed pomp.",
+                        "Laat bloed, suurstof en voedingstowwe sirkuleer.",
+                        "In die borskas, tussen die longe.",
+                        "Die hart het vier kamers."
+                    ],
+
+                    es: [
+                        "El corazón",
+                        "El corazón es un órgano muscular que bombea sangre continuamente.",
+                        "Hacer circular sangre, oxígeno y nutrientes.",
+                        "Dentro del pecho, entre los pulmones.",
+                        "El corazón tiene cuatro cavidades."
+                    ]
+                },
+
+                {
+                    id: "lungs",
+                    image: "lungs.webp",
+
+                    en: [
+                        "The Lungs",
+                        "The lungs help your body exchange gases when you breathe.",
+                        "Bring oxygen into the blood and remove carbon dioxide.",
+                        "Inside the chest.",
+                        "The left lung is smaller than the right to make room for the heart."
+                    ],
+
+                    fr: [
+                        "Les poumons",
+                        "Les poumons permettent les échanges gazeux lorsque tu respires.",
+                        "Apporter de l'oxygène au sang et éliminer le dioxyde de carbone.",
+                        "Dans la poitrine.",
+                        "Le poumon gauche est plus petit pour laisser de la place au cœur."
+                    ],
+
+                    af: [
+                        "Die longe",
+                        "Die longe help jou liggaam om gasse uit te ruil wanneer jy asemhaal.",
+                        "Voeg suurstof by die bloed en verwyder koolstofdioksied.",
+                        "Binne die borskas.",
+                        "Die linkerlong is kleiner om plek vir die hart te maak."
+                    ],
+
+                    es: [
+                        "Los pulmones",
+                        "Los pulmones permiten el intercambio de gases al respirar.",
+                        "Llevar oxígeno a la sangre y eliminar dióxido de carbono.",
+                        "Dentro del pecho.",
+                        "El pulmón izquierdo es más pequeño para dejar espacio al corazón."
+                    ]
+                },
+
+                {
+                    id: "brain",
+                    image: "brain.webp",
+
+                    en: [
+                        "The Brain",
+                        "The brain is the central control organ of the nervous system.",
+                        "Support thinking, memory, movement and body regulation.",
+                        "Inside the skull.",
+                        "The brain contains billions of nerve cells called neurons."
+                    ],
+
+                    fr: [
+                        "Le cerveau",
+                        "Le cerveau est le centre de commande du système nerveux.",
+                        "Permettre la pensée, la mémoire, les mouvements et la régulation du corps.",
+                        "Dans le crâne.",
+                        "Le cerveau contient des milliards de cellules nerveuses appelées neurones."
+                    ],
+
+                    af: [
+                        "Die brein",
+                        "Die brein is die sentrale beheersentrum van die senuweestelsel.",
+                        "Ondersteun denke, geheue, beweging en liggaamsregulering.",
+                        "Binne die skedel.",
+                        "Die brein bevat miljarde senuweeselle wat neurone genoem word."
+                    ],
+
+                    es: [
+                        "El cerebro",
+                        "El cerebro es el centro de control del sistema nervioso.",
+                        "Permitir el pensamiento, la memoria, el movimiento y la regulación corporal.",
+                        "Dentro del cráneo.",
+                        "El cerebro contiene miles de millones de células nerviosas llamadas neuronas."
+                    ]
+                },
+
+                {
+                    id: "skeleton",
+                    image: "skeleton.webp",
+
+                    en: [
+                        "The Skeleton",
+                        "Your skeleton provides the framework that supports your body.",
+                        "Support movement and protect internal organs.",
+                        "Throughout the body.",
+                        "An adult human usually has 206 bones."
+                    ],
+
+                    fr: [
+                        "Le squelette",
+                        "Ton squelette forme la structure qui soutient ton corps.",
+                        "Permettre les mouvements et protéger les organes internes.",
+                        "Dans tout le corps.",
+                        "Un adulte possède généralement 206 os."
+                    ],
+
+                    af: [
+                        "Die skelet",
+                        "Jou skelet vorm die raamwerk wat jou liggaam ondersteun.",
+                        "Ondersteun beweging en beskerm interne organe.",
+                        "Regdeur die liggaam.",
+                        "'n Volwassene het gewoonlik 206 bene."
+                    ],
+
+                    es: [
+                        "El esqueleto",
+                        "Tu esqueleto forma la estructura que sostiene tu cuerpo.",
+                        "Facilitar el movimiento y proteger los órganos internos.",
+                        "Por todo el cuerpo.",
+                        "Un adulto normalmente tiene 206 huesos."
+                    ]
+                },
+
+                {
+                    id: "muscles",
+                    image: "muscles.webp",
+
+                    en: [
+                        "The Muscles",
+                        "Muscles contract and relax to help the body move.",
+                        "Produce movement, maintain posture and generate heat.",
+                        "Throughout the body.",
+                        "The human body has more than 600 skeletal muscles."
+                    ],
+
+                    fr: [
+                        "Les muscles",
+                        "Les muscles se contractent et se relâchent pour permettre les mouvements.",
+                        "Produire des mouvements, maintenir la posture et générer de la chaleur.",
+                        "Dans tout le corps.",
+                        "Le corps humain possède plus de 600 muscles squelettiques."
+                    ],
+
+                    af: [
+                        "Die spiere",
+                        "Spiere trek saam en ontspan om die liggaam te laat beweeg.",
+                        "Skep beweging, handhaaf liggaamshouding en produseer hitte.",
+                        "Regdeur die liggaam.",
+                        "Die menslike liggaam het meer as 600 skeletspiere."
+                    ],
+
+                    es: [
+                        "Los músculos",
+                        "Los músculos se contraen y relajan para permitir el movimiento.",
+                        "Producir movimiento, mantener la postura y generar calor.",
+                        "Por todo el cuerpo.",
+                        "El cuerpo humano tiene más de 600 músculos esqueléticos."
+                    ]
+                },
+
+                {
+                    id: "digestion",
+                    image: "digestion.webp",
+
+                    en: [
+                        "The Digestive System",
+                        "The digestive system breaks down food into nutrients the body can use.",
+                        "Digest food and absorb nutrients.",
+                        "From the mouth through the digestive tract.",
+                        "Most nutrients are absorbed in the small intestine."
+                    ],
+
+                    fr: [
+                        "Le système digestif",
+                        "Le système digestif transforme les aliments en nutriments utilisables par le corps.",
+                        "Digérer les aliments et absorber les nutriments.",
+                        "De la bouche à travers le tube digestif.",
+                        "La plupart des nutriments sont absorbés dans l'intestin grêle."
+                    ],
+
+                    af: [
+                        "Die spysverteringstelsel",
+                        "Die spysverteringstelsel breek kos af in voedingstowwe wat die liggaam kan gebruik.",
+                        "Verteer kos en absorbeer voedingstowwe.",
+                        "Vanaf die mond deur die spysverteringskanaal.",
+                        "Die meeste voedingstowwe word in die dunderm geabsorbeer."
+                    ],
+
+                    es: [
+                        "El sistema digestivo",
+                        "El sistema digestivo transforma los alimentos en nutrientes que el cuerpo puede utilizar.",
+                        "Digerir alimentos y absorber nutrientes.",
+                        "Desde la boca a través del tracto digestivo.",
+                        "La mayoría de los nutrientes se absorben en el intestino delgado."
+                    ]
+                },
+
+                {
+                    id: "blood",
+                    image: "blood.webp",
+
+                    en: [
+                        "Blood and Circulation",
+                        "Blood travels through a network of vessels to support the body's cells.",
+                        "Transport oxygen, nutrients and waste products.",
+                        "Inside the heart and blood vessels.",
+                        "Red blood cells contain a protein called haemoglobin that carries oxygen."
+                    ],
+
+                    fr: [
+                        "Le sang et la circulation",
+                        "Le sang circule dans un réseau de vaisseaux pour alimenter les cellules du corps.",
+                        "Transporter l'oxygène, les nutriments et les déchets.",
+                        "Dans le cœur et les vaisseaux sanguins.",
+                        "Les globules rouges contiennent une protéine appelée hémoglobine qui transporte l'oxygène."
+                    ],
+
+                    af: [
+                        "Bloed en bloedsomloop",
+                        "Bloed beweeg deur 'n netwerk van bloedvate om die liggaam se selle te ondersteun.",
+                        "Vervoer suurstof, voedingstowwe en afvalprodukte.",
+                        "Binne die hart en bloedvate.",
+                        "Rooibloedselle bevat 'n proteïen genaamd hemoglobien wat suurstof vervoer."
+                    ],
+
+                    es: [
+                        "La sangre y la circulación",
+                        "La sangre circula por una red de vasos para mantener las células del cuerpo.",
+                        "Transportar oxígeno, nutrientes y productos de desecho.",
+                        "Dentro del corazón y los vasos sanguíneos.",
+                        "Los glóbulos rojos contienen una proteína llamada hemoglobina que transporta oxígeno."
+                    ]
+                }
+
+            ];
+
+            /* =============================
+               LABORATORY STATE
+               ============================= */
+
+            const STORAGE_KEY = "drGodwillAnatomyV1";
+
+            let selectedOrgan = organs[0];
+
+            let explored = new Set();
+
+            let zoomed = false;
+
+            try {
+
+                const saved = JSON.parse(
+                    localStorage.getItem(STORAGE_KEY) || "[]"
+                );
+
+                if (Array.isArray(saved)) {
+
+                    explored = new Set(
+
+                        saved.filter(id =>
+                            organs.some(organ => organ.id === id)
+                        )
+
+                    );
+
+                }
+
+            } catch (error) {
+
+                explored = new Set();
+
+            }
+
+            const buttons = document.getElementById("organButtons");
+
+            const image = document.getElementById("organImage");
+
+            const zoomButton = document.getElementById("zoomButton");
+
+            /* =============================
+               TRANSLATION
+               ============================= */
+
+            function language() {
+
+                return window.AcademyLanguage.getLanguage();
+
+            }
+
+            function t(key) {
+
+                return interfaceText[language()]?.[key]
+                    || interfaceText.en[key]
+                    || key;
+
+            }
+
+            function content(organ) {
+
+                return organ[language()] || organ.en;
+
+            }
+
+            /* =============================
+               DISCOVERY TRACKER
+               ============================= */
+
+            function saveDiscovery() {
+
+                explored.add(selectedOrgan.id);
+
+                try {
+
+                    localStorage.setItem(
+
+                        STORAGE_KEY,
+
+                        JSON.stringify([...explored])
+
+                    );
+
+                } catch (error) {
+
+                    console.warn("Discovery progress could not be saved.");
+
+                }
+
+                updateTracker();
+
+            }
+
+            function updateTracker() {
+
+                const count = explored.size;
+
+                document.getElementById("discoveryCount")
+                    .textContent = `${count}/${organs.length}`;
+
+                document.getElementById("trackerFill")
+                    .style.width = `${count / organs.length * 100}%`;
+
+                const tracker =
+                    document.getElementById("trackerTrack");
+
+                tracker.setAttribute("aria-valuenow", count);
+
+                tracker.setAttribute(
+                    "aria-label",
+                    t("systemsExplored")
+                );
+
+            }
+
+            /* =============================
+               ORGAN NAVIGATION
+               ============================= */
+
+            function renderButtons() {
+
+                buttons.replaceChildren();
+
+                organs.forEach(organ => {
+
+                    const button = document.createElement("button");
+
+                    button.type = "button";
+
+                    button.className = "organ-button";
+
+                    button.dataset.organ = organ.id;
+
+                    const active =
+                        selectedOrgan.id === organ.id;
+
+                    button.classList.toggle("active", active);
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+
+                    const thumbnail =
+                        document.createElement("img");
+
+                    thumbnail.src = `images/${organ.image}`;
+
+                    thumbnail.alt = "";
+
+                    thumbnail.loading = "lazy";
+
+                    const label =
+                        document.createElement("span");
+
+                    label.textContent = content(organ)[0];
+
+                    button.append(thumbnail, label);
+
+                    button.addEventListener("click", () => {
+
+                        selectedOrgan = organ;
+
+                        zoomed = false;
+
+                        renderOrgan();
+
+                        updateActiveButtons();
+
+                        saveDiscovery();
+
+                    });
+
+                    buttons.appendChild(button);
+
+                });
+
+            }
+
+            function updateActiveButtons() {
+
+                buttons.querySelectorAll("button").forEach(button => {
+
+                    const active =
+                        button.dataset.organ === selectedOrgan.id;
+
+                    button.classList.toggle("active", active);
+
+                    button.setAttribute(
+                        "aria-pressed",
+                        String(active)
+                    );
+
+                });
+
+            }
+
+            /* =============================
+               ORGAN INFORMATION
+               ============================= */
+
+            function renderOrgan() {
+
+                const data = content(selectedOrgan);
+
+                image.src = `images/${selectedOrgan.image}`;
+
+                image.alt = data[0];
+
+                document.getElementById("organTitle")
+                    .textContent = data[0];
+
+                document.getElementById("organDescription")
+                    .textContent = data[1];
+
+                document.getElementById("organFunction")
+                    .textContent = data[2];
+
+                document.getElementById("organLocation")
+                    .textContent = data[3];
+
+                document.getElementById("organDiscovery")
+                    .textContent = data[4];
+
+                document.getElementById("organQuiz").href =
+                    `quiz.html?lesson=${encodeURIComponent(selectedOrgan.id)}`;
+
+                updateZoom();
+
+            }
+
+            /* =============================
+               IMAGE ZOOM
+               ============================= */
+
+            function updateZoom() {
+
+                image.classList.toggle("zoomed", zoomed);
+
+                zoomButton.textContent = zoomed ? "−" : "+";
+
+                zoomButton.setAttribute(
+                    "aria-pressed",
+                    String(zoomed)
+                );
+
+                zoomButton.setAttribute(
+                    "aria-label",
+                    t(zoomed ? "zoomOut" : "zoomIn")
+                );
+
+            }
+
+            zoomButton.addEventListener("click", () => {
+
+                zoomed = !zoomed;
+
+                updateZoom();
+
+            });
+
+            /* =============================
+               LANGUAGE SWITCHING
+               ============================= */
+
+            function refreshLanguage() {
+
+                document.title =
+                    `${t("pageName")} | Dr. Godwill`;
+
+                renderButtons();
+
+                renderOrgan();
+
+                updateTracker();
+
+            }
+
+            window.AcademyLanguage.addTranslations(interfaceText);
+
+            document.addEventListener(
+
+                "academyLanguageChanged",
+
+                refreshLanguage
+
+            );
+
+            /* =============================
+               INITIALIZE LABORATORY
+               ============================= */
+
+            refreshLanguage();
+
+            saveDiscovery();
+
+        });
+
+    </script>
+
+</body>
+</html>
