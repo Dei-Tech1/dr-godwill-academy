@@ -1648,6 +1648,10 @@ updateTraffic(dt);
         ambulance.position.z - 8
     );
 
+    // UPDATE AUDIO AND EMERGENCY LIGHTS
+
+    updateRescueAudio();
+    
     renderer.render(scene, camera);
 }
 
