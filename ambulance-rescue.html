@@ -600,6 +600,444 @@ for (let z = 0; z > -1250; z -= 30) {
     }
 }
 
+// =====================================
+// PREMIUM CITY ENVIRONMENT
+// =====================================
+
+const cityMetal = new THREE.MeshStandardMaterial({
+    color: 0x394b59,
+    metalness: 0.6,
+    roughness: 0.4
+});
+
+const cityLamp = new THREE.MeshStandardMaterial({
+    color: 0xfff4d6,
+    emissive: 0xffe8a0,
+    emissiveIntensity: 0.5
+});
+
+const cityGreen = new THREE.MeshStandardMaterial({
+    color: 0x00dd66,
+    emissive: 0x00aa44,
+    emissiveIntensity: 0.7
+});
+
+const cityAmber = new THREE.MeshStandardMaterial({
+    color: 0xffbb00
+});
+
+const cityRed = new THREE.MeshStandardMaterial({
+    color: 0xbb1122
+});
+
+// STREETLIGHTS
+
+for (let z = 10; z > -750; z -= 35) {
+
+    for (const side of [-1, 1]) {
+
+        const lamp = new THREE.Group();
+
+        lamp.position.set(
+            side * 8.7, 0, z
+        );
+
+        box(
+            0.18, 6.5, 0.18,
+            cityMetal,
+            0, 3.25, 0,
+            lamp
+        );
+
+        box(
+            2.1, 0.15, 0.15,
+            cityMetal,
+            -side * 1.0, 6.4, 0,
+            lamp
+        );
+
+        box(
+            0.85, 0.25, 0.45,
+            cityMetal,
+            -side * 2.0, 6.35, 0,
+            lamp
+        );
+
+        box(
+            0.65, 0.08, 0.35,
+            cityLamp,
+            -side * 2.0, 6.18, 0,
+            lamp
+        );
+
+        scene.add(lamp);
+    }
+}
+
+// PEDESTRIAN CROSSINGS
+
+for (let z = -100; z >= -600; z -= 125) {
+
+    for (let x = -6; x <= 6; x += 1.2) {
+
+        box(
+            0.65, 0.025, 3.5,
+            white,
+            x, 0.09, z,
+            scene
+        );
+    }
+}
+
+// TRAFFIC LIGHTS
+
+for (let z = -95; z >= -595; z -= 125) {
+
+    for (const side of [-1, 1]) {
+
+        const signal = new THREE.Group();
+
+        signal.position.set(
+            side * 7.8, 0, z
+        );
+
+        box(
+            0.18, 4.5, 0.18,
+            cityMetal,
+            0, 2.25, 0,
+            signal
+        );
+
+        box(
+            0.65, 1.65, 0.45,
+            black,
+            0, 4.7, 0,
+            signal
+        );
+
+        const signalColors = [
+            cityRed,
+            cityAmber,
+            cityGreen
+        ];
+
+        signalColors.forEach((material, i) => {
+
+            const light = new THREE.Mesh(
+                new THREE.SphereGeometry(
+                    0.19, 10, 8
+                ),
+                material
+            );
+
+            light.position.set(
+                0,
+                5.2 - i * 0.5,
+                side === -1 ? 0.24 : -0.24
+            );
+
+            signal.add(light);
+        });
+
+        scene.add(signal);
+    }
+}
+
+// =====================================
+// GODWILL MEDICAL CENTER
+// =====================================
+
+const hospital = new THREE.Group();
+
+hospital.position.set(24, 0, -675);
+
+const hospitalWall = new THREE.MeshStandardMaterial({
+    color: 0xf5f8fc,
+    roughness: 0.4
+});
+
+const hospitalBlue = new THREE.MeshStandardMaterial({
+    color: 0x0878b9,
+    metalness: 0.2,
+    roughness: 0.3
+});
+
+const hospitalGlass = new THREE.MeshStandardMaterial({
+    color: 0x286c91,
+    metalness: 0.4,
+    roughness: 0.2
+});
+
+// MAIN HOSPITAL BUILDING
+
+box(
+    18, 16, 28,
+    hospitalWall,
+    0, 8, 0,
+    hospital
+);
+
+// GLASS FACADE
+
+box(
+    0.15, 11, 23,
+    hospitalGlass,
+    -9.1, 8, 0,
+    hospital
+);
+
+// FACADE PANELS
+
+for (let y = 3; y <= 13; y += 2.5) {
+
+    box(
+        0.25, 0.2, 23,
+        hospitalWall,
+        -9.25, y, 0,
+        hospital
+    );
+}
+
+for (let z = -10; z <= 10; z += 2.5) {
+
+    box(
+        0.25, 11, 0.15,
+        hospitalWall,
+        -9.25, 8, z,
+        hospital
+    );
+}
+
+// HOSPITAL ROOF
+
+box(
+    19, 0.65, 29,
+    hospitalBlue,
+    0, 16.3, 0,
+    hospital
+);
+
+// ENTRANCE
+
+box(
+    4.5, 4.5, 9,
+    hospitalBlue,
+    -10.5, 2.25, 0,
+    hospital
+);
+
+box(
+    0.15, 3.2, 6,
+    hospitalGlass,
+    -12.85, 1.6, 0,
+    hospital
+);
+
+// ENTRANCE CANOPY
+
+box(
+    5.5, 0.4, 10,
+    hospitalWall,
+    -13, 4.6, 0,
+    hospital
+);
+
+for (const side of [-1, 1]) {
+
+    box(
+        0.4, 4.4, 0.4,
+        hospitalBlue,
+        -15, 2.2, side * 4.5,
+        hospital
+    );
+}
+
+// MEDICAL SYMBOL
+
+box(
+    0.2, 3.2, 1,
+    hospitalBlue,
+    -9.4, 14.5, 0,
+    hospital
+);
+
+box(
+    0.2, 1, 3.2,
+    hospitalBlue,
+    -9.4, 14.5, 0,
+    hospital
+);
+
+// HOSPITAL NAME SIGN
+
+const hospitalCanvas =
+    document.createElement("canvas");
+
+hospitalCanvas.width = 1024;
+hospitalCanvas.height = 256;
+
+const hospitalContext =
+    hospitalCanvas.getContext("2d");
+
+hospitalContext.fillStyle = "#06375b";
+
+hospitalContext.fillRect(
+    0, 0, 1024, 256
+);
+
+hospitalContext.textAlign = "center";
+
+hospitalContext.fillStyle = "#ffffff";
+
+hospitalContext.font = "bold 80px Arial";
+
+hospitalContext.fillText(
+    "GODWILL",
+    512, 100
+);
+
+hospitalContext.fillStyle = "#55dfff";
+
+hospitalContext.font = "bold 54px Arial";
+
+hospitalContext.fillText(
+    "MEDICAL CENTER",
+    512, 185
+);
+
+const hospitalTexture =
+    new THREE.CanvasTexture(
+        hospitalCanvas
+    );
+
+hospitalTexture.colorSpace =
+    THREE.SRGBColorSpace;
+
+const hospitalSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(12, 3),
+    new THREE.MeshBasicMaterial({
+        map: hospitalTexture
+    })
+);
+
+hospitalSign.rotation.y = -Math.PI / 2;
+
+hospitalSign.position.set(
+    -9.5, 11.5, 0
+);
+
+hospital.add(hospitalSign);
+
+scene.add(hospital);
+
+// HOSPITAL PARKING AREA
+
+box(
+    14, 0.14, 26,
+    roadMaterial,
+    13.5, 0.02, -675,
+    scene
+);
+
+for (let z = -685; z <= -665; z += 4) {
+
+    box(
+        5.5, 0.025, 0.12,
+        white,
+        15, 0.11, z,
+        scene
+    );
+}
+
+// AMBULANCE PARKING BAY
+
+const parkingYellow =
+    new THREE.MeshStandardMaterial({
+        color: 0xffd633
+    });
+
+for (const side of [-1, 1]) {
+
+    box(
+        0.15, 0.025, 7,
+        parkingYellow,
+        5 + side * 1.5,
+        0.12,
+        -675,
+        scene
+    );
+}
+
+box(
+    3, 0.025, 0.15,
+    parkingYellow,
+    5, 0.12, -678.5,
+    scene
+);
+
+// HOSPITAL DIRECTION SIGN
+
+const directionCanvas =
+    document.createElement("canvas");
+
+directionCanvas.width = 512;
+directionCanvas.height = 256;
+
+const directionContext =
+    directionCanvas.getContext("2d");
+
+directionContext.fillStyle = "#0069a8";
+
+directionContext.fillRect(
+    0, 0, 512, 256
+);
+
+directionContext.fillStyle = "#ffffff";
+
+directionContext.textAlign = "center";
+
+directionContext.font = "bold 65px Arial";
+
+directionContext.fillText(
+    "HOSPITAL",
+    256, 105
+);
+
+directionContext.font = "bold 65px Arial";
+
+directionContext.fillText(
+    "100m  ↑",
+    256, 200
+);
+
+const directionTexture =
+    new THREE.CanvasTexture(
+        directionCanvas
+    );
+
+directionTexture.colorSpace =
+    THREE.SRGBColorSpace;
+
+box(
+    0.18, 4.5, 0.18,
+    cityMetal,
+    8, 2.25, -575,
+    scene
+);
+
+const directionSign = new THREE.Mesh(
+    new THREE.PlaneGeometry(3.5, 1.75),
+    new THREE.MeshBasicMaterial({
+        map: directionTexture
+    })
+);
+
+directionSign.position.set(
+    8, 4.8, -575
+);
+
+scene.add(directionSign);
+
 // AMBULANCE
 
 const ambulance = new THREE.Group();
