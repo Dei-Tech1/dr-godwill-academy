@@ -1499,6 +1499,268 @@ const desiredCamera = new THREE.Vector3();
 
 camera.position.set(0, 6, 11);
 
+// =====================================
+// GODWILL RESCUE AUDIO ENGINE
+// =====================================
+
+let audioContext = null;
+let masterVolume = null;
+let engineOscillator = null;
+let engineVolume = null;
+let sirenOscillator = null;
+let sirenVolume = null;
+let brakeOscillator = null;
+let brakeVolume = null;
+
+let soundEnabled = false;
+let sirenEnabled = false;
+
+const soundButton =
+    document.getElementById("soundToggle");
+
+const sirenButton =
+    document.getElementById("sirenToggle");
+
+// INITIALIZE AUDIO
+
+async function initializeRescueAudio() {
+
+    if (!audioContext) {
+
+        const AudioClass =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioClass) return false;
+
+        audioContext = new AudioClass();
+
+        masterVolume = audioContext.createGain();
+
+        masterVolume.gain.value = 0;
+
+        masterVolume.connect(
+            audioContext.destination
+        );
+
+        // Engine sound
+
+        engineOscillator =
+            audioContext.createOscillator();
+
+        engineOscillator.type = "triangle";
+
+        engineOscillator.frequency.value = 45;
+
+        engineVolume =
+            audioContext.createGain();
+
+        engineVolume.gain.value = 0;
+
+        engineOscillator.connect(engineVolume);
+
+        engineVolume.connect(masterVolume);
+
+        engineOscillator.start();
+
+        // Emergency siren
+
+        sirenOscillator =
+            audioContext.createOscillator();
+
+        sirenOscillator.type = "sine";
+
+        sirenOscillator.frequency.value = 650;
+
+        sirenVolume =
+            audioContext.createGain();
+
+        sirenVolume.gain.value = 0;
+
+        sirenOscillator.connect(sirenVolume);
+
+        sirenVolume.connect(masterVolume);
+
+        sirenOscillator.start();
+
+        // Brake sound
+
+        brakeOscillator =
+            audioContext.createOscillator();
+
+        brakeOscillator.type = "triangle";
+
+        brakeOscillator.frequency.value = 180;
+
+        brakeVolume =
+            audioContext.createGain();
+
+        brakeVolume.gain.value = 0;
+
+        brakeOscillator.connect(brakeVolume);
+
+        brakeVolume.connect(masterVolume);
+
+        brakeOscillator.start();
+    }
+
+    if (audioContext.state === "suspended") {
+
+        await audioContext.resume();
+    }
+
+    return true;
+}
+
+// SOUND BUTTON
+
+soundButton.addEventListener("click", async () => {
+
+    try {
+
+        if (!(await initializeRescueAudio())) {
+
+            soundButton.textContent =
+                "Audio unavailable";
+
+            return;
+        }
+
+        soundEnabled = !soundEnabled;
+
+        soundButton.textContent =
+            soundEnabled
+                ? "🔊 Sound ON"
+                : "🔇 Sound OFF";
+
+        soundButton.setAttribute(
+            "aria-pressed",
+            String(soundEnabled)
+        );
+
+    } catch (error) {
+
+        soundButton.textContent =
+            "Audio unavailable";
+    }
+});
+
+// SIREN BUTTON
+
+sirenButton.addEventListener("click", () => {
+
+    sirenEnabled = !sirenEnabled;
+
+    sirenButton.textContent =
+        sirenEnabled
+            ? "🚨 Siren ON"
+            : "🚨 Siren OFF";
+
+    sirenButton.setAttribute(
+        "aria-pressed",
+        String(sirenEnabled)
+    );
+});
+
+// UPDATE AUDIO AND LIGHTS
+
+function updateRescueAudio() {
+
+    const time = performance.now() / 1000;
+
+    // Gentle emergency light pulse
+
+    const pulse =
+        (Math.sin(time * Math.PI) + 1) / 2;
+
+    lightBlue.emissiveIntensity =
+        sirenEnabled
+            ? 0.5 + pulse * 1.2
+            : 0.3;
+
+    if (!audioContext || !masterVolume) return;
+
+    const now = audioContext.currentTime;
+
+    const active =
+        soundEnabled &&
+        !finished &&
+        !document.hidden;
+
+    // Master volume
+
+    masterVolume.gain.setTargetAtTime(
+        active ? 0.18 : 0,
+        now,
+        0.08
+    );
+
+    // Engine responds to speed
+
+    const engineFrequency =
+        45 + speed * 5;
+
+    engineOscillator.frequency.setTargetAtTime(
+        engineFrequency,
+        now,
+        0.12
+    );
+
+    engineVolume.gain.setTargetAtTime(
+        controls.accelerate ? 0.28 : 0.12,
+        now,
+        0.1
+    );
+
+    // Smooth emergency siren
+
+    const sirenFrequency =
+        650 + Math.sin(time * 3) * 180;
+
+    sirenOscillator.frequency.setTargetAtTime(
+        sirenFrequency,
+        now,
+        0.08
+    );
+
+    sirenVolume.gain.setTargetAtTime(
+        active && sirenEnabled ? 0.18 : 0,
+        now,
+        0.1
+    );
+
+    // Braking effect
+
+    brakeVolume.gain.setTargetAtTime(
+        active && controls.brake && speed > 2
+            ? 0.08
+            : 0,
+        now,
+        0.08
+    );
+}
+
+// MUTE WHEN LEAVING THE GAME
+
+document.addEventListener(
+    "visibilitychange",
+    () => {
+
+        if (
+            document.hidden &&
+            audioContext &&
+            masterVolume
+        ) {
+
+            masterVolume.gain.setTargetAtTime(
+                0,
+                audioContext.currentTime,
+                0.05
+            );
+        }
+    }
+);
+
 function animate() {
 
     requestAnimationFrame(animate);
