@@ -591,136 +591,230 @@ const ambulance = new THREE.Group();
 
 scene.add(ambulance);
 
-// Lower chassis
 
-box(
-    2.1, 0.55, 4.4,
-    white,
-    0, 0.75, 0,
-    ambulance
-);
+// AMBULANCE VERSION 2.0
 
-// Rear medical compartment
+const bodyPaint = new THREE.MeshStandardMaterial({
+    color: 0xf8fafc,
+    metalness: 0.25,
+    roughness: 0.35
+});
 
-box(
-    2.15, 2.05, 2.65,
-    white,
-    0, 1.9, 0.65,
-    ambulance
-);
+const darkTrim = new THREE.MeshStandardMaterial({
+    color: 0x18232e,
+    roughness: 0.5
+});
 
-// Front cabin
+const rescueYellow = new THREE.MeshStandardMaterial({
+    color: 0xffdc35
+});
 
-box(
-    2.05, 1.45, 1.7,
-    white,
-    0, 1.55, -1.45,
-    ambulance
-);
+const lightBlue = new THREE.MeshStandardMaterial({
+    color: 0x0088ff,
+    emissive: 0x0055ff,
+    emissiveIntensity: 0.8
+});
+
+const lightRed = new THREE.MeshStandardMaterial({
+    color: 0xff2030,
+    emissive: 0xff1020,
+    emissiveIntensity: 0.6
+});
+
+// Main chassis
+
+box(2.1, 0.55, 4.4, darkTrim,
+    0, 0.75, 0, ambulance);
+
+box(2.2, 0.4, 4.35, bodyPaint,
+    0, 1.0, 0, ambulance);
+
+// Medical compartment
+
+box(2.2, 1.95, 2.7, bodyPaint,
+    0, 1.95, 0.65, ambulance);
+
+// Roof
+
+box(2.25, 0.12, 2.75, bodyPaint,
+    0, 2.98, 0.65, ambulance);
+
+// Driver cabin
+
+box(2.05, 1.5, 1.65, bodyPaint,
+    0, 1.55, -1.45, ambulance);
+
+// Front bonnet
+
+box(2.05, 0.35, 0.55, bodyPaint,
+    0, 1.05, -2.45, ambulance);
 
 // Windscreen
 
-box(
-    1.75, 0.65, 0.06,
-    glass,
-    0, 1.95, -2.31,
-    ambulance
-);
+box(1.8, 0.7, 0.06, glass,
+    0, 1.95, -2.29, ambulance);
 
-// Side windows
+// Side details
 
 for (const side of [-1, 1]) {
 
-    box(
-        0.05, 0.65, 0.9,
-        glass,
-        side * 1.04, 1.95, -1.5,
-        ambulance
-    );
+    // Driver windows
+
+    box(0.06, 0.65, 0.95, glass,
+        side * 1.04, 1.95, -1.45, ambulance);
+
+    // Medical compartment windows
+
+    box(0.06, 0.65, 1.05, glass,
+        side * 1.12, 2.35, 0.65, ambulance);
+
+    // Blue body stripe
+
+    box(0.07, 0.25, 4.1, blue,
+        side * 1.12, 1.25, 0, ambulance);
+
+    // Reflective yellow stripe
+
+    box(0.07, 0.12, 4.1, rescueYellow,
+        side * 1.12, 1.45, 0, ambulance);
+
+    // Side mirrors
+
+    box(0.32, 0.08, 0.12, darkTrim,
+        side * 1.15, 1.85, -2.05, ambulance);
+
+    box(0.15, 0.3, 0.25, darkTrim,
+        side * 1.35, 1.85, -2.05, ambulance);
+
+    // Door handles
+
+    box(0.07, 0.08, 0.3, silver,
+        side * 1.12, 1.65, -0.9, ambulance);
+
+    // Blue medical symbol
+
+    box(0.08, 0.65, 0.18, blue,
+        side * 1.14, 1.95, 1.45, ambulance);
+
+    box(0.08, 0.18, 0.65, blue,
+        side * 1.14, 1.95, 1.45, ambulance);
+
+    // Rear lights
+
+    box(0.25, 0.42, 0.08, lightRed,
+        side * 0.93, 1.2, 2.05, ambulance);
+
+    // Front headlights
+
+    box(0.45, 0.28, 0.08, white,
+        side * 0.72, 1.1, -2.74, ambulance);
+}
+
+// Rear doors
+
+for (const side of [-1, 1]) {
+
+    box(0.99, 1.8, 0.08, bodyPaint,
+        side * 0.53, 1.95, 2.03, ambulance);
+
+    box(0.72, 0.65, 0.09, glass,
+        side * 0.53, 2.35, 2.08, ambulance);
+
+    box(0.08, 0.25, 0.1, silver,
+        side * 0.15, 1.65, 2.12, ambulance);
+}
+
+// Rear door separation
+
+box(0.035, 1.8, 0.1, darkTrim,
+    0, 1.95, 2.08, ambulance);
+
+// Reflective rear panels
+
+for (let i = 0; i < 6; i++) {
 
     box(
-        0.06, 0.24, 2.65,
-        blue,
-        side * 1.09, 1.2, 0.65,
-        ambulance
-    );
-
-    // Medical cross
-
-    box(
-        0.07, 0.85, 0.24,
-        red,
-        side * 1.09, 2.1, 0.6,
-        ambulance
-    );
-
-    box(
-        0.07, 0.24, 0.85,
-        red,
-        side * 1.09, 2.1, 0.6,
+        0.3, 0.3, 0.06,
+        i % 2 === 0 ? rescueYellow : red,
+        -0.8 + i * 0.32,
+        1.25,
+        2.12,
         ambulance
     );
 }
 
-// Rear medical cross
+// Front grille
 
-box(
-    0.25, 0.85, 0.06,
-    red,
-    0, 2.1, 2.01,
-    ambulance
-);
+box(1.05, 0.35, 0.08, darkTrim,
+    0, 1.0, -2.75, ambulance);
 
-box(
-    0.85, 0.25, 0.06,
-    red,
-    0, 2.1, 2.01,
-    ambulance
-);
+for (let i = 0; i < 3; i++) {
 
-// Bumpers
-
-box(
-    2.2, 0.25, 0.2,
-    silver,
-    0, 0.65, -2.3,
-    ambulance
-);
-
-box(
-    2.2, 0.25, 0.2,
-    silver,
-    0, 0.65, 2.2,
-    ambulance
-);
-
-// Headlights and rear lights
-
-for (const side of [-1, 1]) {
-
-    box(
-        0.45, 0.25, 0.08,
-        white,
-        side * 0.7, 1.0, -2.35,
-        ambulance
-    );
-
-    box(
-        0.3, 0.3, 0.08,
-        red,
-        side * 0.85, 1.0, 2.05,
-        ambulance
-    );
+    box(0.95, 0.035, 0.09, silver,
+        0, 0.9 + i * 0.1, -2.8, ambulance);
 }
 
-// Roof emergency lights
+// Front and rear bumpers
 
-box(
-    1.65, 0.14, 0.4,
-    blue,
-    0, 2.99, -0.3,
-    ambulance
+box(2.2, 0.25, 0.25, darkTrim,
+    0, 0.65, -2.65, ambulance);
+
+box(2.2, 0.25, 0.25, darkTrim,
+    0, 0.65, 2.2, ambulance);
+
+// Rear step
+
+box(1.5, 0.12, 0.45, silver,
+    0, 0.48, 2.35, ambulance);
+
+// Emergency light bar
+
+box(1.8, 0.1, 0.45, darkTrim,
+    0, 3.08, -0.3, ambulance);
+
+box(0.8, 0.22, 0.4, lightBlue,
+    -0.45, 3.2, -0.3, ambulance);
+
+box(0.8, 0.22, 0.4, lightBlue,
+    0.45, 3.2, -0.3, ambulance);
+
+// Custom GODWILL rescue branding
+
+const labelCanvas = document.createElement("canvas");
+
+labelCanvas.width = 512;
+labelCanvas.height = 128;
+
+const labelContext = labelCanvas.getContext("2d");
+
+labelContext.fillStyle = "#ffffff";
+labelContext.fillRect(0, 0, 512, 128);
+
+labelContext.fillStyle = "#003b80";
+labelContext.font = "bold 48px Arial";
+labelContext.textAlign = "center";
+
+labelContext.fillText("GODWILL", 256, 52);
+
+labelContext.font = "bold 32px Arial";
+labelContext.fillText("MEDICAL RESCUE", 256, 100);
+
+const labelTexture = new THREE.CanvasTexture(labelCanvas);
+
+labelTexture.colorSpace = THREE.SRGBColorSpace;
+
+const labelMaterial = new THREE.MeshBasicMaterial({
+    map: labelTexture
+});
+
+const rearLabel = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.65, 0.42),
+    labelMaterial
 );
+
+rearLabel.position.set(0, 1.85, 2.16);
+
+ambulance.add(rearLabel);
 
 // Wheels
 
