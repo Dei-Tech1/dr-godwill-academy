@@ -511,30 +511,64 @@ for (const side of [-1, 1]) {
     );
 }
 
-// CITY BUILDINGS
+// =====================================
+// MODERN CITY SKYLINE
+// =====================================
 
 const buildingColors = [
-    0xdddddd,
-    0xb8c9df,
-    0xf1d5b5,
-    0xa9c7c7
+    0xe1e7ee,
+    0x809bb5,
+    0xc8d5e1,
+    0x496781,
+    0xf0dfc9,
+    0x9cabb9
 ];
 
-for (let z = 20; z > -1250; z -= 35) {
+const cityBuildingMaterials =
+    buildingColors.map(color =>
+        new THREE.MeshStandardMaterial({
+            color: color,
+            roughness: 0.45,
+            metalness: 0.15
+        })
+    );
+
+const skylineGlass =
+    new THREE.MeshStandardMaterial({
+        color: 0x254b68,
+        roughness: 0.2,
+        metalness: 0.4
+    });
+
+for (let z = 20; z > -1000; z -= 35) {
 
     for (const side of [-1, 1]) {
 
-        const height = 7 + Math.random() * 16;
+        // Reserve space for hospital
+
+        if (
+            side === 1 &&
+            z < -640 &&
+            z > -710
+        ) continue;
+
+        const tower =
+            Math.random() > 0.65;
+
+        const height = tower
+            ? 25 + Math.random() * 20
+            : 9 + Math.random() * 14;
+
+        const width = 11;
+        const depth = 15;
 
         const material =
-            new THREE.MeshStandardMaterial({
-                color: buildingColors[
-                    Math.floor(
-                        Math.random() *
-                        buildingColors.length
-                    )
-                ]
-            });
+            cityBuildingMaterials[
+                Math.floor(
+                    Math.random() *
+                    cityBuildingMaterials.length
+                )
+            ];
 
         const building = new THREE.Group();
 
@@ -542,24 +576,105 @@ for (let z = 20; z > -1250; z -= 35) {
             side * 19, 0, z
         );
 
+        // Main structure
+
         box(
-            12, height, 15,
+            width, height, depth,
             material,
             0, height / 2, 0,
             building
         );
 
-        for (let y = 2; y < height - 1; y += 3) {
+        // Modern glass facade
 
-            for (let w = -5; w <= 5; w += 3) {
+        box(
+            0.1,
+            height - 3,
+            depth - 2,
+            skylineGlass,
+            -side * 5.56,
+            height / 2 + 0.5,
+            0,
+            building
+        );
 
-                box(
-                    0.08, 1.5, 1.5,
-                    glass,
-                    -side * 6.04, y, w,
-                    building
-                );
-            }
+        // Horizontal floor divisions
+
+        for (
+            let y = 3;
+            y < height - 1;
+            y += 3
+        ) {
+
+            box(
+                0.18, 0.18, depth - 2,
+                material,
+                -side * 5.65,
+                y, 0,
+                building
+            );
+        }
+
+        // Vertical facade divisions
+
+        for (let w = -5; w <= 5; w += 2.5) {
+
+            box(
+                0.18,
+                height - 3,
+                0.12,
+                material,
+                -side * 5.65,
+                height / 2 + 0.5,
+                w,
+                building
+            );
+        }
+
+        // Ground floor entrance
+
+        box(
+            0.2, 2.8, 3.5,
+            skylineGlass,
+            -side * 5.65,
+            1.4, 0,
+            building
+        );
+
+        // Roof trim
+
+        box(
+            width + 0.5,
+            0.45,
+            depth + 0.5,
+            material,
+            0,
+            height + 0.2,
+            0,
+            building
+        );
+
+        // Rooftop tower details
+
+        if (tower) {
+
+            box(
+                5, 2.5, 6,
+                material,
+                0,
+                height + 1.5,
+                0,
+                building
+            );
+
+            box(
+                0.15, 4, 0.15,
+                silver,
+                0,
+                height + 4,
+                0,
+                building
+            );
         }
 
         scene.add(building);
