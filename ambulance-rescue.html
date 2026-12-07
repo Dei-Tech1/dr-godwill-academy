@@ -2427,23 +2427,95 @@ updateTraffic(dt);
             }
         });
 
+        
+        // HOSPITAL RESCUE MISSION
+
+        const hospitalDistance = Math.max(
+            0,
+            Math.round(
+                675 + ambulance.position.z
+            )
+        );
+
+        const nearHospital =
+            Math.abs(
+                ambulance.position.z + 675
+            ) < 30;
+
+        const insideParkingBay =
+            Math.abs(
+                ambulance.position.x - 5
+            ) < 0.5 &&
+            Math.abs(
+                ambulance.position.z + 675
+            ) < 0.9;
+
+        const safelyStopped =
+            speed < 0.3;
+
         if (collected === 10) {
 
-            finished = true;
-            speed = 0;
+            if (
+                insideParkingBay &&
+                safelyStopped
+            ) {
+
+                finished = true;
+                speed = 0;
+
+                clearControls();
+
+                message.textContent =
+                    "🏆 RESCUE COMPLETE! " +
+                    "Excellent work, Dr. Godwill!";
+
+            } else if (insideParkingBay) {
+
+                message.textContent =
+                    "🅿️ Great parking! " +
+                    "Press the brake to stop.";
+
+            } else if (nearHospital) {
+
+                message.textContent =
+                    "🏥 Hospital reached! " +
+                    "Slow down and enter " +
+                    "the yellow parking bay.";
+
+            } else {
+
+                message.textContent =
+                    "🏥 All supplies collected! " +
+                    "Hospital: " +
+                    hospitalDistance + "m";
+            }
+
+        } else if (nearHospital) {
 
             message.textContent =
-                "🏆 Mission complete! Well done!";
+                "You still need " +
+                (10 - collected) +
+                " medical supplies.";
         }
 
-        if (ambulance.position.z < -700 &&
-            collected < 10) {
+        // MISSED HOSPITAL OR SUPPLIES
+
+        if (
+            ambulance.position.z < -700 &&
+            !finished
+        ) {
 
             finished = true;
             speed = 0;
 
+            clearControls();
+
             message.textContent =
-                "Mission ended. Restart to collect all supplies.";
+                collected === 10
+                    ? "You missed the hospital. " +
+                      "Restart and try again!"
+                    : "Mission incomplete. " +
+                      "Restart to collect all supplies.";
         }
 
         updateDashboard();
